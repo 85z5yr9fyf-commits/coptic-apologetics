@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE ORTHODOX LAMP — Aisha's Age, Early Marriage, and the Bible</title>
+<style>
+:root{--gold:#c9a84c;--gl:#e8c96a;--gd:#8a6a20;--bg:#0d0d0d;--bg2:#141414;--bg3:#1a1a1a;--bg4:#222;--tx:#e8e0d0;--mu:#a09880;--red:#8b2020;--br:#2a2a2a;--bg5:#3a2e10;--sidebar-w:270px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:Georgia,'Times New Roman',serif;line-height:1.75;min-height:100vh}
+a{color:var(--gold);text-decoration:none}a:hover{color:var(--gl)}
+#sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:var(--bg2);border-right:1px solid var(--br);overflow-y:auto;z-index:200;display:flex;flex-direction:column}
+#sidebar .sb-logo{padding:1.3rem 1.1rem .9rem;border-bottom:1px solid var(--br);text-align:center}
+#sidebar .sb-logo .si{font-size:1.5rem;color:var(--gold)}
+#sidebar .sb-logo .st{font-size:.73rem;letter-spacing:.13em;color:var(--mu);text-transform:uppercase;margin-top:.25rem}
+#sidebar nav{flex:1;padding:.7rem 0}
+#sidebar nav a{display:block;padding:.55rem 1.3rem;font-size:.8rem;color:var(--mu);border-left:3px solid transparent;transition:all .2s;letter-spacing:.03em}
+#sidebar nav a:hover{color:var(--tx);background:var(--bg3)}
+#sidebar nav a.active{color:var(--gold);border-left-color:var(--gold);background:var(--bg5)}
+#sidebar nav .nb{padding:.35rem 1.3rem .1rem;font-size:.63rem;letter-spacing:.12em;color:var(--gd);text-transform:uppercase;margin-top:.5rem}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:190}
+#main{margin-left:var(--sidebar-w);min-height:100vh}
+#topbar{position:sticky;top:0;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--br);padding:.55rem 1.3rem;display:flex;align-items:center;gap:.8rem;z-index:100}
+#menu-btn{background:none;border:1px solid var(--br);color:var(--mu);padding:.28rem .55rem;border-radius:4px;cursor:pointer;font-size:1rem;display:none}
+#search-wrap{flex:1;max-width:420px}
+#search{width:100%;background:var(--bg3);border:1px solid var(--br);color:var(--tx);padding:.42rem .75rem;border-radius:4px;font-size:.84rem;font-family:inherit}
+#search:focus{outline:none;border-color:var(--gold)}
+#search-info{font-size:.74rem;color:var(--mu);margin-left:.4rem}
+header{text-align:center;padding:3.2rem 2rem 2.3rem;background:linear-gradient(to bottom,var(--bg2),var(--bg));border-bottom:1px solid var(--br);position:relative;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center top,rgba(201,168,76,.07) 0%,transparent 65%);pointer-events:none}
+.si{font-size:1.9rem;color:var(--gold);display:block;margin-bottom:.5rem}
+.st{font-size:1.9rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--tx)}
+.st span{color:var(--gold)}
+.ss{font-size:.9rem;color:var(--mu);margin:.55rem 0 .7rem;letter-spacing:.04em;font-style:italic;max-width:620px;margin-left:auto;margin-right:auto}
+.tg{font-size:.8rem;color:var(--gd);font-style:italic;margin-bottom:.7rem}
+.orn{color:var(--gold);letter-spacing:.6em;font-size:.85rem}
+.hl{background:rgba(201,168,76,.35);border-radius:2px;padding:0 1px}
+.content{max-width:860px;margin:0 auto;padding:2rem 2rem 4rem}
+.sec{background:var(--bg2);border:1px solid var(--br);border-radius:8px;margin-bottom:1.4rem}
+.sec-hd{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.3rem;cursor:pointer;user-select:none;border-radius:8px;transition:background .2s}
+.sec-hd:hover{background:var(--bg3)}
+.sec-hd h2{font-size:1rem;letter-spacing:.05em;color:var(--gold);text-transform:uppercase}
+.sec-hd .num{font-size:.73rem;color:var(--gd);margin-right:.7rem;font-family:monospace}
+.sec-hd .arr{color:var(--mu);transition:transform .3s;font-size:.82rem}
+.sec.open .sec-hd .arr{transform:rotate(180deg)}
+.sec-bd{display:none;padding:0 1.3rem 1.3rem;border-top:1px solid var(--br)}
+.sec.open .sec-bd{display:block}
+/* HADITH / SOURCE CARDS */
+.hc{background:var(--bg3);border:1px solid #2a3a2a;border-radius:6px;padding:1.1rem 1.2rem;margin-bottom:1rem}
+.hc .href{font-size:.79rem;color:#7ab87a;font-weight:700;letter-spacing:.06em;margin-bottom:.3rem}
+.hc .htxt{font-style:italic;font-size:.86rem;color:var(--tx);line-height:1.72;margin-bottom:.55rem;border-left:3px solid #3a6a3a;padding-left:.8rem}
+.hc .hl2{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.45rem}
+.hc .hl2 span{font-size:.7rem;padding:.18rem .45rem;border-radius:3px;font-weight:600}
+.hc .hl2 .ca{background:#1a3a1a;color:#7ab87a}
+.hc .hl2 .cm{background:#3a1a1a;color:#c07070}
+.hc .hl2 .an{background:var(--bg5);color:var(--gl)}
+.hc .hnote{font-size:.8rem;color:var(--mu);line-height:1.65}
+/* BIBLE CARDS */
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:.95rem;margin:1.1rem 0}
+.pc{background:var(--bg3);border:1px solid var(--bg5);border-radius:6px;padding:.95rem 1.05rem}
+.pc .ref{font-size:.79rem;color:var(--gold);font-weight:700;letter-spacing:.05em;margin-bottom:.35rem}
+.pc .txt{font-style:italic;font-size:.86rem;color:var(--tx);line-height:1.68;margin-bottom:.5rem}
+.pc .note{font-size:.79rem;color:var(--mu);line-height:1.6}
+/* PARAPHRASE label */
+.pl{font-size:.63rem;background:var(--red);color:#e8d0d0;padding:.08rem .32rem;border-radius:2px;vertical-align:middle;margin-left:.35rem;letter-spacing:.05em}
+/* MUSLIM RESPONSE ACCORDIONS */
+.mr{background:var(--bg3);border:1px solid #3a1a1a;border-radius:6px;margin-bottom:.75rem}
+.mr-hd{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.05rem;cursor:pointer;user-select:none}
+.mr-hd:hover{background:var(--bg4)}
+.mr-hd h3{font-size:.86rem;color:#c07070;letter-spacing:.03em}
+.mr-hd .arr{color:var(--mu);transition:transform .3s;font-size:.78rem}
+.mr.open .mr-hd .arr{transform:rotate(180deg)}
+.mr-bd{display:none;padding:.75rem 1.05rem .95rem;border-top:1px solid #3a1a1a;font-size:.83rem;color:var(--mu);line-height:1.7}
+.mr.open .mr-bd{display:block}
+.mr-bd h4{color:var(--tx);font-size:.8rem;margin:.55rem 0 .28rem;letter-spacing:.04em}
+/* CHRISTIAN RESPONSE ACCORDIONS */
+.cr{background:var(--bg3);border:1px solid var(--bg5);border-radius:6px;margin-bottom:.75rem}
+.cr-hd{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.05rem;cursor:pointer;user-select:none}
+.cr-hd:hover{background:var(--bg4)}
+.cr-hd h3{font-size:.86rem;color:var(--gl);letter-spacing:.03em}
+.cr-hd .arr{color:var(--mu);transition:transform .3s;font-size:.78rem}
+.cr.open .cr-hd .arr{transform:rotate(180deg)}
+.cr-bd{display:none;padding:.75rem 1.05rem .95rem;border-top:1px solid var(--bg5);font-size:.83rem;color:var(--mu);line-height:1.7}
+.cr.open .cr-bd{display:block}
+.cr-bd h4{color:var(--tx);font-size:.8rem;margin:.55rem 0 .28rem}
+/* FAQ */
+.fi{background:var(--bg3);border:1px solid var(--br);border-radius:6px;margin-bottom:.65rem}
+.fi-hd{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1.05rem;cursor:pointer;user-select:none}
+.fi-hd:hover{background:var(--bg4)}
+.fi-hd h3{font-size:.85rem;color:var(--tx);letter-spacing:.02em}
+.fi-hd .arr{color:var(--mu);transition:transform .3s;font-size:.78rem}
+.fi.open .fi-hd .arr{transform:rotate(180deg)}
+.fi-bd{display:none;padding:.65rem 1.05rem .9rem;border-top:1px solid var(--br);font-size:.83rem;color:var(--mu);line-height:1.7}
+.fi.open .fi-bd{display:block}
+/* INFO BOXES */
+.ib{background:var(--bg3);border-left:4px solid var(--gold);border-radius:0 6px 6px 0;padding:.95rem 1.15rem;margin:.9rem 0;font-size:.86rem;line-height:1.75}
+.ib.red{border-left-color:var(--red)}
+.ib.green{border-left-color:#4a7a4a}
+.ib.blue{border-left-color:#3a5a8a}
+/* PERSPECTIVES */
+.persp{display:grid;grid-template-columns:1fr 1fr;gap:.95rem;margin:.95rem 0}
+.persp-card{background:var(--bg3);border-radius:6px;padding:.95rem 1.05rem}
+.persp-card.chr{border:1px solid var(--bg5)}
+.persp-card.isl{border:1px solid #2a3a2a}
+.persp-card h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.45rem}
+.persp-card.chr h4{color:var(--gold)}
+.persp-card.isl h4{color:#7ab87a}
+.persp-card p{font-size:.82rem;color:var(--mu);line-height:1.7}
+/* TIMELINE */
+.timeline{margin:1.1rem 0;position:relative;padding-left:1.4rem}
+.timeline::before{content:'';position:absolute;left:.32rem;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gd),transparent)}
+.tl-item{position:relative;margin-bottom:1rem;padding-left:.8rem}
+.tl-item::before{content:'';position:absolute;left:-.85rem;top:.55rem;width:8px;height:8px;background:var(--gold);border-radius:50%;border:2px solid var(--bg)}
+.tl-item .tl-date{font-size:.73rem;color:var(--gold);font-weight:700;letter-spacing:.05em;margin-bottom:.15rem}
+.tl-item p{font-size:.83rem;color:var(--mu);line-height:1.65}
+/* SOURCES */
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:.95rem;margin:.95rem 0}
+.src-card{background:var(--bg3);border:1px solid var(--br);border-radius:6px;padding:.85rem .95rem}
+.src-card h4{font-size:.79rem;color:var(--gold);margin-bottom:.45rem;letter-spacing:.04em;text-transform:uppercase}
+.src-card li{font-size:.78rem;color:var(--mu);margin-left:.9rem;margin-bottom:.18rem;line-height:1.6}
+/* BACK TO TOP */
+#btt{position:fixed;bottom:1.7rem;right:1.7rem;background:var(--bg5);border:1px solid var(--gd);color:var(--gold);padding:.45rem .65rem;border-radius:6px;cursor:pointer;font-size:.78rem;opacity:0;transition:opacity .3s;z-index:300;font-family:inherit}
+#btt.show{opacity:1}
+/* PROSE */
+.sec-bd p{font-size:.86rem;color:var(--mu);line-height:1.75;margin:.65rem 0}
+.sec-bd h3{font-size:.88rem;color:var(--gold);margin:1rem 0 .35rem;letter-spacing:.04em;text-transform:uppercase}
+.sec-bd ul{margin:.35rem 0 .55rem 1.2rem}
+.sec-bd ul li{font-size:.83rem;color:var(--mu);margin-bottom:.28rem;line-height:1.62}
+@media(max-width:680px){.persp{grid-template-columns:1fr}}
+@media(max-width:800px){
+  #sidebar{transform:translateX(-100%);transition:transform .3s}
+  #sidebar.open{transform:translateX(0)}
+  #overlay.show{display:block}
+  #main{margin-left:0}
+  #menu-btn{display:block}
+  .content{padding:1.1rem .9rem 3rem}
+  header{padding:1.9rem 1.1rem 1.7rem}
+  .st{font-size:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<div id="overlay" onclick="closeMobile()"></div>
+
+<div id="sidebar">
+  <div class="sb-logo">
+    <span class="si">☩</span>
+    <div class="st" style="font-size:.7rem;letter-spacing:.12em">THE ORTHODOX LAMP</div>
+  </div>
+  <nav id="sidenav">
+    <div class="nb">Sections</div>
+    <a href="#s1" onclick="closeMobile()">I. Introduction</a>
+    <a href="#s2" onclick="closeMobile()">II. Islamic Sources</a>
+    <a href="#s3" onclick="closeMobile()">III. Evidence for 6 and 9</a>
+    <a href="#s4" onclick="closeMobile()">IV. Alternative Interpretations</a>
+    <a href="#s5" onclick="closeMobile()">V. Marriage in the Bible</a>
+    <a href="#s6" onclick="closeMobile()">VI. Absence of Child Marriage</a>
+    <a href="#s7" onclick="closeMobile()">VII. Historical Context</a>
+    <a href="#s8" onclick="closeMobile()">VIII. Muslim Responses</a>
+    <a href="#s9" onclick="closeMobile()">IX. Christian Responses</a>
+    <a href="#s10" onclick="closeMobile()">X. FAQ</a>
+    <a href="#s11" onclick="closeMobile()">XI. Sources</a>
+  </nav>
+</div>
+
+<div id="main">
+  <div id="topbar">
+    <button id="menu-btn" onclick="toggleSidebar()">☰</button>
+    <div id="search-wrap">
+      <input id="search" type="search" placeholder="Search this page…" oninput="doSearch(this.value)">
+    </div>
+    <span id="search-info"></span>
+  </div>
+
+  <header>
+    <span class="si">☩</span>
+    <h1 class="st">THE <span>ORTHODOX</span> LAMP</h1>
+    <p class="ss">Aisha's Age, Early Marriage, Multiple Wives, and the Bible — A Historical and Scriptural Examination</p>
+    <p class="tg">"Buy the truth and do not sell it — wisdom, instruction and insight as well." — Proverbs 23:23</p>
+    <div class="orn">✦ ✦ ✦</div>
+  </header>
+
+  <div class="content">
+
+    <!-- SECTION 1: INTRODUCTION -->
+    <div class="sec open" id="s1">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">I.</span> Introduction</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <div class="ib blue">
+          <strong>A Note on Approach:</strong> This resource addresses a topic that has been used both for historical inquiry and, at times, for polemical attack. Our aim is rigorous historical analysis, not mockery or personal insult. All primary sources are cited. Muslim scholarly responses are represented fairly. The goal is honest examination of the evidence.
+        </div>
+
+        <p>Few topics in Christian-Muslim dialogue generate as much debate as the age of Aisha bint Abi Bakr at the time of her betrothal and marriage to the Prophet Muhammad. The classical Islamic tradition records that she was six years old at betrothal and nine years old when the marriage was consummated. This report, transmitted through the primary hadith collections, has been the subject of both apologetic use by Christians and significant internal debate within the Muslim scholarly community.</p>
+
+        <h3>Why This Topic Matters in Apologetics</h3>
+        <p>Christian apologists raise this topic for several reasons. First, the Qur'an and the prophetic example (<em>Sunnah</em>) are understood by Muslims as moral standards for all of humanity. If the Prophet's conduct in this area is binding on Muslims through Islamic law, then its historical examination is a legitimate theological inquiry. Second, the topic bears on the question of whether the biblical standards for marriage — which Christian apologists argue represent a higher and more protective ethic — differ meaningfully from the Islamic normative tradition. Third, the debate intersects with the question of multiple wives, as Muhammad's marriage to Aisha was one of many — a practice regulated rather than prohibited in Islamic law, but prohibited under the New Testament's teaching on marriage as an exclusive covenant.</p>
+
+        <h3>The Difference Between Historical Analysis and Personal Attack</h3>
+        <p>This resource distinguishes between (1) the historical examination of what the primary Islamic sources record, and (2) insults directed at any individual. The aim is to engage the documentary evidence — hadith collections, biographical sources (<em>sira</em>), and classical commentaries — as historical materials subject to the same scrutiny applied to any ancient document. Tone matters: this study seeks to be thorough without being contemptuous.</p>
+
+        <h3>The Question of Multiple Wives</h3>
+        <p>This resource also addresses the broader question of polygamy in both Islam and the Bible. Islamic law permits a man to marry up to four wives (Surah 4:3). Muhammad himself had multiple wives, a fact affirmed in the Qur'an (33:50, 33:28–29). The Bible contains narratives of polygamy in the Old Testament (Abraham, Jacob, David, Solomon), but Christian apologists note that the New Testament explicitly defines marriage as a monogamous covenant and that the Old Testament pattern of polygamy is consistently presented within a context of narrative tension, not divine approval.</p>
+
+        <div class="persp">
+          <div class="persp-card chr">
+            <h4>Christian Perspective</h4>
+            <p>The primary Islamic hadith tradition consistently records that Aisha was six at betrothal and nine at consummation. The Bible does not record or endorse child marriage. The New Testament standard of monogamous, mature, covenantal marriage reflects a higher ethical framework than what Islamic law permits regarding both age and plurality of wives.</p>
+          </div>
+          <div class="persp-card isl">
+            <h4>Muslim Perspective</h4>
+            <p>The marriage to Aisha was conducted according to the norms of 7th-century Arabia and was confirmed by the classical hadith tradition. Some contemporary Muslim scholars argue for a later age based on alternative historical calculations. Polygamy in Islam is regulated and conditional. Biblical patriarchs also had multiple wives and married young women by modern standards.</p>
+          </div>
+        </div>
+
+        <h3>Scope of This Study</h3>
+        <p>This resource examines: (1) what the primary Islamic sources actually say about Aisha's age; (2) the alternative reinterpretations offered by revisionist Muslim scholars; (3) what the Bible teaches about marriage, maturity, and the protection of children; (4) the historical context of marriage in the ancient Near East, Second Temple Judaism, and the Greco-Roman world; and (5) the Christian responses to common Muslim arguments. Primary sources are cited throughout and all quotations are verified or clearly marked as paraphrase.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 2: ISLAMIC SOURCES -->
+    <div class="sec" id="s2">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">II.</span> What Do the Islamic Sources Say?</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The following primary Islamic sources address Aisha's age at marriage and the topic of Muhammad's multiple wives. These are drawn from the most authoritative collections in Sunni Islam. Citations follow standard academic format for hadith literature.</p>
+
+        <div class="hc">
+          <div class="href">Sahih al-Bukhari, Vol. 5, Book 58 (Narrations of the Companions), Hadith 234</div>
+          <div class="htxt">"Narrated Aisha: that the Prophet married her when she was six years old and he consummated his marriage when she was nine years old, and then she remained with him for nine years (i.e. till his death)."</div>
+          <div class="hl2"><span class="an">Grading: Sahih (Authentic)</span><span class="ca">Christian Use</span><span class="cm">Muslim Context</span></div>
+          <div class="hnote"><strong>Source Significance:</strong> Sahih al-Bukhari is the most authoritative hadith collection in Sunni Islam, second only to the Qur'an itself. Compiled by Muhammad ibn Ismail al-Bukhari (810–870 AD), the collection is considered <em>sahih</em> (authentic) by the consensus of Sunni scholarship. This narration, reported by Aisha herself, is the foundational text in the debate. <strong>Use in Debate:</strong> Christian apologists cite it as the primary Islamic source for Aisha's age, emphasizing that it comes from Aisha's own testimony transmitted through a reliable chain. Muslim apologists respond that it must be read in historical and cultural context.</div>
+        </div>
+
+        <div class="hc">
+          <div class="href">Sahih al-Bukhari, Vol. 7, Book 62 (Wedlock/Divorce), Hadith 64</div>
+          <div class="htxt">"Narrated Aisha: that the Prophet married her when she was six years old and he consummated his marriage when she was nine years old. Hisham said: I have been informed that Aisha remained with the Prophet for nine years (i.e. till his death)."</div>
+          <div class="hl2"><span class="an">Grading: Sahih (Authentic)</span><span class="ca">Chain: Aisha → Urwah → Hisham</span></div>
+          <div class="hnote"><strong>Source Significance:</strong> This is a parallel narration in a different chapter of al-Bukhari, confirming the report from a slightly different transmission path through Hisham ibn Urwah ibn al-Zubayr — Aisha's nephew. The repetition across multiple books strengthens the classical scholarly consensus. <strong>Historical Context:</strong> Al-Bukhari applied strict criteria for hadith acceptance, requiring unbroken chains of transmitters (<em>isnad</em>) known for moral integrity and reliable memory. The age report passed his rigorous standards.</div>
+        </div>
+
+        <div class="hc">
+          <div class="href">Sahih Muslim, Book 8 (Marriage), Hadith 3309</div>
+          <div class="htxt">"Aisha reported: Allah's Apostle (may peace be upon him) married me when I was six years old, and I was admitted to his house when I was nine years old."</div>
+          <div class="hl2"><span class="an">Grading: Sahih (Authentic)</span><span class="ca">Second Most Authoritative Collection</span></div>
+          <div class="hnote"><strong>Source Significance:</strong> Sahih Muslim, compiled by Muslim ibn al-Hajjaj (c. 815–875 AD), is the second most authoritative hadith collection in Sunni Islam. Its independent attestation of the same age figures — six and nine — through different chains of transmission is significant for the historical case. The convergence of Bukhari and Muslim on the same numbers represents the strongest possible hadith attestation. <strong>Use in Debate:</strong> The double attestation in both Sahih collections means that the classical scholarly consensus is virtually unambiguous.</div>
+        </div>
+
+        <div class="hc">
+          <div class="href">Sahih Muslim, Book 8 (Marriage), Hadith 3310</div>
+          <div class="htxt">"Aisha reported that Allah's Apostle married her when she was seven years old, and she was taken to his house as a bride when she was nine, and her dolls were with her; and when he (the Apostle of Allah) died she was eighteen years old."</div>
+          <div class="hl2"><span class="an">Variant: Seven at Betrothal</span><span class="cm">Some Recensions Read Seven</span></div>
+          <div class="hnote"><strong>Source Significance:</strong> This parallel narration in Sahih Muslim records the betrothal age as seven rather than six. Muslim scholars note that the discrepancy may reflect rounding conventions or slight differences in the calculation of age in 7th-century Arabia (completed versus begun years). The consummation age of nine remains consistent. <strong>Debate Significance:</strong> Revisionist scholars sometimes cite this variant to argue that the age figures are uncertain; classical scholars respond that the discrepancy is minor and does not affect the essential report.</div>
+        </div>
+
+        <div class="hc">
+          <div class="href">Sunan Abu Dawud, Book 11 (Marriage), Hadith 2116</div>
+          <div class="htxt">"Aisha said: The Apostle of Allah (peace be upon him) married me when I was seven years old. The narrator Sulaiman said: Or six years. He had intercourse with me when I was nine years old."</div>
+          <div class="hl2"><span class="an">Grading: Sahih</span><span class="ca">Third Major Sahih Collection</span></div>
+          <div class="hnote"><strong>Source Significance:</strong> The Sunan of Abu Dawud (817–889 AD) is one of the six canonical Sunni hadith collections (<em>Kutub al-Sittah</em>). The parenthetical note "or six years" from narrator Sulaiman reflects the same uncertainty as Hadith 3310 in Sahih Muslim. The age at consummation — nine — is unambiguous across all variants. <strong>Textual Note:</strong> The parenthetical notation shows that early transmitters themselves noted the minor variant but did not find it significant enough to undermine the report.</div>
+        </div>
+
+        <div class="hc">
+          <div class="href">Ibn Hisham, Sirat Rasul Allah (Biography of the Prophet), Book of the First Hijra</div>
+          <div class="htxt">"The Prophet consummated his marriage to Aisha at Medina in the month of Shawwal, eight months after the Hijra, when she was nine years old." <span class="pl">PARAPHRASE</span></div>
+          <div class="hl2"><span class="an">Early Biography (Sira) — c. 830 AD</span></div>
+          <div class="hnote"><strong>Source Significance:</strong> Ibn Hisham's biography of Muhammad, itself an edited version of the earlier biography by Ibn Ishaq (704–768 AD), is the most important biographical source on Muhammad's life outside the hadith collections. Its independent corroboration of the nine-year age at consummation — from a non-hadith biographical tradition — strengthens the historical case that the report reflects genuine early Islamic memory. <strong>Historical Value:</strong> The Sira tradition represents a separate strand of historical transmission from the hadith collections, making the convergence of both traditions on the age nine particularly significant.</div>
+        </div>
+
+        <div class="hc">
+          <div class="href">Al-Tabari, Tarikh al-Rusul wa al-Muluk (History of Prophets and Kings), Vol. 9</div>
+          <div class="htxt">"The Prophet wrote the marriage contract with Aisha while she was six years old and consummated his marriage with her while she was nine years old and she remained with him for nine years." <span class="pl">PARAPHRASE</span></div>
+          <div class="hl2"><span class="an">Classical Historian — c. 895 AD</span></div>
+          <div class="hnote"><strong>Source Significance:</strong> Muhammad ibn Jarir al-Tabari (839–923 AD) is one of the greatest historians and Qur'anic commentators in Islamic history. His monumental history is an indispensable primary source for early Islamic history. His independent corroboration of the age report from historical sources, rather than the hadith tradition alone, adds another independent strand of attestation. <strong>Scholarly Weight:</strong> Al-Tabari's acceptance of the age report without caveat reflects the consensus of 9th–10th-century Islamic scholarship.</div>
+        </div>
+
+        <div class="hc">
+          <div class="href">Surah 33:50 (Qur'an)</div>
+          <div class="htxt">"O Prophet, indeed We have made lawful to you your wives to whom you have given their due compensation and those your right hand possesses from what Allah has returned to you [of captives] and the daughters of your paternal uncles and the daughters of your paternal aunts and the daughters of your maternal uncles and the daughters of your maternal aunts who emigrated with you and a believing woman if she gives herself to the Prophet [and] if the Prophet wishes to marry her, [this is] only for you, excluding the [other] believers."</div>
+          <div class="hl2"><span class="an">Qur'anic Sanction of Multiple Wives</span><span class="ca">Christian Use</span></div>
+          <div class="hnote"><strong>Source Significance:</strong> This verse explicitly gives Muhammad permission to marry multiple categories of women — including categories not available to other Muslim men — and is the Qur'anic basis for his marriages. It distinguishes his marriage practice from the general Muslim allowance of up to four wives (Surah 4:3), granting him additional categories. <strong>Apologetic Use:</strong> Christian apologists note that the Qur'an itself portrays a divine sanction for Muhammad's multiple marriages, making the arrangement a matter of Islamic doctrine rather than merely personal conduct.</div>
+        </div>
+
+        <div class="hc">
+          <div class="href">Surah 4:3 (Qur'an)</div>
+          <div class="htxt">"And if you fear that you will not deal justly with the orphan girls, then marry those that please you of [other] women, two or three or four. But if you fear that you will not be just, then [marry only] one or those your right hand possesses. That is more suitable that you may not incline [to injustice]."</div>
+          <div class="hl2"><span class="an">Qur'anic Regulation of Polygamy</span></div>
+          <div class="hnote"><strong>Source Significance:</strong> This is the primary Qur'anic verse regulating polygamy. It permits up to four wives with the condition of just treatment. <strong>Context:</strong> The verse was revealed in the context of caring for orphans and their property, and Muslim scholars have interpreted the justice condition as a significant limitation. Some modern Muslim thinkers, such as Fazlur Rahman and Muhammad Abduh, have argued the justice condition effectively makes polygamy impermissible in practice, as true equal justice among wives is humanly unachievable (see also Surah 4:129). <strong>Christian Use:</strong> Christian apologists contrast this with the New Testament standard of monogamy.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: EVIDENCE FOR 6 AND 9 -->
+    <div class="sec" id="s3">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">III.</span> The Evidence for Aisha Being Six and Nine</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The classical Islamic scholarly consensus that Aisha was six years old at betrothal and nine years old when the marriage was consummated rests on several converging lines of evidence. This section examines each in turn.</p>
+
+        <h3>Chain of Transmission (Isnad)</h3>
+        <p>The primary chain of transmission for the age report runs: Aisha → her nephew Urwah ibn al-Zubayr → his son Hisham ibn Urwah → subsequent transmitters. Urwah ibn al-Zubayr (c. 23–94 AH) was one of the "seven jurists of Medina" and is among the most trusted transmitters of Aisha's traditions, having grown up in her household. Hisham ibn Urwah (d. 146 AH) is rated as highly reliable by hadith scholars with only one significant criticism — that his later transmissions in Iraq showed some deterioration in his memory.</p>
+
+        <div class="hc">
+          <div class="href">Scholarly Consensus — Classical Period</div>
+          <div class="htxt">Ibn Hajar al-Asqalani (d. 1449 AD), the foremost hadith critic of the later medieval period, accepted the age reports without qualification in his famous commentary on Sahih al-Bukhari, Fath al-Bari.</div>
+          <div class="hl2"><span class="an">Classical Consensus Affirmed</span></div>
+          <div class="hnote"><strong>Significance:</strong> Ibn Hajar is considered one of the greatest hadith scholars in Islamic history. His acceptance of the age report in Fath al-Bari — the standard reference commentary on al-Bukhari — represents the mainstream of classical Sunni scholarship. <strong>Analysis:</strong> No classical hadith scholar of recognized authority is known to have questioned the age figures on grounds of chain analysis. The revisionist challenges to the age reports are exclusively a modern phenomenon, beginning in the 19th and 20th centuries in response to Western criticism.</div>
+        </div>
+
+        <div class="hc">
+          <div class="href">Legal Acceptance — Islamic Jurisprudence</div>
+          <div class="htxt">Classical Islamic jurisprudence (<em>fiqh</em>) across all four Sunni schools of law (Hanafi, Maliki, Shafi'i, Hanbali) recognized the lawfulness of marriage to a prepubescent girl, with the marriage being consummated at puberty or earlier at the husband's discretion, based in part on the precedent of Aisha's marriage.</div>
+          <div class="hl2"><span class="an">Jurisprudential Impact</span><span class="ca">Historical Significance</span></div>
+          <div class="hnote"><strong>Significance:</strong> The legal normalization of child marriage in classical Islamic jurisprudence is directly connected to the report of Aisha's age. The Hanbali and Shafi'i schools in particular cite the Aisha report as establishing the permissibility of marriage contracts for prepubescent girls. <strong>Analysis:</strong> This legal connection makes the age report not merely a biographical curiosity but a normative source for Islamic family law — which is why the question carries continuing theological significance, particularly in countries where classical fiqh informs civil law.</div>
+        </div>
+
+        <div class="hc">
+          <div class="href">The Dolls Narration — Sahih Muslim, Hadith 3311</div>
+          <div class="htxt">"Aisha reported: I used to play with dolls in the presence of the Prophet (may peace be upon him), and my girl friends also used to play with me. When Allah's Messenger (may peace be upon him) used to enter (my dwelling place) they used to hide themselves, but the Prophet would call them to join and play with me."</div>
+          <div class="hl2"><span class="an">Grading: Sahih</span><span class="ca">Corroborating Detail</span></div>
+          <div class="hnote"><strong>Significance:</strong> The narration that Aisha played with dolls in Muhammad's presence is cited by classical scholars as corroborating evidence of her young age at the time of the marriage's consummation. Islamic jurisprudence generally prohibits figurative images, but classical scholars note that pre-pubescent girls were permitted to play with toy figurines, and that Muhammad's tolerance of this behavior further confirms Aisha's status as a child. <strong>Analysis:</strong> This narration is significant because it provides an indirect, independent confirmation of her age at consummation — not as a number but as a behavioral detail consistent with childhood.</div>
+        </div>
+
+        <div class="hc">
+          <div class="href">The Swing Narration — Sahih al-Bukhari, Hadith 5133</div>
+          <div class="htxt">"Narrated Aisha: I used to play on a swing, and my girl friends would come to me. Then the Prophet would come in, and they would feel shy and go away. The Prophet would usher them back."</div>
+          <div class="hl2"><span class="an">Corroborating Detail</span></div>
+          <div class="hnote"><strong>Significance:</strong> Playing on a swing is another behavioral detail consistent with childhood and used by classical scholars as a corroborative detail supporting Aisha's young age. <strong>Analysis:</strong> The pattern across these narrations is consistent: Aisha's own narrations about her marriage include behavioral details — playing with dolls, playing on swings, being unfamiliar with what was happening at consummation — that are consistent with a very young age and that she apparently did not consider shameful to report.</div>
+        </div>
+
+        <div class="hc">
+          <div class="href">Modern Scholarly Assessment (Non-Muslim)</div>
+          <div class="htxt">Historians of early Islam, including W. Montgomery Watt (Muhammad: Prophet and Statesman, 1961), F.E. Peters (Muhammad and the Origins of Islam, 1994), and Karen Armstrong (Muhammad: A Biography of the Prophet, 1991) accept the traditional age reports as historically attested, while differing in their assessment of their ethical significance.</div>
+          <div class="hl2"><span class="an">Academic Consensus</span></div>
+          <div class="hnote"><strong>Significance:</strong> Western academic scholars who study early Islam as a historical phenomenon — not primarily as apologists — have accepted the traditional age reports as historically reliable. This separates the question of historical authenticity from the separate question of ethical evaluation. <strong>Analysis:</strong> The historical question (how old was Aisha?) and the ethical question (how should we evaluate this?) are distinct. The historical evidence supports the traditional report.</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- SECTION 4: ALTERNATIVE MUSLIM INTERPRETATIONS -->
+    <div class="sec" id="s4">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">IV.</span> Alternative Muslim Interpretations</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>Beginning in the 19th century and accelerating in the 20th, a number of Muslim scholars and writers have proposed alternative chronologies that would place Aisha's age at consummation as higher than nine — typically between fourteen and nineteen. These arguments deserve fair examination. They represent a minority position within Islamic scholarship, and the classical consensus remains the majority view.</p>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Argument 1: The Asma Chronology (Sister's Age Calculation)</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>The Argument</h4>
+            <p>Some revisionist scholars, including Habib ur Rahman Kandhlawi (<em>Muhammadan Criticism of Hadith</em>, 1900s) and T.O. Shanavas (<em>Islamic Theory of Evolution</em>), argue that Aisha's age can be calculated through her sister Asma bint Abi Bakr. Classical sources record that Asma was ten years older than Aisha and was approximately twenty-seven years old at the time of the Hijra (622 AD). If Asma was twenty-seven at the Hijra and was ten years older than Aisha, then Aisha would have been approximately seventeen at the Hijra — making her approximately nineteen at the time of consummation (624 AD), not nine.</p>
+            <h4>Problems with the Argument</h4>
+            <p>The classical source for Asma's age at death is Ibn Kathir's al-Bidaya wa al-Nihaya, which records she died at ninety-nine or 100 years old in 73 or 74 AH. Working backward places her birth around 28 BH (Before Hijra). The statement that Asma was "ten years older than Aisha" comes from Ibn Kathir and other late sources, but this is itself a deduction — Ibn Kathir is working backward from death dates, not from a direct early source. The argument thus rests on a chain of inferences, not on any primary early source for Asma's birth year that would directly contradict the Aisha age reports in Bukhari and Muslim.</p>
+            <h4>Scholarly Evaluation</h4>
+            <p>Most mainstream hadith scholars, including Sheikh Muhammad Mustafa al-Azami, have examined the Asma chronology and found it methodologically weaker than the direct hadith evidence. The direct narrations of Aisha herself, transmitted through multiple reliable chains and collected by the strictest hadith critics in Islamic history, outweigh indirect chronological deductions from secondary sources.</p>
+          </div>
+        </div>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Argument 2: The Battle of Badr Calculation</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>The Argument</h4>
+            <p>This argument holds that a narration in Sahih al-Bukhari states that Aisha participated in the Battle of Badr (624 AD), and that participants were required to be of a minimum age — implying she was older than nine at that time. Therefore, she was older than nine at consummation.</p>
+            <h4>Problems with the Argument</h4>
+            <p>The narration in question (Bukhari, Book of Military Campaigns) records Aisha accompanying the army and tending to the wounded — but does not state she participated in combat. Non-combatant presence did not require a minimum age. Aisha herself describes carrying water to the fighters and nursing the wounded as a young girl. The claim that a minimum age was required for non-combat accompaniment is an assumption not supported by the classical sources.</p>
+            <h4>Scholarly Evaluation</h4>
+            <p>This argument has been examined and rejected by the majority of classical and contemporary hadith scholars. The Battle of Badr narrative is consistent with a nine or ten-year-old girl in a support role, not as a combatant. The argument requires reading an age requirement into the text that is not explicitly present.</p>
+          </div>
+        </div>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Argument 3: The Hisham ibn Urwah Memory Critique</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>The Argument</h4>
+            <p>Some revisionist scholars, notably Maulana Wahiduddin Khan and Javed Ahmed Ghamidi, have argued that the primary transmitter of the age reports — Hisham ibn Urwah — was known to have experienced memory deterioration in his later years in Iraq, and that his Iraqi transmissions (including the age reports) are therefore less reliable than his Medinan transmissions. On this basis, they argue the age reports should be considered weak.</p>
+            <h4>Problems with the Argument</h4>
+            <p>The primary critiques of Hisham's late-period transmission come from the 8th-9th century hadith critics Malik ibn Anas and Yahya ibn Said al-Qattan — who noted some unevenness in his Iraqi transmissions but did not declare him unreliable (<em>da'if</em>). More importantly, the age report is not unique to Hisham's transmission: it appears in multiple chains, including through Abd al-Rahman ibn al-Qasim and other transmitters independent of Hisham. Imam Muslim includes the report through multiple chains in Sahih Muslim, which substantially undermines the argument that the report depends solely on Hisham's potentially weakened memory.</p>
+            <h4>Scholarly Evaluation</h4>
+            <p>This is the most sophisticated of the revisionist arguments and deserves serious engagement. The response — that the age report is multiply attested through independent chains — is the standard classical response and represents the mainstream hadith-critical assessment. The revisionist position on this point remains a minority scholarly view.</p>
+          </div>
+        </div>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Argument 4: The "Mature Woman" Descriptions</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>The Argument</h4>
+            <p>Some modern Muslim apologists argue that various narrations describe Aisha as exhibiting the behavior of a mature, adult woman in intellectual and religious discussions, and that this is inconsistent with her being nine years old. They suggest she must have been older.</p>
+            <h4>Problems with the Argument</h4>
+            <p>The narrations describing Aisha's intellectual engagement — including her role as a major hadith transmitter (she is responsible for approximately 2,210 narrations) and her theological disputes — span her entire life, not only the period immediately following her marriage. She lived until approximately 58 AH (c. 678 AD) and was an intellectual authority in Islamic scholarship for decades after Muhammad's death. The descriptions of her mature conduct come from throughout her adult life, not from the period immediately after her marriage at nine.</p>
+            <h4>Scholarly Evaluation</h4>
+            <p>This argument conflates descriptions of Aisha's adult scholarly life with the time of her marriage. It does not constitute evidence against the traditional age reports and is generally not advanced by mainstream Muslim hadith scholars.</p>
+          </div>
+        </div>
+
+        <div class="ib">
+          <strong>Summary:</strong> The alternative age interpretations represent an important internal Muslim conversation and deserve respectful engagement. However, as examined above, each argument faces significant methodological challenges when assessed against the standards of classical hadith criticism. The majority position of Sunni Islamic scholarship — classical and contemporary — affirms the traditional age reports from Sahih al-Bukhari and Sahih Muslim.
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: MARRIAGE IN THE BIBLE -->
+    <div class="sec" id="s5">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">V.</span> Marriage in the Bible</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The following passages address what the Bible teaches about marriage: its covenant nature, its protection of the vulnerable, its sexual ethics, and its standard of mutual dignity. These passages form the scriptural foundation for the Christian ethical critique of child marriage and unrestricted polygamy.</p>
+
+        <div class="pc-grid">
+          <div class="pc">
+            <div class="ref">Genesis 2:24</div>
+            <div class="txt">"Therefore a man shall leave his father and his mother and hold fast to his wife, and they shall become one flesh."</div>
+            <div class="note"><strong>Covenant Foundation:</strong> Marriage is defined as a covenant between one man and one woman ("his wife" — singular) in a permanent, leaving-and-cleaving bond. This foundational text establishes the biblical norm of monogamy as the created ideal. <strong>Analysis:</strong> Jesus explicitly appeals to this text (Matt 19:4–6) as the definitive standard for marriage, bypassing the Mosaic regulations on divorce and implicitly bypassing polygamous arrangements recorded in the patriarchal narratives. The "one flesh" language implies exclusive covenant union.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Matthew 19:4–6</div>
+            <div class="txt">"Have you not read that he who created them from the beginning made them male and female, and said, 'Therefore a man shall leave his father and his mother and hold fast to his wife, and the two shall become one flesh'? So they are no longer two but one flesh. What therefore God has joined together, let not man separate."</div>
+            <div class="note"><strong>Jesus on Marriage:</strong> Jesus reaffirms the Genesis standard — one man, one woman, permanent union — as the definitive form of marriage. The phrase "the two shall become one flesh" deliberately uses the numeral "two," implying exclusivity. <strong>Analysis:</strong> By citing Genesis 2 rather than the Mosaic provisions, Jesus elevates the creation ordinance above cultural accommodation. This is the basis for the Christian teaching that monogamy is not culturally relative but theologically normative.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Proverbs 5:18–19</div>
+            <div class="txt">"Let your fountain be blessed, and rejoice in the wife of your youth, a lovely deer, a graceful doe. Let her breasts fill you at all times with delight; be intoxicated always in her love."</div>
+            <div class="note"><strong>Rejoicing in One Wife:</strong> The wisdom literature commends delight in one's wife ("the wife" — singular) rather than sexual relationship with multiple women. The phrase "wife of your youth" suggests a long-term, maturing covenant relationship. <strong>Analysis:</strong> The context of Proverbs 5 is a warning against the "forbidden woman" and an exhortation to find full satisfaction in one's own wife. The assumption throughout is monogamous faithfulness.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Ephesians 5:25–33</div>
+            <div class="txt">"Husbands, love your wives, as Christ loved the church and gave himself up for her… In the same way husbands should love their wives as their own bodies… 'the two shall become one flesh.'"</div>
+            <div class="note"><strong>Sacrificial Covenant Love:</strong> Paul's teaching on marriage uses Christ's self-giving love for the Church as the measure of a husband's love for his wife. The singular "wife" and the quotation of Genesis 2:24 confirms the New Testament standard of exclusive, sacrificial, monogamous covenant. <strong>Analysis:</strong> The theological grounding of marriage in the Christ-Church relationship makes the biblical marriage standard more than a cultural convention — it is a theological sign pointing to the relationship between God and his people.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">1 Corinthians 7:2–4</div>
+            <div class="txt">"But because of the temptation to sexual immorality, each man should have his own wife and each woman her own husband. The husband should give to his wife her conjugal rights, and likewise the wife to her husband."</div>
+            <div class="note"><strong>Mutual Obligation and Monogamy:</strong> Paul's instruction on marriage is explicitly bilateral — husband and wife each having authority over the other's body. The singular "wife" and "husband" establishes the one-to-one covenant. The mutual authority teaching is strikingly egalitarian for its cultural context. <strong>Analysis:</strong> The mutuality of the conjugal obligation — husband AND wife each with authority — stands in contrast to the asymmetric structure of Islamic marriage law, where divorce rights, inheritance, and testimony are not treated equally between men and women.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">1 Timothy 3:2, 12</div>
+            <div class="txt">"Therefore an overseer must be above reproach, the husband of one wife…" "Let deacons each be the husband of one wife."</div>
+            <div class="note"><strong>Church Leadership Standard:</strong> Church leaders are explicitly required to be "husband of one wife" (<em>mias gunaikos andra</em> — "a one-woman man"). This standard, applied to those who model Christian life, reflects the New Testament expectation of monogamy as the normative Christian marriage pattern. <strong>Analysis:</strong> While debated in some denominations regarding whether this prohibits remarriage or simply polygamy, the phrase unambiguously establishes singular spousal commitment as the ideal for Christian leadership and by extension the Christian community.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Psalm 128:3</div>
+            <div class="txt">"Your wife will be like a fruitful vine within your house; your children will be like olive shoots around your table."</div>
+            <div class="note"><strong>Family as Blessing:</strong> The Psalmist's vision of the blessed family is one wife, children together — a picture of the family as a unified covenant household. The singular "wife" is consistent throughout the wisdom literature. <strong>Analysis:</strong> The poetry of the wisdom literature consistently employs the singular for the wife, reflecting the normative ideal even in a culture where polygamy occasionally occurred among the wealthy and powerful.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Song of Songs 4:12</div>
+            <div class="txt">"A garden locked is my sister, my bride, a spring locked, a fountain sealed."</div>
+            <div class="note"><strong>Purity Before Marriage:</strong> The Song of Songs celebrates the exclusivity and purity of the marital relationship, using the imagery of a "locked garden" and "sealed fountain" to describe the bride's sexual integrity preserved for her husband alone. <strong>Analysis:</strong> The sexual ethics of the Song of Songs presuppose an exclusive, covenant relationship in which sexual intimacy is reserved for the marriage bond. The imagery is incompatible with casual or coercive sexual unions.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Deuteronomy 22:28–29</div>
+            <div class="txt">"If a man meets a virgin who is not betrothed, and seizes her and lies with her, and they are found, then the man who lay with her shall give to the father of the young woman fifty shekels of silver, and she shall be his wife."</div>
+            <div class="note"><strong>Protection of Women:</strong> This passage is often misread as endorsing sexual violence. It is better understood as a provision requiring a man who has violated a woman to take permanent financial and marital responsibility for her — protecting her from social and economic abandonment in an ancient Near Eastern context where an unbetrothed violated woman had few options. <strong>Analysis:</strong> Read in its cultural context, this law is a protection mechanism, not an endorsement of violence. The financial penalty and permanent obligation were designed to prevent abandonment of violated women — a specific vulnerability in ancient society.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Malachi 2:14–16</div>
+            <div class="txt">"…the Lord was witness between you and the wife of your youth, to whom you have been faithless, though she is your companion and your wife by covenant… So guard yourselves in your spirit, and let none of you be faithless to the wife of your youth."</div>
+            <div class="note"><strong>Marriage as Covenant:</strong> Malachi's prophetic rebuke of Israelite men for "treachery" against their wives describes marriage explicitly as a covenant (<em>berit</em>), witnessed by God. The term carries the weight of a legal treaty — a binding, solemn agreement. <strong>Analysis:</strong> The covenant character of marriage in Malachi is significant: it makes faithfulness to one's wife a matter of fidelity to God himself, not merely a social convention. This theological grounding makes marital ethics a religious, not merely cultural, matter.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Matthew 5:27–28</div>
+            <div class="txt">"You have heard that it was said, 'You shall not commit adultery.' But I say to you that everyone who looks at a woman with lustful intent has already committed adultery with her in his heart."</div>
+            <div class="note"><strong>Jesus on Sexual Ethics:</strong> Jesus extends the prohibition on adultery from outward act to inner disposition — establishing an extraordinarily high standard of sexual purity that operates at the level of thought, not merely behavior. <strong>Analysis:</strong> This ethical standard — internal purity, not merely external compliance — sets the New Testament sexual ethic apart from legal minimalism. It implies that a truly biblical marriage is characterized not by what is legally permitted but by what honors the dignity and exclusive claim of one's covenant partner.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Hebrews 13:4</div>
+            <div class="txt">"Let marriage be held in honor among all, and let the marriage bed be undefiled, for God will judge the sexually immoral and adulterous."</div>
+            <div class="note"><strong>Marriage as Honorable and Exclusive:</strong> The writer of Hebrews calls marriage universally honorable and the marriage bed exclusively undefiled — with divine judgment awaiting those who violate it. The unqualified term "marriage" (singular relationship) is used throughout. <strong>Analysis:</strong> The New Testament consistently treats marriage as a singular, exclusive relationship. The passage leaves no room for legally permitted additional relationships — the marriage covenant is between two persons, to be honored and kept undefiled by any external sexual relationship.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: ABSENCE OF CHILD MARRIAGE IN SCRIPTURE -->
+    <div class="sec" id="s6">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">VI.</span> The Absence of Child Marriage in Scripture</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>A common Muslim apologetic response to the question of Aisha's age is to point to the Bible's own marriage narratives and to assert that the Bible either endorses or is silent about child marriage. This section examines that claim carefully.</p>
+
+        <h3>Does the Bible Record Child Marriages?</h3>
+        <p>The Bible does not explicitly record any marriage in which the age of a spouse is specified as being prepubescent or a young child. The ages of biblical spouses are almost never stated explicitly. Where ages are given, they are typically not given in the context of marriage contracts. The major biblical marriages — Abraham and Sarah, Isaac and Rebekah, Jacob, Ruth and Boaz, Mary and Joseph — do not have explicit ages recorded in the biblical text. This absence of explicit ages means the Bible neither explicitly endorses nor explicitly prohibits child marriage on the basis of age alone; however, several other biblical data points are relevant.</p>
+
+        <h3>The Case of Rebekah</h3>
+        <div class="ib">
+          <strong>The Claim:</strong> Some argue that Rebekah was very young — possibly as young as three — at the time of her marriage to Isaac, based on a reading of Genesis 23–24 alongside a chronology in Genesis 22 that places her birth shortly before her marriage arrangement. <strong>The Evidence:</strong> This chronology is not explicit in the Hebrew text but is a rabbinic inference from Genesis Rabbah (a medieval midrash). The biblical text in Genesis 24 describes Rebekah as a young woman (<em>na'arah</em>) drawing water at a public well — a task requiring physical maturity. The text also records her consent to the marriage (24:57–58), which implies decision-making capacity. Classical Jewish marriage customs placed the minimum age for betrothal at twelve for girls (based on the appearance of puberty). There is no textual evidence that Rebekah was below this age.
+        </div>
+
+        <h3>The Case of Mary, Mother of Jesus</h3>
+        <div class="ib">
+          <strong>The Claim:</strong> Mary was likely twelve to fourteen years old at the time of the Annunciation, which is often cited as evidence that the Bible endorses very young marriage. <strong>The Evidence:</strong> Mary's age is never stated in the biblical text. The estimate of twelve to fourteen comes from inferences about Jewish betrothal customs in Second Temple Judaism, not from any explicit biblical statement. Furthermore, the comparison between Mary and Aisha is asymmetric: (1) Mary's betrothal to Joseph was not consummated — her first pregnancy was via miraculous conception, and the Gospel narrative consistently treats their marriage as a chaste relationship pending her presentation to Joseph. (2) Even if Mary was twelve to fourteen, this would reflect the minimum age for betrothal in Jewish custom — not nine, which is below even that cultural threshold. (3) The silence of the Bible about Mary's exact age is categorically different from the explicit affirmation of Aisha's age in the primary Islamic hadith tradition.
+        </div>
+
+        <h3>Biblical Expectations of Maturity</h3>
+        <p>Several biblical texts imply that marriage was expected to follow the attainment of physical and social maturity:</p>
+        <ul>
+          <li><strong>Ezekiel 16:7–8:</strong> God's covenantal relationship with Jerusalem is described using the metaphor of a young woman reaching "the age for love" — implying that marriage follows the attainment of mature womanhood, not childhood.</li>
+          <li><strong>1 Corinthians 7:36:</strong> Paul refers to "his virgin" being "past her prime" (<em>hyperakmos</em>), which implies an expected time for marriage following maturity — the phrase suggests waiting too long, implying there is a right time connected to mature adulthood.</li>
+          <li><strong>Song of Songs 8:8–9:</strong> The brothers of the young woman speak of waiting until she is "grown" before engaging in betrothal negotiations — explicitly connecting readiness for marriage with physical and social maturity.</li>
+        </ul>
+
+        <h3>Jewish Marriage Customs in the Talmudic Period</h3>
+        <p>While some rabbinic texts discuss betrothal at ages as young as twelve (for girls) and thirteen (for boys) as minimum thresholds, these represent the legal floor — the earliest age at which betrothal was considered valid. The Talmud (Kiddushin 41a) discourages marrying off a minor daughter without the girl's full informed consent once she has reached mature age. Later rabbinic authorities, including Maimonides, stressed that a father should not betroth his daughter until she was old enough to indicate her own preference (Mishne Torah, Ishut 3:19).</p>
+
+        <h3>Early Christian Teaching on Marriage</h3>
+        <p>The early Christian Fathers generally followed Jewish custom regarding minimum marriage age and were not advocates of child marriage. Tertullian (c. 200 AD), writing about Christian marriage, envisions it as a relationship between adult believers capable of mutual spiritual support and shared faith. John Chrysostom (c. 390 AD) in his homilies on marriage emphasizes the mutual joy and honor that should characterize Christian marriage — a framework incompatible with the marriage of a prepubescent child. The Didache and other early Christian documents on Christian life make no provision for child marriage and reflect a community norm of mature Christian marriage as a covenant of two believers.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 7: HISTORICAL CONTEXT -->
+    <div class="sec" id="s7">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">VII.</span> Historical Context of Marriage in the Ancient World</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>Understanding the historical context of marriage in the ancient world is essential for a fair evaluation of the Islamic Dilemma's apologetic use of Aisha's age. The context is complex and does not uniformly support the claim that all ancient cultures married prepubescent children.</p>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">Ancient Israel (c. 1200–400 BC)</div>
+            <p>Marriage in ancient Israel was typically arranged by families and occurred soon after puberty. The minimum age implied by the Mosaic law is connected to physical maturity — the laws regarding female bodily functions (Leviticus 15) presuppose adult women, and the marriage narratives consistently involve women with agency and social presence. There is no ancient Israelite parallel to betrothal at six and consummation at nine.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Second Temple Judaism (c. 200 BC – AD 100)</div>
+            <p>Talmudic sources establish minimum marriage ages of twelve for girls and thirteen for boys, connected to the onset of puberty (<em>she'at bagrat</em>). These were floors, not targets. The Jewish historian Josephus (c. AD 90) describes betrothal as preceding marriage, with the expectation that a girl be of marriageable age — conventionally understood as post-pubescent. The Qumran community (Dead Sea Scrolls) and early Rabbinic sources do not record betrothal of girls as young as six.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Greco-Roman World (c. 300 BC – AD 300)</div>
+            <p>Roman law set the minimum age for girls at twelve and for boys at fourteen — the ages at which Roman medical and legal authorities considered puberty to have occurred. While marriages in the Roman upper classes sometimes occurred at or shortly after these minimum ages for dynastic purposes, the legal minimum of twelve reflects a consensus that prepubescent marriage was not normative. Girls younger than twelve could be betrothed but the marriage could not legally be consummated until twelve. The Roman practice — whatever its shortcomings — did not normalize sexual consummation at nine.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Pre-Islamic Arabia (c. 400–622 AD)</div>
+            <p>Pre-Islamic Arabian marriage customs were diverse. Polygamy, temporary marriage (<em>mut'a</em>), and various forms of marital arrangement existed across the Arabian peninsula. Classical Arabic sources do not, however, present the consummation of marriage at nine as a universal norm even within pre-Islamic Arabia. The marriage to Aisha is cited as exceptional even in early Islamic sources, which note that she was the only virgin Muhammad married (the others were widows), and that the betrothal at six was arranged by Muhammad's companions rather than being a typical family arrangement.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Early Christianity (c. AD 100–400)</div>
+            <p>Early Christian writers, while operating within cultures that permitted young marriage, consistently emphasized the covenant character, permanence, and mutual dignity of Christian marriage. The Council of Ancyra (314 AD) addressed abuses in Christian marriage practice. By the later patristic period, canonical minimum ages for marriage in Christian communities were being established — reflecting the church's concern for the dignity of women and children in marriage rather than mere compliance with the lowest legal standard.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Classical Islamic Period (AD 622–1200)</div>
+            <p>The marriage to Aisha became normative within classical Islamic jurisprudence. The Hanafi school permitted marriage contracts for prepubescent girls with paternal consent and set nine as the minimum age for consummation. The Shafi'i school permitted consummation when a girl could "bear it" regardless of age. The Hanbali and Maliki schools took similar positions. This legal framework, derived in part from the Aisha precedent, differed from the Roman, Jewish, and Byzantine legal minimums of twelve.</p>
+          </div>
+        </div>
+
+        <h3>The "Everyone Did It" Argument — A Critical Assessment</h3>
+        <p>A common apologetic response is to argue that since all ancient cultures married young, the marriage to Aisha should not be held against Muhammad. This argument has several weaknesses:</p>
+        <ul>
+          <li><strong>Factual inaccuracy:</strong> Not all ancient cultures practiced consummation at nine. Roman, Jewish, and Byzantine law set minimum consummation ages at twelve — one-third older than nine. Even within 7th-century Arabia, the consummation of a marriage at nine is not documented as a universal norm.</li>
+          <li><strong>Universal prophethood claim:</strong> The Islamic tradition presents Muhammad not as a man of his time and place but as a universal prophet whose example (<em>Sunnah</em>) is binding guidance for all humanity in all ages. If his example is a universal moral template, it cannot simultaneously be excused on the grounds of cultural relativity. A Christian response is that this asymmetry makes the cultural context argument self-undermining within the Islamic theological framework.</li>
+          <li><strong>The biblical contrast:</strong> The Bible does not record explicit prophetic examples of prepubescent consummation. Even in patriarchal narratives where marriage ages are unspecified, there is no prophetic example of marrying and consummating a marriage with a nine-year-old that is presented as normative divine instruction.</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <!-- SECTION 8: COMMON MUSLIM RESPONSES -->
+    <div class="sec" id="s8">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">VIII.</span> Common Muslim Responses</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>Muslim scholars and apologists have offered several responses to the Christian critique of Aisha's age and Muhammad's multiple wives. These responses are presented fairly before Christian analysis is offered.</p>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Response 1: It Was Normal for the Time and Culture</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>The Argument</h4>
+            <p>Many Muslim apologists argue that marriage at a young age was the universal norm in 7th-century Arabia and the ancient world generally, and that applying modern Western standards to 7th-century Arabia is anachronistic and unfair. By the standards of his time and culture, Muhammad's marriage to Aisha was not unusual.</p>
+            <h4>Historical Evidence Offered</h4>
+            <p>Proponents cite the widespread ancient practice of arranged marriages shortly after puberty, the shorter average life expectancy in pre-modern societies, and the practice of betrothal contracts being made while children were young as a social stability mechanism. They also note that early marriage was common in medieval Europe, ancient Rome, and Second Temple Judaism.</p>
+            <h4>Christian Analysis</h4>
+            <p>This response faces a fundamental tension within Islamic theology: if Muhammad is a universal prophet whose example is binding for all of humanity in all times, then his conduct cannot simultaneously be excused on the grounds of cultural relativity. Either his example transcends his time and culture (in which case it must be defended on its own merits) or it is time-bound (in which case the Sunnah cannot be a universal moral template). Additionally, as noted in Section VII, consummation at nine was not the universal ancient norm — Jewish, Roman, and Byzantine law all set twelve as the minimum, which suggests that even within pre-modern legal frameworks, nine-year-old consummation was at the lower end of what was culturally practiced.</p>
+          </div>
+        </div>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Response 2: The Bible Contains Young Marriages (Mary, Rebekah)</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>The Argument</h4>
+            <p>Muslim apologists frequently argue that Mary, the mother of Jesus, was likely twelve to fourteen years old at the time of her betrothal to Joseph, and that Rebekah may have been very young at her betrothal to Isaac. If the Bible's own figures were married young, Christians are inconsistent to object to Aisha's age.</p>
+            <h4>Historical Evidence Offered</h4>
+            <p>The estimate of Mary's age comes from Jewish betrothal customs of the period, not from the biblical text. Some Eastern Christian traditions and apocryphal texts (Protoevangelium of James) place Mary's age at twelve to fourteen. Similarly, some rabbinic midrashic traditions suggest Rebekah was very young at her betrothal.</p>
+            <h4>Christian Analysis</h4>
+            <p>Several distinctions are relevant: (1) Mary's age is never stated in the canonical Bible — it is an inference from cultural context, not an explicit biblical affirmation. Aisha's age is explicitly stated in the most authoritative Islamic sources in first-person narration. (2) Even if Mary was twelve to fourteen at betrothal, this is above the age of nine at consummation. (3) The canonical Gospels record no consummation of Mary's marriage before the birth of Jesus — her first pregnancy was a miraculous conception, and the text implies Joseph did not consummate the marriage until after Jesus's birth (Matt 1:25). (4) Biblical silence about a practice is categorically different from a prophetic example that is taken as normatively binding for all Muslims.</p>
+          </div>
+        </div>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Response 3: Muhammad Married Older Widows — Aisha Was an Exception</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>The Argument</h4>
+            <p>Muhammad's other wives were predominantly mature widows — Khadijah was approximately forty years old when they married and was fifteen years his senior. This shows his marriages were primarily for social and political alliance, not personal attraction to young women. The marriage to Aisha was exceptional.</p>
+            <h4>Historical Evidence Offered</h4>
+            <p>Muhammad's first and longest marriage was to Khadijah (approximately AD 595–619), who was significantly older than him and remained his only wife for twenty-five years. Many of his later marriages were to widows or divorcees of companions who had died in battle. These marriages served social functions: cementing alliances, caring for widows, and establishing legal and theological precedents.</p>
+            <h4>Christian Analysis</h4>
+            <p>The argument partially concedes the unusual character of the Aisha marriage, which is significant. However, it does not resolve the issue: (1) Even if exceptional, the Aisha marriage was confirmed by divine revelation (Sahih Bukhari, 5:57:43 — Muhammad reports receiving permission via dream) and thus carries prophetic sanction, not merely social context. (2) The marriage to Aisha still established a legal precedent in Islamic jurisprudence for prepubescent marriage that has been applied across cultures and centuries. (3) The total number of Muhammad's wives — typically counted at eleven or thirteen — itself requires theological justification, which the Qur'an provides in Surah 33:50 but which the New Testament does not permit for Christian leadership (1 Tim 3:2).</p>
+          </div>
+        </div>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Response 4: The Bible's Patriarchs Had Multiple Wives Too</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>The Argument</h4>
+            <p>Abraham had Sarah and Hagar; Jacob had four wives; David had multiple wives and concubines; Solomon had seven hundred wives and three hundred concubines (1 Kings 11:3). Christians are therefore inconsistent to critique Islamic polygamy when their own scriptures contain extensive polygamy.</p>
+            <h4>Historical Evidence Offered</h4>
+            <p>The biblical record of polygamy among the patriarchs and kings is extensive and factually accurate. The Old Testament law does not explicitly prohibit polygamy, and Deuteronomy 21:15 appears to regulate it ("If a man has two wives…"). These facts are not in dispute.</p>
+            <h4>Christian Analysis</h4>
+            <p>The Christian response involves several key distinctions: (1) <strong>Descriptive vs. Prescriptive:</strong> The Bible records polygamy but consistently presents it within narratives of conflict, jealousy, and dysfunction — Abraham and Hagar produce generational conflict; Jacob's multiple wives create sibling rivalry leading to Joseph's slavery; David's polygamy produces Absalom's rebellion; Solomon's wives "turn his heart away from God" (1 Kings 11:3–4). The biblical narrative consistently frames polygamy as problematic rather than ideal. (2) <strong>Progressive Revelation:</strong> The New Testament explicitly restores the Genesis standard of one man, one woman (Matt 19:4–6) and requires church leaders to be "husband of one wife" (1 Tim 3:2). Jesus's explicit restatement of the Genesis norm supersedes the Mosaic accommodation. (3) <strong>The Islamic Contrast:</strong> The Qur'an positively regulates polygamy as an ongoing right (Surah 4:3) and grants Muhammad an expanded category (Surah 33:50). The trajectory is different: the Bible moves from accommodation of polygamy toward monogamy; Islamic law institutionalizes it.</p>
+          </div>
+        </div>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Response 5: Modern Standards Cannot Be Applied to Ancient History</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>The Argument</h4>
+            <p>Applying 21st-century moral standards to 7th-century Arabia is anachronistic and constitutes presentism. Moral standards evolve; what was acceptable in one era may not be so in another. Christians who condemn Muhammad's marriage to Aisha are using modern standards that did not exist in the 7th century.</p>
+            <h4>Historical Evidence Offered</h4>
+            <p>The argument draws on historical relativism: different societies have had different conceptions of childhood, adulthood, and marriage suitability. Life expectancy was shorter, childhood as a distinct protected phase of life is a modern concept (per Philippe Ariès's <em>Centuries of Childhood</em>, 1960), and the institutions of compulsory education and legal age of majority that define childhood today did not exist in the ancient world.</p>
+            <h4>Christian Analysis</h4>
+            <p>The Christian response distinguishes between two types of moral critique: (1) <strong>The internal critique:</strong> The primary Christian apologetic use of Aisha's age is not simply "this is wrong by modern standards" but rather "this is inconsistent with the Bible's own standards" — which predate Muhammad by centuries. The biblical ethics of marriage protection and maturity are not modern inventions. (2) <strong>The universal prophethood problem:</strong> As above, if Muhammad's example is a moral template for all of humanity in all ages, the cultural relativity defense is self-undermining. (3) <strong>The legal impact argument:</strong> The apologetic concern is not abstract history but the ongoing influence of the Aisha precedent in contemporary Islamic family law — in countries where classical fiqh influences civil law, child marriage continues to occur. The historical debate thus has current moral stakes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 9: CHRISTIAN RESPONSES -->
+    <div class="sec" id="s9">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">IX.</span> Christian Responses</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The following responses address the main dimensions of the apologetic question from a Christian perspective, drawing on biblical principles, historical evidence, and theological reasoning.</p>
+
+        <div class="cr">
+          <div class="cr-hd" onclick="tcr(this)">
+            <h3>Response A: The Biblical Standard of Marriage as Covenant</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="cr-bd">
+            <h4>The Biblical Argument</h4>
+            <p>The Bible's theology of marriage is grounded in covenant: a binding, mutual, God-witnessed agreement between two people capable of consent and commitment (Malachi 2:14). The covenant nature of marriage implies that both parties must be capable of meaningful, informed consent — a capacity that presupposes sufficient maturity.</p>
+            <h4>Application to the Evidence</h4>
+            <p>A six-year-old child cannot meaningfully consent to a lifelong covenant. While ancient cultures did not universally require explicit female consent to marriage contracts, the biblical marriage ideal — rooted in Genesis 2 and affirmed by Jesus in Matthew 19 — is a voluntary, mutual, enduring covenant. The New Testament's bilateral obligation of husband and wife (1 Cor 7:3–4) implies two adults capable of mutual responsibility.</p>
+            <h4>The Monogamy Standard</h4>
+            <p>Jesus's explicit return to the "two shall become one flesh" standard of Genesis 2 (Matthew 19:4–6) establishes monogamy not as a culturally relative norm but as the creation ordinance. The New Testament consistently uses the singular "wife" in the context of marriage ethics (Eph 5:25, 1 Tim 3:2, Heb 13:4). This standard, established before Muhammad and affirmed by the Christian community continuously since the 1st century, provides the theological basis for the Christian critique of polygamy.</p>
+          </div>
+        </div>
+
+        <div class="cr">
+          <div class="cr-hd" onclick="tcr(this)">
+            <h3>Response B: The Protection of Children in Scripture</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="cr-bd">
+            <h4>Jesus's Teaching on Children</h4>
+            <p>The Gospels record Jesus's explicit and emphatic protection of children from harm: "Whoever causes one of these little ones who believe in me to sin, it would be better for him to have a great millstone fastened around his neck and to be drowned in the depth of the sea" (Matthew 18:6). Jesus places children under special divine protection and warns in the strongest possible terms against those who harm or scandalize them.</p>
+            <h4>The Category of Harm</h4>
+            <p>Christian apologists argue that the sexual use of a prepubescent child — regardless of legal or cultural framework — constitutes a harm. Modern research in developmental psychology, medicine, and trauma studies confirms that sexual activity before the body and mind are fully mature causes measurable harm. The biblical framework of protecting "the little ones" is therefore not merely culturally relative but consonant with what we now know about child development.</p>
+            <h4>Biblical Precedent for Child Protection</h4>
+            <p>Proverbs 22:6 ("Train up a child in the way he should go") implies a period of childhood formation and growth before adult responsibility and relationships. The Mosaic law provides extensive protections for the vulnerable — widows, orphans, strangers — and the prophets consistently judge Israel's faithfulness by how it treats its most vulnerable members (Isaiah 1:17, Jeremiah 22:3, Micah 6:8). The absence of any biblical prophetic figure who married and consummated with a nine-year-old is itself significant.</p>
+          </div>
+        </div>
+
+        <div class="cr">
+          <div class="cr-hd" onclick="tcr(this)">
+            <h3>Response C: The Old Testament Polygamy Concession — A Progressive Revelation Framework</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="cr-bd">
+            <h4>The Hermeneutical Framework</h4>
+            <p>Christian theology reads the Old Testament within a framework of progressive revelation — God working gradually with humanity as its moral and spiritual understanding developed. Moses permitted divorce "because of the hardness of your hearts," but Jesus says "from the beginning it was not so" (Matt 19:8). The same logic applies to polygamy: its presence in the patriarchal narratives reflects divine accommodation to human sinfulness, not divine endorsement of the ideal.</p>
+            <h4>The Narrative Evidence</h4>
+            <p>The Old Testament's own presentation of polygamy is consistently negative: every polygamous narrative is marked by conflict. Abraham's polygamy produces Ishmael-Isaac rivalry that continues to the present. Jacob's four wives produce twelve sons who hate each other and sell Joseph into slavery. David's multiple wives produce Amnon's rape of Tamar, Absalom's rebellion, and civil war. Solomon's wives "turn his heart after other gods" and split the kingdom. The biblical narrative itself demonstrates the dysfunction of polygamy rather than endorsing it.</p>
+            <h4>The New Testament Resolution</h4>
+            <p>Jesus restores the original creation standard. Paul makes monogamy explicit for church leadership. The trajectory of biblical revelation is unambiguously toward monogamy. The Islamic trajectory institutionalizes and positively regulates polygamy in perpetuity. This different trajectory — not just a different current practice — is the theological point of the Christian apologetic.</p>
+          </div>
+        </div>
+
+        <div class="cr">
+          <div class="cr-hd" onclick="tcr(this)">
+            <h3>Response D: The Ongoing Legal Impact Argument</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="cr-bd">
+            <h4>The Concern</h4>
+            <p>The Christian apologetic use of Aisha's age is sometimes dismissed as mere historical criticism with no contemporary relevance. The response is that the Aisha precedent continues to shape marriage law in multiple jurisdictions where classical Islamic jurisprudence influences civil law.</p>
+            <h4>Contemporary Impact</h4>
+            <p>Several countries with majority Muslim populations have set minimum marriage ages at fifteen, sixteen, or have no explicit minimum — with religious exceptions citing classical fiqh. UNICEF and WHO data consistently show the highest rates of child marriage occurring in regions where classical fiqh is applied to family law. The Aisha precedent is cited in some jurisdictions as the Islamic legal basis for permitting marriage below twelve. This ongoing impact makes the historical debate a matter of current human welfare, not merely academic interest.</p>
+            <h4>The Christian Response</h4>
+            <p>Christian apologists argue that the biblical framework — marriage as covenant between mature, consenting adults; children as objects of special protection — provides a stronger ethical foundation for the protection of children in marriage law than a legal tradition that derives its minimum age norms from a prophetic precedent of consummation at nine. The argument is not that Christians have always lived up to their own standards (they have not) but that the biblical standard itself is a better foundation for child protection than the Islamic legal precedent.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 10: FAQ -->
+    <div class="sec" id="s10">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">X.</span> Frequently Asked Questions</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>Did Aisha marry Muhammad at age six?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">According to the most authoritative Sunni hadith collections — Sahih al-Bukhari (Vol. 5, Book 58, Hadith 234) and Sahih Muslim (Book 8, Hadith 3309) — Aisha herself narrated that the marriage contract was written when she was six years old and the marriage was consummated when she was nine. A parallel narration in Sahih Muslim (Hadith 3310) records the betrothal age as seven. All narrations agree on nine as the age at consummation. This is the established consensus of classical Sunni scholarship and is accepted by the majority of contemporary mainstream Sunni scholars.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>What is the chain of transmission for the age report?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">The primary chain runs from Aisha herself → her nephew Urwah ibn al-Zubayr → his son Hisham ibn Urwah → subsequent hadith compilers. Urwah is one of the seven jurists of Medina and grew up in Aisha's household, making him an exceptionally reliable transmitter of her traditions. The report also appears through additional chains independent of Hisham (through Abd al-Rahman ibn al-Qasim and others), which means the report does not depend solely on Hisham's transmission — an important point against the revisionist argument that relies on critiques of Hisham's later memory.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>Was child marriage common in the ancient world?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">Betrothal at young ages was practiced in many ancient cultures, but consummation at nine was not the universal ancient norm. Roman law set a minimum consummation age of twelve for girls. Jewish Talmudic standards set twelve as the minimum for betrothal. Byzantine law similarly set twelve. Even within ancient Arabia, consummation at nine is not documented as a standard practice. The claim that "everyone did it" at the age of nine is historically inaccurate — nine was at the low end of even pre-modern standards.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>Does the Bible contain child marriage?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">The Bible does not explicitly record any marriage in which a spouse is stated to be a prepubescent child. The ages of biblical spouses are almost never given in the text. The major biblical marriages involve women who show adult characteristics (Rebekah drawing water from a well, Ruth gleaning in fields, Mary receiving and processing a complex theological message). No biblical prophet is recorded as having consummated a marriage with a nine-year-old, and no such practice is given divine sanction or cited as a normative example in biblical law or prophecy.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>How old was Mary, the mother of Jesus?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">Mary's age is never stated in the canonical Gospels. The estimate of twelve to fourteen comes from inferences about Jewish betrothal customs and from the non-canonical Protoevangelium of James (a 2nd-century apocryphal text, not accepted as scripture). Even if this estimate is correct, it places Mary at twelve to fourteen — above the age of nine at consummation. Furthermore, the canonical Gospels record no consummation of her marriage before Jesus's birth (Matt 1:25 implies consummation happened after), and her first pregnancy was a miraculous conception, not a marital consummation.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>Did the Bible endorse polygamy?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">The Bible records polygamy among the patriarchs and kings but consistently presents it within narratives of conflict, jealousy, and dysfunction. The Old Testament never prescriptively commands polygamy. Deuteronomy 21:15 regulates it but does not endorse it as an ideal. The Old Testament wisdom literature (Proverbs, Song of Songs) consistently speaks of "the wife" in the singular as the ideal. Jesus explicitly returns to the Genesis creation standard of "the two shall become one flesh" (Matt 19:4–6), and Paul requires church leaders to be "husband of one wife" (1 Tim 3:2). The biblical trajectory moves from accommodation of polygamy toward the monogamous ideal.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>What is Solomon's polygamy about in the Bible?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">1 Kings 11:1–4 records that Solomon "had 700 wives of royal birth and 300 concubines, and his wives led him astray." The passage immediately contextualizes the polygamy as the cause of Solomon's apostasy — "his wives turned his heart after other gods." This is presented as the defining failure of Solomon's reign: what begins with wisdom and ends with idolatry. The Bible uses Solomon's polygamy as a cautionary narrative, not an endorsement. The author of 1 Kings is clearly condemning the practice through its consequences.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>Why do Muslim scholars disagree about Aisha's age?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">The traditional age reports (six at betrothal, nine at consummation) were universally accepted in classical Islamic scholarship and remain the majority Sunni position today. Beginning in the 19th century and accelerating in the 20th — largely in response to Western and Christian criticism — some Muslim scholars proposed alternative chronologies based on indirect calculations from sister Asma's age, the Battle of Badr, or critiques of the Hisham ibn Urwah transmission. These revisionist proposals are a minority position and face significant methodological challenges. The majority of Sunni hadith scholars, classical and contemporary, affirm the traditional reports.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>How do Muslim apologists typically respond to this topic?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">The most common responses are: (1) The marriage was culturally normal for 7th-century Arabia; (2) Mary was also young when betrothed; (3) The Bible's patriarchs practiced polygamy; (4) The age should be understood differently (revisionist chronology); (5) Modern standards cannot be applied to ancient history; (6) The marriage was for strategic/social purposes, not personal gratification. Each of these responses is addressed in detail in Sections IV and VIII of this resource.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>What does the New Testament say about marriage?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">The New Testament consistently presents marriage as: (1) a monogamous covenant (Jesus cites Genesis 2:24 — "the two shall become one flesh," Matt 19:4–6); (2) a permanent union ("what God has joined together, let not man separate," Matt 19:6); (3) a relationship of mutual honor and sacrificial love (Eph 5:25–33); (4) a bilateral obligation where both spouses have authority over the other's body (1 Cor 7:3–4); and (5) exclusively between one man and one woman ("husband of one wife" for church leaders, 1 Tim 3:2). There is no New Testament provision for polygamy and no approval of marriage below the age of adult competence.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>What does the Qur'an say about multiple wives?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">Surah 4:3 permits up to four wives with the condition of just treatment. Surah 33:50 grants Muhammad permission to marry additional categories of women beyond the general Muslim allowance. Surah 4:129 acknowledges that "you will never be able to be equal [in feeling] between wives, even if you should strive [to do so]" — which some modern Muslim scholars argue makes polygamy effectively impermissible in practice, since the justice condition of Surah 4:3 can never be fully met. This internal Qur'anic tension has generated significant debate among contemporary Muslim scholars about the permissibility of polygamy in practice.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>Does the Aisha age report affect Islamic law today?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">Yes. The Aisha precedent has been cited in classical Islamic jurisprudence across the Hanafi, Shafi'i, Maliki, and Hanbali schools as establishing the permissibility of marriage contracts for prepubescent girls. In countries where classical fiqh influences family law, this precedent has been used to resist setting higher minimum marriage ages. While many Muslim-majority countries have enacted civil laws setting minimum ages for marriage (often 16–18), religious exemptions and informal marriage practices in some communities continue to draw on classical jurisprudence. UNICEF data identifies some Muslim-majority countries among those with the highest rates of child marriage globally.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>Is this topic used unfairly against Muslims?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">The topic is sometimes raised in a manner that is more about mockery than genuine inquiry — a use that this resource explicitly rejects. Raised responsibly, however, the question is a legitimate historical and theological inquiry: what do the primary Islamic sources record, how has that record shaped Islamic law, and how does it compare to the biblical standard of marriage? When asked in that spirit, with primary sources cited and Muslim responses represented fairly, the question is a valid part of Christian-Muslim apologetic dialogue. The goal should be honest examination of evidence, not personal contempt.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>What is the Christian apologetic point of discussing Aisha's age?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">The apologetic point is comparative: (1) The Qur'an presents Muhammad as a universal prophet and moral exemplar (<em>uswatun hasana</em> — "an excellent example," Surah 33:21); (2) His practice in marriage — including the marriage to Aisha — is cited as normative guidance for Muslims; (3) The Christian apologist argues that the biblical standard of marriage as a mature, monogamous, covenantal relationship is a higher ethical framework than what is established by the Islamic precedent; and (4) This difference has ongoing consequences in Islamic family law. The argument is not that Christians have always lived up to their own standard, but that the biblical standard itself is ethically superior as a foundation for the protection of women and children in marriage.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>How should Christians raise this topic in dialogue with Muslims?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">With accuracy (citing primary sources), fairness (presenting Muslim responses), humility (acknowledging that Christians have not always lived up to their own standards), and respect (avoiding mockery and personal insult). The goal of apologetic dialogue is truth-seeking and, for the Christian, an opportunity to share the Gospel — not to humiliate or anger the person being engaged. Raising the historical evidence is legitimate; using it as a weapon for contempt is not. This resource is designed to facilitate the former.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><h3>What does early Christianity say about marriage age?</h3><span class="arr">▼</span></div>
+          <div class="fi-bd">Early Christian writers did not set explicit minimum ages for marriage in the way Roman law did (minimum of twelve for girls), but they consistently described Christian marriage in terms of adult covenant, mutual spiritual support, and shared faith — a framework presupposing mature, conscious participants. Tertullian, Chrysostom, Augustine, and other major figures wrote about marriage as a spiritual covenant, not merely a social contract, and their writings on Christian marriage are uniformly addressed to adult believers capable of theological reflection and mutual commitment. No early Christian writer cites or praises the marriage of a nine-year-old as a Christian ideal.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 11: SOURCES -->
+    <div class="sec" id="s11">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">XI.</span> Sources and Further Reading</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <div class="src-grid">
+          <div class="src-card">
+            <h4>Primary Islamic Sources</h4>
+            <ul>
+              <li>Sahih al-Bukhari, Vol. 5, Book 58, Hadith 234</li>
+              <li>Sahih al-Bukhari, Vol. 7, Book 62, Hadith 64</li>
+              <li>Sahih Muslim, Book 8, Hadith 3309–3311</li>
+              <li>Sunan Abu Dawud, Book 11, Hadith 2116</li>
+              <li>Ibn Hisham, Sirat Rasul Allah</li>
+              <li>Al-Tabari, Tarikh al-Rusul wa al-Muluk, Vol. 9</li>
+              <li>Ibn Hajar, Fath al-Bari (commentary on Bukhari)</li>
+              <li>Surah 4:3; 33:21; 33:28–33; 33:50</li>
+            </ul>
+          </div>
+          <div class="src-card">
+            <h4>Biblical References</h4>
+            <ul>
+              <li>Genesis 2:24; Deuteronomy 22:28–29</li>
+              <li>Song of Songs 4:12; 8:8–9</li>
+              <li>Psalm 128:3; Proverbs 5:18–19; 22:6</li>
+              <li>Malachi 2:14–16; Ezekiel 16:7–8</li>
+              <li>Matthew 5:27–28; 18:6; 19:4–6</li>
+              <li>1 Corinthians 7:2–4; Ephesians 5:25–33</li>
+              <li>1 Timothy 3:2, 12; Hebrews 13:4</li>
+              <li>1 Kings 11:1–4; Proverbs 23:23</li>
+            </ul>
+          </div>
+          <div class="src-card">
+            <h4>Academic Historical Sources</h4>
+            <ul>
+              <li>Watt, W.M. — <em>Muhammad: Prophet and Statesman</em> (1961)</li>
+              <li>Peters, F.E. — <em>Muhammad and the Origins of Islam</em> (1994)</li>
+              <li>Armstrong, K. — <em>Muhammad: A Biography</em> (1991)</li>
+              <li>Ariès, P. — <em>Centuries of Childhood</em> (1960)</li>
+              <li>Goldziher, I. — <em>Muslim Studies</em>, Vol. 2 (1967)</li>
+              <li>Schacht, J. — <em>The Origins of Muhammadan Jurisprudence</em> (1950)</li>
+            </ul>
+          </div>
+          <div class="src-card">
+            <h4>Muslim Revisionist Scholars</h4>
+            <ul>
+              <li>Kandhlawi, H. — on alternative chronologies</li>
+              <li>Shanavas, T.O. — Asma age calculation</li>
+              <li>Khan, M.W. — Hisham transmission critique</li>
+              <li>Ghamidi, J.A. — alternative interpretations</li>
+              <li>Abduh, M. — on polygamy conditions</li>
+              <li>Rahman, F. — justice condition argument</li>
+            </ul>
+          </div>
+          <div class="src-card">
+            <h4>Apologetics Resources</h4>
+            <ul>
+              <li>Wood, D. — Acts 17 Apologetics</li>
+              <li>White, J.R. — <em>What Every Christian Needs to Know About the Qur'an</em></li>
+              <li>Geisler, N. — <em>Answering Islam</em></li>
+              <li>Pfander, C.G. — <em>The Balance of Truth</em></li>
+              <li>Spencer, R. — <em>The Truth About Muhammad</em></li>
+            </ul>
+          </div>
+          <div class="src-card">
+            <h4>Early Christian Writers Referenced</h4>
+            <ul>
+              <li>Tertullian — <em>To His Wife; Ad Uxorem</em></li>
+              <li>Chrysostom — <em>Homilies on Ephesians 5</em></li>
+              <li>Augustine — <em>On Marriage and Concupiscence</em></li>
+              <li>Clement of Alexandria — <em>Stromateis</em>, Bk. 2</li>
+              <li>Council of Ancyra (314 AD) — marriage canons</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ib" style="margin-top:1.1rem">
+          <strong>Final Note:</strong> This resource is intended to facilitate informed, respectful engagement with a difficult historical and theological topic. The primary Islamic sources are cited accurately. Muslim responses are presented fairly. The Christian critique is grounded in biblical evidence and historical context, not contempt. Readers are encouraged to consult primary sources in both traditions and to engage Muslim interlocutors with the dignity every person deserves as an image-bearer of God.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .content -->
+</div><!-- #main -->
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+
+<script>
+function ts(h){h.closest('.sec').classList.toggle('open')}
+function tmr(h){h.closest('.mr').classList.toggle('open')}
+function tcr(h){h.closest('.cr').classList.toggle('open')}
+function tf(h){h.closest('.fi').classList.toggle('open')}
+
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeMobile(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+const secs=document.querySelectorAll('.sec[id]');
+const navLinks=document.querySelectorAll('#sidenav a');
+function updateNav(){
+  let cur='';
+  secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id;});
+  navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+}
+window.addEventListener('scroll',updateNav,{passive:true});
+
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{btt.classList.toggle('show',window.scrollY>400)},{passive:true});
+
+let highlights=[];
+function clearHL(){
+  highlights.forEach(el=>{const p=el.parentNode;if(p){p.replaceChild(document.createTextNode(el.textContent),el);}});
+  highlights=[];
+  document.querySelectorAll('.content *').forEach(el=>{if(el.nodeType===1&&el.normalize)el.normalize();});
+}
+function doSearch(q){
+  clearHL();
+  const info=document.getElementById('search-info');
+  if(!q||q.length<2){info.textContent='';return;}
+  const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+  const walker=document.createTreeWalker(document.querySelector('.content'),NodeFilter.SHOW_TEXT,
+    {acceptNode:n=>n.parentNode.nodeName==='SCRIPT'||n.parentNode.nodeName==='STYLE'?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  let count=0;
+  nodes.forEach(node=>{
+    const val=node.nodeValue;if(!re.test(val))return;re.lastIndex=0;
+    const frag=document.createDocumentFragment();let last=0,m;
+    while((m=re.exec(val))!==null){
+      if(m.index>last)frag.appendChild(document.createTextNode(val.slice(last,m.index)));
+      const span=document.createElement('span');span.className='hl';span.textContent=m[0];
+      frag.appendChild(span);highlights.push(span);count++;last=re.lastIndex;
+    }
+    if(last<val.length)frag.appendChild(document.createTextNode(val.slice(last)));
+    node.parentNode.replaceChild(frag,node);
+  });
+  info.textContent=count?count+' match'+(count>1?'es':''):'No matches';
+  if(highlights.length)highlights[0].scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>

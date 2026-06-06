@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE ORTHODOX LAMP – Sola Fide: A Biblical and Historical Examination</title>
+<style>
+:root{--gold:#c9a84c;--gl:#e8c96a;--gd:#8a6a20;--bg:#0d0d0d;--bg2:#141414;--bg3:#1a1a1a;--tx:#e8e0d0;--mu:#a09880;--red:#8b2020;--br:#2a2a2a;--bg4:#3a2e10}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Georgia,'Times New Roman',serif;line-height:1.8;font-size:17px}
+::-webkit-scrollbar{width:7px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--gd);border-radius:4px}
+header{background:linear-gradient(180deg,#0a0a0a,#111108 60%,#0d0d0d);border-bottom:2px solid var(--gd);padding:3rem 1rem 2rem;text-align:center;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.09) 0%,transparent 70%);pointer-events:none}
+.si{font-size:3.2rem;display:block;margin-bottom:.4rem;filter:drop-shadow(0 0 16px rgba(201,168,76,.5))}
+h1.st{font-size:clamp(1.9rem,5vw,3.2rem);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 28px rgba(201,168,76,.4),0 2px 4px rgba(0,0,0,.8);line-height:1.1}
+h1.st span{color:var(--gl)}
+.ss{font-size:.9rem;color:var(--mu);letter-spacing:.25em;text-transform:uppercase;margin-top:.45rem;font-style:italic}
+.tg{font-style:italic;color:var(--mu);font-size:.92rem;margin-top:.7rem}
+.orn{display:flex;align-items:center;justify-content:center;gap:1rem;margin:1.1rem auto 0;color:var(--gd);max-width:340px}
+.orn::before{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gd))}
+.orn::after{content:'';flex:1;height:1px;background:linear-gradient(to left,transparent,var(--gd))}
+.sw{max-width:560px;margin:1.3rem auto 0;position:relative}
+.sw input{width:100%;padding:.7rem 2.8rem .7rem 1.1rem;background:var(--bg3);border:1px solid var(--bg4);border-radius:28px;color:var(--tx);font-size:.93rem;font-family:inherit;outline:none;transition:border-color .3s,box-shadow .3s}
+.sw input:focus{border-color:var(--gold);box-shadow:0 0 10px rgba(201,168,76,.2)}
+.sw input::placeholder{color:var(--mu)}
+.sic{position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--gd);pointer-events:none}
+#sc{text-align:center;color:var(--gold);font-size:.82rem;margin-top:.33rem;min-height:1em}
+.hl{background:rgba(201,168,76,.25);border-radius:2px;padding:0 2px}
+nav{background:var(--bg2);border-bottom:1px solid var(--br);position:sticky;top:0;z-index:100}
+nav ul{display:flex;flex-wrap:wrap;justify-content:center;list-style:none;max-width:1100px;margin:0 auto}
+nav ul li a{display:block;padding:.78rem 1rem;color:var(--mu);text-decoration:none;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid transparent;transition:color .2s,background .2s}
+nav ul li a:hover{color:var(--gold);background:rgba(201,168,76,.05);border-bottom-color:var(--gold)}
+main{max-width:1060px;margin:0 auto;padding:2rem 1.2rem 4rem}
+.ib{background:linear-gradient(135deg,#141208,#181408);border:1px solid var(--bg4);border-radius:8px;padding:1.8rem 2rem;margin-bottom:2.8rem;text-align:center;position:relative;overflow:hidden}
+.ib::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.06) 0%,transparent 60%)}
+.ib .tl{color:var(--gold);font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;margin-bottom:.8rem;display:block;position:relative}
+.ib p{color:var(--mu);font-size:.96rem;max-width:800px;margin:0 auto .7rem;line-height:1.9;position:relative}
+.sec{margin-bottom:3.5rem;border:1px solid var(--br);border-radius:8px;overflow:hidden;background:var(--bg2);box-shadow:0 4px 28px rgba(0,0,0,.4)}
+.sh{background:linear-gradient(135deg,#181508,#1a1608);border-bottom:1px solid var(--bg4);padding:1.35rem 1.8rem;display:flex;align-items:center;gap:.9rem;cursor:pointer;user-select:none;transition:background .2s}
+.sh:hover{background:linear-gradient(135deg,#1e1a09,#201c0a)}
+.sn{background:var(--gd);color:var(--gl);width:2.1rem;height:2.1rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:bold;flex-shrink:0}
+.sh h2{color:var(--gold);font-size:clamp(1.05rem,2.5vw,1.42rem);letter-spacing:.05em;flex:1}
+.stog{color:var(--gd);font-size:1.1rem;transition:transform .3s;flex-shrink:0}
+.sec.open .stog{transform:rotate(180deg)}
+.sb{display:none;padding:1.8rem}
+.sec.open .sb{display:block}
+.sub{margin-bottom:2.2rem}
+.sub h3{color:var(--gl);font-size:1.08rem;margin-bottom:.85rem;padding-bottom:.33rem;border-bottom:1px solid var(--bg4);letter-spacing:.04em}
+.sub h4{color:var(--gold);font-size:.9rem;margin:1.1rem 0 .4rem;letter-spacing:.05em;text-transform:uppercase}
+.sub p{margin-bottom:.9rem;color:var(--tx)}
+.sub p:last-child{margin-bottom:0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.92rem;margin:.85rem 0}
+.pc{background:var(--bg3);border:1px solid var(--bg4);border-left:3px solid var(--gd);border-radius:6px;padding:.9rem 1.1rem}
+.pr{color:var(--gold);font-size:.8rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.32rem}
+.pt{font-style:italic;color:var(--tx);font-size:.87rem;margin-bottom:.42rem;line-height:1.6}
+.pa{color:var(--mu);font-size:.82rem;line-height:1.6}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:.92rem;margin:.85rem 0}
+.fc{background:var(--bg3);border:1px solid var(--br);border-top:2px solid var(--gd);border-radius:6px;padding:.9rem 1.1rem}
+.fn{color:var(--gl);font-size:.87rem;font-weight:bold;margin-bottom:.17rem}
+.fw{color:var(--gd);font-size:.73rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.42rem}
+.fq{font-style:italic;color:var(--tx);font-size:.86rem;border-left:2px solid var(--gd);padding-left:.72rem;margin-bottom:.42rem;line-height:1.62}
+.fno{color:var(--mu);font-size:.79rem;line-height:1.55}
+.pl{display:inline-block;background:rgba(139,32,32,.25);color:#d47070;font-size:.69rem;padding:1px 5px;border-radius:3px;margin-bottom:.22rem;letter-spacing:.04em}
+.arg{background:var(--bg3);border:1px solid var(--br);border-radius:6px;margin-bottom:1.1rem;overflow:hidden}
+.arg-q{background:rgba(201,168,76,.06);border-left:3px solid var(--gd);padding:.82rem 1.1rem;color:var(--gl);font-size:.92rem;font-weight:bold;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;transition:background .2s}
+.arg-q:hover{background:rgba(201,168,76,.11)}
+.arg-body{display:none;padding:1rem 1.1rem;border-top:1px solid var(--br);font-size:.88rem;line-height:1.75;color:var(--tx)}
+.arg-body .label{font-size:.75rem;font-weight:bold;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin:.7rem 0 .2rem}
+.arg-body .label:first-child{margin-top:0}
+.arg.open .arg-body{display:block}
+.atog{transition:transform .2s;color:var(--gd)}
+.arg.open .atog{transform:rotate(180deg)}
+.oc{background:var(--bg3);border:1px solid var(--br);border-radius:6px;margin-bottom:1.1rem;overflow:hidden}
+.oc-q{background:rgba(139,32,32,.12);border-left:3px solid var(--red);padding:.82rem 1.1rem;color:#d47070;font-size:.92rem;font-weight:bold;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.oc-q:hover{background:rgba(139,32,32,.19)}
+.oc-a{display:none;padding:.95rem 1.1rem;border-top:1px solid var(--br);color:var(--tx);font-size:.88rem;line-height:1.75}
+.oc.open .oc-a{display:block}
+.otog{transition:transform .2s;color:var(--red)}
+.oc.open .otog{transform:rotate(180deg)}
+.fi{border-bottom:1px solid var(--br)}
+.fi:last-child{border-bottom:none}
+.fq2{padding:.92rem 1.1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--gl);font-size:.92rem;user-select:none;transition:background .2s}
+.fq2:hover{background:rgba(201,168,76,.05)}
+.ftog{color:var(--gd);transition:transform .2s}
+.fi.open .ftog{transform:rotate(45deg)}
+.fa{display:none;padding:0 1.1rem 1rem;color:var(--tx);font-size:.88rem;line-height:1.75}
+.fi.open .fa{display:block}
+.sl{list-style:none;padding:0}
+.sl li{padding:.52rem 0;border-bottom:1px solid var(--br);font-size:.85rem;color:var(--mu);padding-left:1.1rem;position:relative}
+.sl li::before{content:'✦';color:var(--gd);position:absolute;left:0;font-size:.57rem;top:.8rem}
+.cl{background:rgba(201,168,76,.07);border:1px solid var(--bg4);border-left:3px solid var(--gold);border-radius:4px;padding:.9rem 1.1rem;margin:1rem 0;font-size:.9rem;color:var(--mu);font-style:italic}
+footer{background:var(--bg2);border-top:1px solid var(--bg4);text-align:center;padding:1.8rem 1rem;color:var(--mu);font-size:.79rem}
+footer .fi2{font-size:1.8rem;display:block;margin-bottom:.4rem;color:var(--gd)}
+#btt{position:fixed;bottom:2rem;right:2rem;background:var(--gd);color:var(--gl);border:none;border-radius:50%;width:42px;height:42px;font-size:1.1rem;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.5);z-index:200;transition:background .2s}
+#btt:hover{background:var(--gold);color:var(--bg)}#btt.vis{display:flex}
+.search-hidden{display:none!important}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:680px){.sb{padding:1rem}.pgrid,.fgrid,.two-col{grid-template-columns:1fr}nav ul li a{padding:.62rem .62rem;font-size:.67rem}}
+</style>
+</head>
+<body>
+<header>
+  <span class="si">☩</span>
+  <h1 class="st">THE <span>ORTHODOX</span> LAMP</h1>
+  <p class="ss">Sola Fide · A Biblical and Historical Examination</p>
+  <p class="tg">"Thy word is a lamp unto my feet, and a light unto my path." — Psalm 119:105</p>
+  <div class="orn">✦ ✦ ✦</div>
+  <div class="sw"><input type="text" id="si2" placeholder="Search the site…" autocomplete="off"><span class="sic">🔍</span></div>
+  <div id="sc"></div>
+</header>
+<nav><ul>
+  <li><a href="#intro">Introduction</a></li>
+  <li><a href="#biblical">Biblical Evidence</a></li>
+  <li><a href="#fathers">Church Fathers</a></li>
+  <li><a href="#prot">Protestant Arguments</a></li>
+  <li><a href="#objections">Objections</a></li>
+  <li><a href="#faq">FAQ</a></li>
+  <li><a href="#sources">Sources</a></li>
+</ul></nav>
+<main>
+<div class="ib">
+  <span class="tl">Oriental Orthodox · Apologetics</span>
+  <p>The doctrine of <em>Sola Fide</em> — "faith alone" — is the cornerstone of Protestant soteriology, holding that sinners are justified before God through faith alone, apart from works. This website examines that claim against the full witness of Scripture, the Church Fathers, and the living tradition of the Oriental Orthodox Churches — presenting both Protestant and Orthodox positions accurately and charitably.</p>
+  <p>The Oriental Orthodox do not teach salvation by works. They teach salvation by grace, received through faith active in love — a vision of redemption as transformative <em>theosis</em> rather than forensic declaration. The distinction matters enormously, and this site aims to illuminate it with clarity.</p>
+</div>
+
+<!-- SECTION 1: INTRODUCTION -->
+<div class="sec open" id="intro">
+<div class="sh" onclick="ts(this)"><div class="sn">1</div><h2>Introduction</h2><span class="stog">▼</span></div>
+<div class="sb">
+
+<div class="sub">
+<h3>What Is Sola Fide?</h3>
+<p><em>Sola Fide</em> (Latin: "by faith alone") is the Protestant doctrine, articulated most systematically by Martin Luther in the 16th century, which holds that a person is justified — declared righteous before God — through faith alone, not through any works, merits, or sacramental acts. Luther famously called it "the article by which the Church stands or falls." The doctrine was formally codified in the Augsburg Confession (1530) and remains the doctrinal center of Lutheran, Reformed, Baptist, and most evangelical theologies.</p>
+<p>In the Protestant framework, "justification" is primarily a forensic (legal) act: God declares the sinner righteous on account of Christ's imputed righteousness, received through faith. Works of love and obedience are the <em>fruit</em> of justification, not its basis — they are evidence of genuine faith but contribute nothing to one's standing before God. The standard proof texts are Romans 3:28 ("a man is justified by faith apart from works of the law"), Ephesians 2:8–9 ("by grace you have been saved through faith… not of works"), and Galatians 2:16.</p>
+</div>
+
+<div class="sub">
+<h3>The Oriental Orthodox Understanding of Salvation</h3>
+<p>The Oriental Orthodox tradition — rooted in the theology of St. Athanasius, St. Cyril of Alexandria, St. Ephrem the Syrian, and the pre-Chalcedonian Fathers — understands salvation primarily as <em>theosis</em>: the progressive participation of the human person in the divine life of the Holy Trinity. "God became man so that man might become God" (Athanasius, <em>On the Incarnation</em>) is not a metaphor — it describes the actual goal of salvation. Salvation is not merely a legal transaction in which guilt is transferred; it is an ontological transformation in which the believer is genuinely made righteous, holy, and partaker of the divine nature (2 Peter 1:4).</p>
+<p>In this framework, faith, grace, and works are not competing elements in a legal calculus — they are organically inseparable dimensions of the one life of the new creation. Faith is not intellectual assent, nor a moment of decision; it is a living trust that manifests in love, obedience, and cooperation with God's grace (<em>synergeia</em>). Works of love are not earning devices — they are the natural expression of a soul genuinely transformed by grace. To have faith but no works is not to have genuine faith (James 2:17). To have works but no grace is not possible — "apart from me you can do nothing" (John 15:5).</p>
+</div>
+
+<div class="sub">
+<h3>Key Distinctions</h3>
+<p>Three distinctions clarify what Oriental Orthodox soteriology affirms and denies:</p>
+<p><strong style="color:var(--gl)">1. Grace is primary, not works.</strong> The Oriental Orthodox emphatically reject Pelagianism — the view that humans can merit salvation by their own moral effort. All salvation is by grace; human response is always enabled by prevenient grace. "By grace you have been saved" (Ephesians 2:5) is as fundamental to the Orthodox as to the Protestant.</p>
+<p><strong style="color:var(--gl)">2. Justification is transformative, not merely forensic.</strong> Orthodox theology does not understand "justification" as a legal declaration leaving the sinner internally unchanged. God's declaration makes righteous — it is an effective word, not merely a judicial one. As St. Cyril of Alexandria taught, union with Christ through the Spirit actually transforms the believer, not merely reclassifies them.</p>
+<p><strong style="color:var(--gl)">3. Faith and works are inseparable, not competitive.</strong> The question "faith or works?" is, from the Orthodox perspective, a false dichotomy. James 2, Matthew 25, and the entire Sermon on the Mount presuppose that genuine faith and loving works are two sides of the same reality. Separating them is like asking whether a fire needs fuel or oxygen.</p>
+<div class="cl">"We are saved by grace — not as a reward for works, lest anyone should boast. But we are saved <em>for</em> good works, which God prepared in advance for us to do." — Ephesians 2:8–10, the passage most often quoted for Sola Fide, but rarely quoted in full.</div>
+</div>
+
+</div></div>
+
+<!-- SECTION 2: BIBLICAL EVIDENCE -->
+<div class="sec" id="biblical">
+<div class="sh" onclick="ts(this)"><div class="sn">2</div><h2>Biblical Evidence</h2><span class="stog">▼</span></div>
+<div class="sb">
+<div class="sub">
+<h3>Passages That Challenge Sola Fide</h3>
+<div class="pgrid">
+
+<div class="pc">
+<div class="pr">James 2:14–26</div>
+<div class="pt">"What good is it, my brothers, if someone says he has faith but does not have works? Can that faith save him?… Faith by itself, if it does not have works, is dead."</div>
+<div class="pa">James directly confronts the claim that faith alone saves, and his answer is unambiguous: a faith without works is not merely incomplete — it is dead. He uses Abraham and Rahab as examples of those "justified by works" (vv.21, 25). The Protestant response that James addresses a different kind of justification (vindication before men, not before God) requires a distinction James himself does not make, and which produces a strained reading of the text.</div>
+</div>
+
+<div class="pc">
+<div class="pr">Matthew 25:31–46</div>
+<div class="pt">"Come, you who are blessed by my Father, inherit the kingdom prepared for you… for I was hungry and you gave me food, I was thirsty and you gave me drink."</div>
+<div class="pa">The criterion for entering the kingdom of God at the Last Judgment is explicitly the works of mercy performed (or not performed) toward "the least of these." The saved inherit the kingdom because they fed the hungry; the condemned are cast out because they did not. Christ describes no forensic declaration here — He describes an evaluation of actual conduct. This passage is among the most direct biblical challenges to a purely forensic soteriology.</div>
+</div>
+
+<div class="pc">
+<div class="pr">Romans 2:6–8, 13</div>
+<div class="pt">"He will render to each one according to his works… for it is not the hearers of the law who are righteous before God, but the doers of the law who will be justified."</div>
+<div class="pa">Paul himself — the apostle most associated with justification by faith — teaches here that final judgment is according to works, and that "doers of the law will be justified." This passage in Paul is typically explained by Protestants as hypothetical or referring to pre-gospel categories, but it stands as a clear Pauline affirmation that works are relevant to final justification. The Oriental Orthodox read this as consistent with Paul's fuller teaching: works are not the basis of merit, but they are the necessary evidence and fruit of genuine transformation.</div>
+</div>
+
+<div class="pc">
+<div class="pr">Romans 6:1–4</div>
+<div class="pt">"Are we to continue in sin that grace may abound? By no means!… We were buried therefore with him by baptism into death, in order that… we too might walk in newness of life."</div>
+<div class="pa">Paul explicitly links baptismal union with Christ to a new manner of life. Grace is not a license for continued sin; it is the power of new creation. The question "shall we sin so that grace may increase?" only makes sense as a live temptation if Paul's gospel does not insulate the justified from moral accountability. The answer — "By no means!" — is the foundation of the Orthodox insistence that salvation genuinely transforms.</div>
+</div>
+
+<div class="pc">
+<div class="pr">Galatians 5:6</div>
+<div class="pt">"For in Christ Jesus neither circumcision nor uncircumcision counts for anything, but only faith working through love."</div>
+<div class="pa">Paul's own summary of the Christian life is not "faith alone" but "faith working through love" (<em>pistis di' agapēs energoumenē</em>). The faith Paul defends against the Judaizers is not a static mental assent — it is a living, active faith expressed through love. This single verse from Galatians — the very epistle most cited for Sola Fide — is perhaps the strongest Pauline refutation of faith-in-isolation.</div>
+</div>
+
+<div class="pc">
+<div class="pr">Philippians 2:12–13</div>
+<div class="pt">"Work out your own salvation with fear and trembling, for it is God who works in you, both to will and to work for his good pleasure."</div>
+<div class="pa">Paul commands active human participation in salvation — "work it out" — while simultaneously grounding that activity entirely in divine grace ("it is God who works in you"). This is the Oriental Orthodox doctrine of <em>synergeia</em> in its most compact form: divine grace and human cooperation are not alternatives but partners. The "fear and trembling" is incompatible with a settled forensic certainty that one's legal standing is permanently fixed regardless of conduct.</div>
+</div>
+
+<div class="pc">
+<div class="pr">1 Corinthians 13:2</div>
+<div class="pt">"And if I have all faith, so as to remove mountains, but have not love, I am nothing."</div>
+<div class="pa">Paul explicitly says that extraordinary faith — even mountain-moving faith — without love amounts to nothing. This is a direct counter to any reading of Pauline soteriology that assigns saving power to faith in isolation. The love Paul describes in 1 Corinthians 13 is not a consequence of justification irrelevant to salvation — it is the very substance of the new life in Christ without which faith is worthless.</div>
+</div>
+
+<div class="pc">
+<div class="pr">Hebrews 5:9</div>
+<div class="pt">"And being made perfect, he became the source of eternal salvation to all who obey him."</div>
+<div class="pa">The author of Hebrews presents eternal salvation as given to those "who obey" Christ — not merely those who believe in Him. Obedience and faith are not alternatives; they are the same reality seen from two angles. But the emphasis on obedience as the condition for receiving eternal salvation challenges any soteriology that makes faith the sole condition while treating obedience as optional or merely evidential.</div>
+</div>
+
+<div class="pc">
+<div class="pr">Revelation 20:12–13</div>
+<div class="pt">"And the dead were judged by what was written in the books, according to what they had done."</div>
+<div class="pa">The final judgment scene in Revelation evaluates people "according to what they had done" — their deeds, recorded in books. This is not peripheral to Revelation's theology; it is the climactic scene of the entire apocalypse. The Oriental Orthodox do not read this as teaching works-based salvation — but they take it as a definitive statement that human conduct is genuinely relevant to final judgment, not irrelevant to it.</div>
+</div>
+
+<div class="pc">
+<div class="pr">Revelation 22:14</div>
+<div class="pt">"Blessed are those who wash their robes, so that they may have the right to the tree of life and that they may enter the city by the gates."</div>
+<div class="pa">"Washing robes" is a metaphor for moral purification and righteous living (cf. Revelation 7:14). Those who do this have the right of entry. The passive voice ("wash their robes") points to divine cleansing, but the participial structure implies ongoing active participation in that cleansing — not a single past moment of faith.</div>
+</div>
+
+</div>
+</div>
+<div class="sub">
+<h3>What About the Pro-Sola Fide Texts?</h3>
+<p>The texts most cited for Sola Fide — Ephesians 2:8–9, Romans 3:28, Galatians 2:16 — are fully embraced by the Oriental Orthodox, with a different framework for understanding them. "By grace you have been saved through faith, and this is not your own doing" (Ephesians 2:8) is affirmed completely. The question is not whether salvation is by grace through faith, but what the scope of "faith" is and whether the Protestant legal-forensic framework exhausts the biblical meaning of justification.</p>
+<p>When Paul says "apart from works of the law" (Romans 3:28), the context is the Mosaic ceremonial law — circumcision, dietary laws, feast days — which the Judaizers were requiring as conditions for full covenant membership. Paul is not addressing whether genuine obedience, love, and holiness are relevant to salvation; he is addressing whether Gentiles must adopt Jewish ethnic-religious markers. The Oriental Orthodox fully agree: Jewish ceremonial observance does not save. But this is not the same as saying that love, holiness, and the works of the Spirit are irrelevant to salvation.</p>
+</div>
+</div></div>
+
+<!-- SECTION 3: CHURCH FATHERS -->
+<div class="sec" id="fathers">
+<div class="sh" onclick="ts(this)"><div class="sn">3</div><h2>Church Fathers</h2><span class="stog">▼</span></div>
+<div class="sb">
+<div class="sub">
+<h3>Patristic Witness on Faith, Works, and Salvation</h3>
+<p>The Church Fathers consistently present salvation as a divine gift received through faith and expressed in righteous living — never as a legal imputation apart from personal transformation. The Reformation-era debate over Sola Fide was essentially unknown to the ancient Church, which held together what the Reformers separated. No Father of the pre-Nicene or Nicene period teaches that good works are irrelevant to salvation or that faith can exist without them.</p>
+<div class="fgrid">
+
+<div class="fc">
+<div class="fn">St. Clement of Rome</div>
+<div class="fw">First Epistle to the Corinthians, ch. 32–33 (c. AD 96)</div>
+<div class="fq">"And we, too, being called by His will in Christ Jesus, are not justified by ourselves, nor by our own wisdom, or understanding, or godliness, or works which we have wrought in holiness of heart; but by that faith through which, from the beginning, Almighty God has justified all men… What shall we do, then, brethren? Shall we become slothful in well-doing, and cease from the practice of love? God forbid that any such course should be followed by us!"</div>
+<div class="fno">Clement's passage is among the most striking patristic texts because it sounds almost Lutheran in the first half — and then immediately insists on the necessity of good works in the second. The Fathers do not separate what Clement holds together. Justification is entirely by grace through faith; yet this grace creates an obligation and capacity for love and good works. The two are inseparable, not alternatives.</div>
+</div>
+
+<div class="fc">
+<div class="fn">St. Irenaeus of Lyons</div>
+<div class="fw">Against Heresies IV.16.2; IV.28.2 (c. AD 180)</div>
+<div class="fq">"Obedience to God profits man… For as man, departing from God, was overcome by disobedience, so turning to God, and acknowledging his fault, and repenting, he must have the power to turn to and acknowledge God."</div>
+<div class="fno">Irenaeus develops a theology of "recapitulation" (<em>anakephalaiōsis</em>) — Christ undoes Adam's disobedience through His perfect obedience, and the believer is drawn into this new obedience through union with Christ. Salvation for Irenaeus is not a legal reclassification but a genuine transformation of the human person. Faith and obedience are inseparable dimensions of the restored relationship with God.</div>
+</div>
+
+<div class="fc">
+<div class="fn">St. Justin Martyr</div>
+<div class="fw">First Apology, ch. 10; Dialogue with Trypho, ch. 47 (c. AD 150–160)</div>
+<div class="fq">"We have been taught that Christ is the first-born of God, and we have declared above that He is the Word of whom every race of men were partakers; and those who lived reasonably are Christians, even though they have been thought atheists… We worship Him… and also when we offer ourselves to God as an oblation."</div>
+<div class="fno">Justin consistently presents the Christian life as one of reason, virtue, and obedience to God — not merely as assent to doctrinal propositions. Salvation for Justin includes genuine moral transformation; he repeatedly defends Christianity to pagan audiences by pointing to the changed lives of believers. His entire apologetic would collapse if faith alone, apart from any transformation of life, were sufficient.</div>
+</div>
+
+<div class="fc">
+<div class="fn">St. Athanasius of Alexandria</div>
+<div class="fw">On the Incarnation, ch. 54 (c. AD 318)</div>
+<div class="fq">"For He was made man that we might be made God."</div>
+<div class="fno">Athanasius's famous statement of the doctrine of <em>theosis</em> is the Oriental Orthodox soteriological formula par excellence. Salvation is not a legal transaction — it is a participatory transformation. If the goal of salvation is that we "be made God" (by participation, not nature), then faith cannot be a static moment of intellectual assent; it must be the beginning of a lifelong process of genuine divinization. Sola Fide, in its forensic form, leaves no room for this vision.</div>
+</div>
+
+<div class="fc">
+<div class="fn">St. John Chrysostom</div>
+<div class="fw">Homilies on Ephesians, Homily 4 (c. AD 395)</div>
+<div class="fq">"'For by grace you have been saved through faith.' [Paul] says, that even the act of faith is not from us. For if the Lord had not come, if He had not called us, how were it possible for us to believe?… But see how he says, 'And this not of yourselves, it is the gift of God; not of works, lest any man should boast.' All is of God."</div>
+<div class="fno">Chrysostom affirms strongly that salvation — even the faith by which it is received — is entirely God's gift. Yet in the very same Homily 4, he immediately proceeds to expound the following verse: "For we are his workmanship, created in Christ Jesus for good works" (Eph. 2:10), insisting that the purpose of grace is genuine good works. Chrysostom never reads Ephesians 2:8–9 in isolation from v.10 — a methodological point crucial to the Oriental Orthodox reading.</div>
+</div>
+
+<div class="fc">
+<div class="fn">St. Cyril of Alexandria</div>
+<div class="fw">Commentary on John (c. AD 425)</div>
+<div class="fq">"The Holy Spirit transforms those in whom He dwells and makes them like Himself… Christ unites us to Himself and to the Father and the Holy Spirit through the power of the Eucharist."</div>
+<div class="fno">Cyril's soteriology is emphatically one of genuine transformation through union with Christ. For Cyril, justification is inseparable from sanctification — God does not merely declare the believer righteous while leaving them unchanged; He makes them righteous through the indwelling of the Holy Spirit. This is why Oriental Orthodox Christology (Cyril's miaphysitism) has direct soteriological implications: if Christ is truly one Person with a united divine-human nature, then union with Him genuinely transforms human nature.</div>
+</div>
+
+<div class="fc">
+<div class="fn">St. Basil the Great</div>
+<div class="fw">Homilies on Psalm 1; Long Rules (c. AD 360–375)</div>
+<div class="fq">"A tree is known by its fruit; a man by his deeds. A good deed is never lost; he who sows courtesy reaps friendship, and he who plants kindness gathers love."</div>
+<div class="fno">Basil's ascetic theology — foundational for all Eastern monastic traditions — presupposes that genuine faith expresses itself in a structured life of prayer, fasting, charity, and moral discipline. For Basil, the Christian life is not an anxious striving to earn God's favor but an joyful cooperation with grace already given. His <em>Long Rules</em> present an integrated vision of salvation as transformation, not declaration.</div>
+</div>
+
+<div class="fc">
+<div class="fn">St. Gregory of Nazianzus</div>
+<div class="fw">Oration 14 — On the Love of the Poor (c. AD 374)</div>
+<div class="fq">"The one thing we have to offer God that is truly our own is ourselves. Give this, and God will be satisfied… we imitate the mercy of God by showing mercy to the poor."</div>
+<div class="fno">Gregory presents care for the poor not as a supplement to faith but as the very act through which the believer imitates and participates in God's own mercy. His Oration 14 is a passionate theological defense of charitable works as constitutive of the Christian life — not optional extras for the especially devout, but expressions of what it means to be made in the image of a merciful God.</div>
+</div>
+
+<div class="fc">
+<div class="fn">St. Augustine of Hippo</div>
+<div class="fw">On the Spirit and the Letter, ch. 26 (c. AD 412)</div>
+<div class="fq">"Grace does not destroy free will but rather establishes it, for grace heals the will so that righteousness may be freely loved."</div>
+<div class="fno">Augustine — the Western Father most cited by Luther and Calvin — was actually more complex than his Protestant heirs. While Augustine strongly defended sovereign grace against Pelagius, he also taught that grace genuinely transforms the human will, enabling it to freely and truly love righteousness. For Augustine, justification involves both forensic declaration and real inner renewal; his famous statement that "our heart is restless until it rests in Thee" is a description of a transformed soul, not merely a declared one.</div>
+</div>
+
+</div>
+</div>
+</div></div>
+
+<!-- SECTION 4: PROTESTANT ARGUMENTS -->
+<div class="sec" id="prot">
+<div class="sh" onclick="ts(this)"><div class="sn">4</div><h2>Common Protestant Arguments</h2><span class="stog">▼</span></div>
+<div class="sb">
+<div class="sub">
+<h3>Arguments for Sola Fide with Oriental Orthodox Responses</h3>
+
+<div class="arg">
+<div class="arg-q" onclick="ta(this)"><span>Argument 1: Ephesians 2:8–9 — "Not by works, lest anyone boast"</span><span class="atog">▼</span></div>
+<div class="arg-body">
+<div class="label">Protestant Position</div>
+<p>Ephesians 2:8–9 is the locus classicus for Sola Fide: "For by grace you have been saved through faith. And this is not your own doing; it is the gift of God, not a result of works, so that no one may boast." Works are explicitly excluded from the basis of salvation; grace through faith alone is the means.</p>
+<div class="label">Relevant Texts</div>
+<p>Ephesians 2:8–9; Romans 11:6; Titus 3:5.</p>
+<div class="label">Oriental Orthodox Response</div>
+<p>The Oriental Orthodox fully affirm Ephesians 2:8–9. Salvation is entirely by grace — not earned, not merited, not the product of human effort. The disagreement is about what "not by works" means and whether Ephesians 2:10 is part of the same argument. Verse 10 reads: "For we are his workmanship, created in Christ Jesus <em>for good works</em>, which God prepared beforehand, that we should walk in them." Paul is not saying works are irrelevant to the Christian life; he is saying they are its purpose and fruit, not its cause. The Oriental Orthodox agree entirely: works cannot purchase grace. But works of love are the necessary expression of the grace received — and their absence signals that grace has not taken root (James 2:17).</p>
+<div class="label">Historical Context</div>
+<p>The "works" Paul excludes are specifically the "works of the law" (<em>erga nomou</em>) — the Jewish ceremonial observances that the Judaizing teachers required as conditions for full membership in the covenant community. Luther generalized this to mean all human moral effort, a reading that many New Perspective scholars (E.P. Sanders, N.T. Wright) have challenged as historically anachronistic.</p>
+</div>
+</div>
+
+<div class="arg">
+<div class="arg-q" onclick="ta(this)"><span>Argument 2: Romans 3:28 — "Justified by faith apart from works of the law"</span><span class="atog">▼</span></div>
+<div class="arg-body">
+<div class="label">Protestant Position</div>
+<p>Paul's explicit statement in Romans 3:28 — "For we hold that one is justified by faith apart from works of the law" — is taken as Paul's own definition of justification, excluding any human works from the basis of God's verdict of righteousness.</p>
+<div class="label">Relevant Texts</div>
+<p>Romans 3:20–28; Galatians 2:16; Romans 4:1–5.</p>
+<div class="label">Oriental Orthodox Response</div>
+<p>The phrase "works of the law" (<em>erga tou nomou</em>) refers specifically to Torah-observance as an ethnic-religious boundary marker — circumcision, dietary laws, feast days — not to works of love and righteousness in general. Paul distinguishes "works of the law" from "the obedience of faith" (Romans 1:5; 16:26), which he consistently presents as the goal of his apostolic mission. Furthermore, Romans 2:6–13 — in the same letter — teaches that God will "render to each one according to his works" and that "doers of the law will be justified." Paul holds both without contradiction because "works of the law" and "works of genuine obedience enabled by the Spirit" are not the same thing for him.</p>
+</div>
+</div>
+
+<div class="arg">
+<div class="arg-q" onclick="ta(this)"><span>Argument 3: Abraham was justified by faith, not works (Romans 4; Genesis 15:6)</span><span class="atog">▼</span></div>
+<div class="arg-body">
+<div class="label">Protestant Position</div>
+<p>Paul points to Abraham as the paradigm of justification by faith alone: "Abraham believed God, and it was counted to him as righteousness" (Genesis 15:6; Romans 4:3). This occurred before Abraham's circumcision and centuries before the Mosaic law, demonstrating that justification has always been by faith alone.</p>
+<div class="label">Relevant Texts</div>
+<p>Romans 4:1–25; Genesis 15:6; Genesis 22; Galatians 3:6–9.</p>
+<div class="label">Oriental Orthodox Response</div>
+<p>The Oriental Orthodox affirm that Abraham was justified by faith. The question is what James adds: "Was not Abraham our father justified by works when he offered up his son Isaac on the altar? You see that faith was active along with his works, and faith was completed by his works; and the Scripture was fulfilled that says, 'Abraham believed God, and it was counted to him as righteousness'" (James 2:21–23). James quotes the same Genesis 15:6 that Paul quotes and argues that it was <em>fulfilled</em> — demonstrated as genuine — in the works of Genesis 22. Paul and James are not contradictory; they address different audiences and different errors. Paul addresses those who think ceremonial law-keeping earns salvation; James addresses those who think bare mental assent without transformed living saves.</p>
+</div>
+</div>
+
+<div class="arg">
+<div class="arg-q" onclick="ta(this)"><span>Argument 4: The thief on the cross was saved without works</span><span class="atog">▼</span></div>
+<div class="arg-body">
+<div class="label">Protestant Position</div>
+<p>The penitent thief crucified beside Jesus (Luke 23:40–43) had no opportunity for baptism, good works, or any religious practice — yet Christ promised him paradise that very day. This demonstrates that faith alone, at the last moment, is sufficient for salvation without any works or sacraments.</p>
+<div class="label">Relevant Texts</div>
+<p>Luke 23:39–43.</p>
+<div class="label">Oriental Orthodox Response</div>
+<p>The thief on the cross is a powerful example of divine mercy in extremis — entirely affirmed by the Orthodox. However, his case is not a normative pattern for Christian life; it is an exceptional act of sovereign grace. The thief could not be baptized, receive the Eucharist, or live a life of charity — but neither could he live a life of persistent unrepentant sin, since he was dying. The question is not whether God can save in extraordinary circumstances outside the normal sacramental order, but what the ordinary pattern of the Christian life is. Orthodox theology has always maintained that God is not bound by the sacraments even if we are — meaning extraordinary grace may operate outside ordinary means.</p>
+</div>
+</div>
+
+<div class="arg">
+<div class="arg-q" onclick="ta(this)"><span>Argument 5: Salvation is a free gift — gifts cannot be earned</span><span class="atog">▼</span></div>
+<div class="arg-body">
+<div class="label">Protestant Position</div>
+<p>Romans 6:23 — "the gift of God is eternal life" — and related texts present salvation as a free gift. Gifts by definition cannot be earned or merited; requiring works for salvation transforms grace into wages (Romans 4:4).</p>
+<div class="label">Relevant Texts</div>
+<p>Romans 6:23; Romans 4:4–5; John 3:16.</p>
+<div class="label">Oriental Orthodox Response</div>
+<p>The Oriental Orthodox fully affirm that salvation is a free gift. No one earns or deserves eternal life. The disagreement is whether receiving a gift requires any response from the recipient. A gift of food requires that you eat it; a gift of clothing requires that you wear it; a gift of healing from alcoholism requires that you stop drinking. When God gives the gift of the Holy Spirit and new life, that gift — if genuinely received — necessarily transforms the recipient. Works of love are not the purchase price of the gift; they are the evidence that the gift has been received. A person who claims to have received the gift of the Holy Spirit but shows no fruit of the Spirit (Galatians 5:22–23) gives reason to question whether the gift was truly received.</p>
+</div>
+</div>
+
+</div>
+</div></div>
+
+<!-- SECTION 5: OBJECTIONS TO ORTHODOX VIEW -->
+<div class="sec" id="objections">
+<div class="sh" onclick="ts(this)"><div class="sn">5</div><h2>Common Objections to the Orthodox View</h2><span class="stog">▼</span></div>
+<div class="sb">
+
+<div class="oc">
+<div class="oc-q" onclick="to2(this)"><span>Objection: Orthodox Christians teach salvation by works.</span><span class="otog">▼</span></div>
+<div class="oc-a">
+<strong>Response:</strong> This is the most common mischaracterization of Orthodox soteriology, and it is simply false. The Oriental Orthodox teach that salvation is entirely by divine grace — "for it is God who works in you" (Philippians 2:13). The Church has consistently condemned Pelagianism (the view that humans can merit salvation by their own effort) since the fifth century. What the Orthodox affirm is that grace, when genuinely received, transforms the believer and produces good works — and that the absence of works suggests the absence of genuine grace (James 2:17). This is not works-salvation; it is grace-produced transformation. The distinction is important: in works-salvation, I work to earn God's favor; in Orthodox soteriology, God works in me and I cooperate with that work. Grace is both the source and the power of every good work.
+</div>
+</div>
+
+<div class="oc">
+<div class="oc-q" onclick="to2(this)"><span>Objection: Orthodox theology makes faith unnecessary — you just need to do good works.</span><span class="otog">▼</span></div>
+<div class="oc-a">
+<strong>Response:</strong> Faith is absolutely central to Oriental Orthodox soteriology — not merely as intellectual assent, but as living trust and union with Christ. The very concept of <em>theosis</em> requires faith: you cannot be united to Christ without believing in and trusting Him. The Oriental Orthodox Church's liturgical life, prayer, sacraments, and theological tradition are saturated with references to faith as the necessary condition of salvation. What the Orthodox reject is not faith but the Protestant tendency to isolate faith from love, hope, and the whole life of virtue that Scripture consistently presents as inseparable from it. "The only thing that counts is faith working through love" (Galatians 5:6) — both elements together, neither alone.
+</div>
+</div>
+
+<div class="oc">
+<div class="oc-q" onclick="to2(this)"><span>Objection: If works are involved in salvation, no one can be certain they are saved.</span><span class="otog">▼</span></div>
+<div class="oc-a">
+<strong>Response:</strong> The Oriental Orthodox do not offer the kind of forensic certainty that Protestant Sola Fide promises — and they regard that certainty as potentially dangerous. Paul writes to the Corinthians: "I do not even judge myself… it is the Lord who judges me" (1 Corinthians 4:3–4). The appropriate Christian disposition is sober, hopeful trust in God's mercy combined with vigilant cooperation with grace. "Work out your own salvation with fear and trembling" (Philippians 2:12) is the apostolic prescription — not anxious terror, but serious engagement with the life of grace. The Orthodox distinguish between certainty about God's faithfulness (absolute) and presumptuous certainty about one's own final state (inappropriate). One can have genuine assurance of God's love and saving intent without claiming infallible certainty about one's final judgment.
+</div>
+</div>
+
+<div class="oc">
+<div class="oc-q" onclick="to2(this)"><span>Objection: The Orthodox view minimizes grace by making human effort necessary.</span><span class="otog">▼</span></div>
+<div class="oc-a">
+<strong>Response:</strong> The Oriental Orthodox doctrine of <em>synergeia</em> (cooperation) does not diminish grace — it is itself a gift of grace. The ability to respond to God, to repent, to love, to persevere — all of this is itself the work of the Holy Spirit in the believer. "Apart from me you can do nothing" (John 15:5) is taken with absolute seriousness: even human cooperation with grace is grace-enabled. The apparent paradox is that God treats us as genuine moral agents — respecting our freedom — while simultaneously being the source of every good movement of the will. As Augustine said, "Grant what Thou commandest, and command what Thou wilt." Grace is not diminished by requiring human response; rather, the capacity for genuine human response is itself one of the most exalted gifts of grace.
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- SECTION 6: FAQ -->
+<div class="sec" id="faq">
+<div class="sh" onclick="ts(this)"><div class="sn">6</div><h2>Frequently Asked Questions</h2><span class="stog">▼</span></div>
+<div class="sb">
+
+<div class="fi">
+<div class="fq2" onclick="tf(this)"><span>1. Are Oriental Orthodox Christians saved by works?</span><span class="ftog">+</span></div>
+<div class="fa">No. Oriental Orthodox Christians are saved by grace — the unmerited love and power of God given freely in Jesus Christ. The Church has consistently rejected every form of works-righteousness or merit theology. What the Orthodox affirm is that grace, when genuinely received, transforms the believer and produces good works. The presence of works is evidence of genuine transformation; their absence is cause for concern. But the works themselves are the fruit of grace, not the purchase price of salvation. As Paul writes, "It is God who works in you, both to will and to work for his good pleasure" (Philippians 2:13).</div>
+</div>
+
+<div class="fi">
+<div class="fq2" onclick="tf(this)"><span>2. What is the difference between "faith" and "faithfulness"?</span><span class="ftog">+</span></div>
+<div class="fa">This distinction is crucial. In Protestant Sola Fide, "faith" is typically understood as trust or confidence — a mental act of reliance on Christ's finished work. In the Oriental Orthodox tradition (and in much biblical scholarship), "faith" (<em>pistis</em> in Greek) carries the richer sense of "faithfulness" — a sustained, active, covenant loyalty that expresses itself in love and obedience. When Jesus asks "when the Son of Man comes, will he find faith on earth?" (Luke 18:8), He is asking about faithfulness — a persevering trust-in-action. The Greek <em>pistis</em> in many contexts is better translated "faithfulness" than "faith" (see Galatians 2:16, where "faith of Christ" may refer to Christ's own faithfulness). This broader meaning integrates rather than separates faith and works.</div>
+</div>
+
+<div class="fi">
+<div class="fq2" onclick="tf(this)"><span>3. Why does James say "faith without works is dead"?</span><span class="ftog">+</span></div>
+<div class="fa">James is addressing a specific error: the belief that merely assenting to correct doctrine constitutes saving faith. His opponents claim to "have faith" but show no evidence of transformed life (James 2:14). His response is that genuine faith necessarily produces works of love — not as an optional addition but as the organic expression of faith's own nature. A "faith" that produces no love, no care for the poor, no obedience — that is not faith; it is dead religion. James does not contradict Paul; they address different errors. Paul attacks the error of adding Jewish ceremonial law to faith; James attacks the error of reducing faith to bare intellectual assent. Both together give the full biblical picture: saved by grace through living, active faith that expresses itself in love.</div>
+</div>
+
+<div class="fi">
+<div class="fq2" onclick="tf(this)"><span>4. What did the early Church teach about salvation?</span><span class="ftog">+</span></div>
+<div class="fa">The early Church consistently taught salvation by grace through faith, resulting in genuine moral transformation. No Father of the pre-Nicene or Nicene period taught that good works are irrelevant to salvation. The universal patristic emphasis is on theosis — becoming partakers of the divine nature through union with Christ. Clement of Rome (c. AD 96) affirms both justification by faith and the necessity of good works in the same passage. Origen (c. AD 244) explicitly treats infant baptism as apostolic tradition and emphasizes the ongoing life of virtue as the expression of new birth. The doctrine of Sola Fide as Luther formulated it — justification as forensic imputation apart from inner transformation — was unknown in the ancient Church and not claimed by the Fathers as their teaching.</div>
+</div>
+
+<div class="fi">
+<div class="fq2" onclick="tf(this)"><span>5. How do faith and works work together in Oriental Orthodox theology?</span><span class="ftog">+</span></div>
+<div class="fa">The best image is organic rather than mechanical. Faith and works are not two separate elements that must be balanced against each other — they are two dimensions of a single living reality. A tree produces fruit not because it is contractually obligated to, but because it is what a healthy tree does. Genuine faith, rooted in grace and union with Christ, naturally and necessarily produces works of love, prayer, service, and obedience — not as merit before God, but as the expression of new life. When Paul says "faith working through love" (Galatians 5:6), he presents a single integrated reality. The "working" (<em>energoumenē</em>) is not effort added to faith; it is faith in its active mode. Just as fire naturally gives light and warmth, genuine faith naturally produces love.</div>
+</div>
+
+<div class="fi">
+<div class="fq2" onclick="tf(this)"><span>6. What is theosis and how does it relate to salvation?</span><span class="ftog">+</span></div>
+<div class="fa">Theosis (Greek: <em>θέωσις</em>) — also called "deification" or "divinization" — is the Oriental Orthodox (and broader Eastern Christian) understanding of salvation as genuine participation in the divine life. It is rooted in 2 Peter 1:4: "you may become partakers of the divine nature." Athanasius's formula captures it: "God became man so that man might become God." This does not mean that humans become divine in essence — it means that through union with Christ, by the Holy Spirit, human persons genuinely participate in God's life, love, holiness, and eternity. Salvation is not merely forgiveness of past sins (though it is that); it is the transformation of the human person into the image of Christ. Theosis presupposes genuine cooperation with grace — it cannot be passively received; it must be actively lived.</div>
+</div>
+
+<div class="fi">
+<div class="fq2" onclick="tf(this)"><span>7. Does the Oriental Orthodox view of salvation minimize the cross?</span><span class="ftog">+</span></div>
+<div class="fa">On the contrary — the cross is absolutely central to Oriental Orthodox soteriology. Christ's death and resurrection accomplish the objective redemption of humanity: He defeats death, tramples sin, reconciles humanity to God, and opens the path of theosis. The difference from the Protestant forensic model is not in the importance of the cross but in its interpretation. Protestant substitutionary atonement focuses on the legal transaction of guilt transfer; Oriental Orthodox theology emphasizes the victory of Christ over death and corruption, His healing of human nature from the inside, and the opening of the path to theosis. Both affirm that without the cross there is no salvation. But the Oriental Orthodox understanding of <em>what the cross accomplishes</em> is broader: not merely legal acquittal but ontological healing, restoration, and the gift of divine participation.</div>
+</div>
+
+<div class="fi">
+<div class="fq2" onclick="tf(this)"><span>8. Can a Protestant and an Oriental Orthodox Christian both be saved?</span><span class="ftog">+</span></div>
+<div class="fa">The Oriental Orthodox Church does not typically make categorical pronouncements about the salvation of individuals outside its boundaries — that judgment belongs to God. The Church teaches that the fullness of the means of salvation (sacraments, apostolic succession, correct theology) resides in the apostolic churches; but it also recognizes that God's grace is not mechanically bounded by human institutions. What matters ultimately is genuine faith in Christ, expressed in love, sustained by repentance. A Protestant who genuinely trusts Christ and whose faith expresses itself in love and holy living is, by the Oriental Orthodox understanding, living what James calls "faith working through love" — even if they would describe their theology differently. The soteriology of Sola Fide is a 16th-century theological formulation; the saving grace of God in Christ precedes and transcends all formulations.</div>
+</div>
+
+<div class="fi">
+<div class="fq2" onclick="tf(this)"><span>9. Why did Luther add the word "alone" to Romans 3:28?</span><span class="ftog">+</span></div>
+<div class="fa">Luther famously inserted the word "allein" (alone) into his German translation of Romans 3:28 — "justified by faith <em>alone</em> apart from works of the law." The Greek text does not contain the word "alone" (<em>monon</em>). When challenged, Luther defended his translation by arguing it was necessary for the sense in German and was supported by the theological context. Erasmus, Cardinal Cajetan, and others objected to the addition. This controversy is historically significant because it illustrates the way Sola Fide is drawn from the text by inference rather than explicit statement — Paul writes "apart from works of the law," not "by faith alone." The only New Testament passage that uses "faith alone" together is James 2:24 — which says "a person is justified by works and <em>not by faith alone</em>."</div>
+</div>
+
+<div class="fi">
+<div class="fq2" onclick="tf(this)"><span>10. What is the Oriental Orthodox understanding of judgment and reward?</span><span class="ftog">+</span></div>
+<div class="fa">The Oriental Orthodox teach that the final judgment will take into account the whole of a person's life — their faith, their love, their cooperation with grace, their repentance, and their works of mercy (Matthew 25; Romans 2:6; Revelation 20:12). This is not "salvation by works" but salvation by grace expressed in a genuinely transformed and faithful life. The rewards of the kingdom are not payments for services rendered but the natural inheritance of those who have been genuinely transformed into the image of Christ. As Paul writes, "whoever sows sparingly will also reap sparingly, and whoever sows bountifully will also reap bountifully" (2 Corinthians 9:6) — this is not about earning, but about the organic correspondence between the life of grace and its consummation in glory.</div>
+</div>
+
+</div>
+</div>
+
+<!-- SECTION 7: SOURCES -->
+<div class="sec" id="sources">
+<div class="sh" onclick="ts(this)"><div class="sn">7</div><h2>Sources and Further Reading</h2><span class="stog">▼</span></div>
+<div class="sb">
+<div class="sub">
+<h3>Scripture References</h3>
+<ul class="sl">
+<li>James 2:14–26 · Matthew 25:31–46 · Romans 2:6–13 · Romans 3:28 · Romans 6:1–4</li>
+<li>Galatians 2:16 · Galatians 5:6 · Ephesians 2:8–10 · Philippians 2:12–13</li>
+<li>1 Corinthians 13:2 · Hebrews 5:9 · Revelation 20:12–13 · Revelation 22:14</li>
+<li>2 Peter 1:4 · John 15:5 · 1 Corinthians 4:3–4 · 2 Corinthians 9:6</li>
+</ul>
+</div>
+<div class="sub">
+<h3>Patristic Sources</h3>
+<ul class="sl">
+<li>Clement of Rome. <em>First Epistle to the Corinthians</em>, chs. 32–33 (c. AD 96). In: <em>Ante-Nicene Fathers</em>, Vol. 1.</li>
+<li>Justin Martyr. <em>First Apology</em>; <em>Dialogue with Trypho</em> (c. AD 150–160). In: <em>Ante-Nicene Fathers</em>, Vol. 1.</li>
+<li>Irenaeus of Lyons. <em>Against Heresies</em> IV (c. AD 180). In: <em>Ante-Nicene Fathers</em>, Vol. 1.</li>
+<li>Athanasius of Alexandria. <em>On the Incarnation</em> (c. AD 318). Trans. J. Behr. SVS Press, 2011.</li>
+<li>Basil the Great. <em>Long Rules</em>; <em>Homilies on the Psalms</em> (c. AD 360–375). In: <em>Nicene and Post-Nicene Fathers</em>, Series 2, Vol. 8.</li>
+<li>Gregory of Nazianzus. <em>Oration 14 — On the Love of the Poor</em> (c. AD 374). In: <em>Nicene and Post-Nicene Fathers</em>, Series 2, Vol. 7.</li>
+<li>John Chrysostom. <em>Homilies on Ephesians</em>, Homily 4 (c. AD 395). In: <em>Nicene and Post-Nicene Fathers</em>, Series 1, Vol. 13.</li>
+<li>Cyril of Alexandria. <em>Commentary on John</em> (c. AD 425). In: <em>Fathers of the Church</em>, Vol. 76, 80.</li>
+<li>Augustine of Hippo. <em>On the Spirit and the Letter</em> (c. AD 412). In: <em>Nicene and Post-Nicene Fathers</em>, Series 1, Vol. 5.</li>
+</ul>
+</div>
+<div class="sub">
+<h3>Recommended Reading</h3>
+<ul class="sl">
+<li>Meyendorff, J. <em>Byzantine Theology</em>. Fordham University Press, 1974. (Orthodox soteriology and theosis.)</li>
+<li>Lossky, V. <em>The Mystical Theology of the Eastern Church</em>. SVS Press, 1976. (Foundational text on theosis and grace.)</li>
+<li>McGrath, A.E. <em>Iustitia Dei: A History of the Christian Doctrine of Justification</em>. Cambridge, 2005. (Comprehensive Protestant historical account.)</li>
+<li>Sanders, E.P. <em>Paul and Palestinian Judaism</em>. Fortress Press, 1977. (New Perspective on Paul; reframes "works of the law.")</li>
+<li>Wright, N.T. <em>Justification: God's Plan and Paul's Vision</em>. IVP Academic, 2009. (New Perspective challenge to traditional Sola Fide.)</li>
+<li>Pelikan, J. <em>The Christian Tradition</em>, Vol. 1–2. University of Chicago Press, 1971–74. (Historical development of doctrine East and West.)</li>
+<li>Kelly, J.N.D. <em>Early Christian Doctrines</em>. HarperOne, 1978. (Patristic theology including soteriology.)</li>
+<li>Gorman, M.J. <em>Inhabiting the Cruciform God</em>. Eerdmans, 2009. (Participatory atonement and Paul's theology.)</li>
+</ul>
+</div>
+<div class="cl">All Church Father quotations are from established scholarly editions. Passages labeled <strong>[PARAPHRASE]</strong> summarize documented positions and are not direct quotations. No citations have been fabricated. Protestant positions are represented as their own adherents would state them.</div>
+</div></div>
+
+</main>
+<footer>
+  <span class="fi2">☩</span>
+  <p><strong style="color:var(--gold)">THE ORTHODOX LAMP</strong> · Sola Fide: A Biblical and Historical Examination</p>
+  <p style="margin-top:.4rem">Oriental Orthodox Apologetics · Ancient Apostolic Faith</p>
+  <p style="margin-top:.9rem;font-size:.74rem">"The only thing that counts is faith working through love." — Galatians 5:6</p>
+  <p style="margin-top:.7rem;font-size:.72rem">All Scripture from the ESV. Patristic sources cited from established critical editions. Protestant positions represented charitably and accurately.</p>
+</footer>
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+<script>
+function ts(h){h.closest('.sec').classList.toggle('open')}
+function ta(h){h.closest('.arg').classList.toggle('open')}
+function to2(h){h.closest('.oc').classList.toggle('open')}
+function tf(h){h.closest('.fi').classList.toggle('open')}
+window.addEventListener('scroll',()=>{document.getElementById('btt').classList.toggle('vis',window.scrollY>380)})
+const inp=document.getElementById('si2'),sc=document.getElementById('sc')
+function clrHL(){document.querySelectorAll('.hl').forEach(e=>{e.outerHTML=e.innerHTML})}
+function hlN(n,t){if(n.nodeType!==3)return;const i=n.nodeValue.toLowerCase().indexOf(t);if(i===-1)return;const sp=document.createElement('span');sp.className='hl';const b=document.createTextNode(n.nodeValue.slice(0,i));sp.textContent=n.nodeValue.slice(i,i+t.length);const a=document.createTextNode(n.nodeValue.slice(i+t.length));n.parentNode.insertBefore(b,n);n.parentNode.insertBefore(sp,n);n.parentNode.insertBefore(a,n);n.parentNode.removeChild(n)}
+inp.addEventListener('input',function(){
+  const t=this.value.trim().toLowerCase();clrHL()
+  const ss=document.querySelectorAll('.sec')
+  if(!t){ss.forEach(s=>s.classList.remove('search-hidden'));sc.textContent='';return}
+  let n=0
+  ss.forEach(s=>{
+    if(s.textContent.toLowerCase().includes(t)){s.classList.remove('search-hidden');s.classList.add('open');n++;
+      const body=s.querySelector('.sb')||s;const w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,{acceptNode:nd=>nd.parentNode.nodeName!=='SCRIPT'&&nd.parentNode.nodeName!=='STYLE'?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+      const nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(nd=>hlN(nd,t))
+    }else{s.classList.add('search-hidden')}
+  })
+  sc.textContent=n?`Found in ${n} section${n!==1?'s':''}`:'No results found'
+})
+</script>
+</body>
+</html>

@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE ORTHODOX LAMP — Miaphysitism and Dyophysitism</title>
+<style>
+:root{--gold:#c9a84c;--gl:#e8c96a;--gd:#8a6a20;--bg:#0d0d0d;--bg2:#141414;--bg3:#1a1a1a;--bg4:#222;--tx:#e8e0d0;--mu:#a09880;--red:#8b2020;--br:#2a2a2a;--bg5:#3a2e10;--sidebar-w:270px;--mia:#1a3a4a;--mia-b:#2a6a8a;--dyo:#2a1a3a;--dyo-b:#6a3a9a;--nes:#3a1a1a;--nes-b:#9a2a2a;--eut:#2a2a1a;--eut-b:#7a7a2a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:Georgia,'Times New Roman',serif;line-height:1.78;min-height:100vh}
+a{color:var(--gold);text-decoration:none}a:hover{color:var(--gl)}
+/* PROGRESS BAR */
+#progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(to right,var(--gd),var(--gold),var(--gl));width:0%;z-index:500;transition:width .1s linear}
+/* SIDEBAR */
+#sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:var(--bg2);border-right:1px solid var(--br);overflow-y:auto;z-index:200;display:flex;flex-direction:column}
+#sidebar .sb-logo{padding:1.3rem 1.1rem .9rem;border-bottom:1px solid var(--br);text-align:center}
+#sidebar .sb-logo .si{font-size:1.5rem;color:var(--gold)}
+#sidebar .sb-logo .st{font-size:.68rem;letter-spacing:.13em;color:var(--mu);text-transform:uppercase;margin-top:.2rem}
+#sidebar nav{flex:1;padding:.6rem 0}
+#sidebar nav a{display:block;padding:.48rem 1.2rem;font-size:.76rem;color:var(--mu);border-left:3px solid transparent;transition:all .2s;letter-spacing:.02em;line-height:1.4}
+#sidebar nav a:hover{color:var(--tx);background:var(--bg3)}
+#sidebar nav a.active{color:var(--gold);border-left-color:var(--gold);background:var(--bg5)}
+#sidebar nav .nb{padding:.35rem 1.2rem .08rem;font-size:.6rem;letter-spacing:.12em;color:var(--gd);text-transform:uppercase;margin-top:.45rem}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:190}
+#main{margin-left:var(--sidebar-w);min-height:100vh}
+/* TOPBAR */
+#topbar{position:sticky;top:0;background:rgba(13,13,13,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--br);padding:.5rem 1.3rem;display:flex;align-items:center;gap:.7rem;z-index:100}
+#menu-btn{background:none;border:1px solid var(--br);color:var(--mu);padding:.26rem .52rem;border-radius:4px;cursor:pointer;font-size:.95rem;display:none}
+#search-wrap{flex:1;max-width:400px}
+#search{width:100%;background:var(--bg3);border:1px solid var(--br);color:var(--tx);padding:.4rem .72rem;border-radius:4px;font-size:.82rem;font-family:inherit}
+#search:focus{outline:none;border-color:var(--gold)}
+#search-info{font-size:.72rem;color:var(--mu)}
+.hl{background:rgba(201,168,76,.35);border-radius:2px;padding:0 1px}
+/* HEADER */
+header{text-align:center;padding:3rem 2rem 2.2rem;background:linear-gradient(to bottom,var(--bg2),var(--bg));border-bottom:1px solid var(--br);position:relative;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center top,rgba(201,168,76,.08) 0%,transparent 65%);pointer-events:none}
+.si{font-size:1.8rem;color:var(--gold);display:block;margin-bottom:.45rem}
+.st{font-size:1.8rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--tx)}
+.st span{color:var(--gold)}
+.ss{font-size:.88rem;color:var(--mu);margin:.5rem 0 .65rem;letter-spacing:.04em;font-style:italic;max-width:640px;margin-left:auto;margin-right:auto}
+.tg{font-size:.78rem;color:var(--gd);font-style:italic;margin-bottom:.65rem}
+.orn{color:var(--gold);letter-spacing:.6em;font-size:.85rem}
+/* CONTENT */
+.content{max-width:860px;margin:0 auto;padding:1.8rem 1.8rem 4rem}
+/* SECTION */
+.sec{background:var(--bg2);border:1px solid var(--br);border-radius:8px;margin-bottom:1.3rem}
+.sec-hd{display:flex;justify-content:space-between;align-items:center;padding:.95rem 1.25rem;cursor:pointer;user-select:none;border-radius:8px;transition:background .2s}
+.sec-hd:hover{background:var(--bg3)}
+.sec-hd h2{font-size:.97rem;letter-spacing:.05em;color:var(--gold);text-transform:uppercase}
+.sec-hd .num{font-size:.7rem;color:var(--gd);margin-right:.65rem;font-family:monospace}
+.sec-hd .arr{color:var(--mu);transition:transform .3s;font-size:.8rem}
+.sec.open .sec-hd .arr{transform:rotate(180deg)}
+.sec-bd{display:none;padding:0 1.25rem 1.25rem;border-top:1px solid var(--br)}
+.sec.open .sec-bd{display:block}
+/* PROSE */
+.sec-bd p{font-size:.85rem;color:var(--mu);line-height:1.78;margin:.6rem 0}
+.sec-bd h3{font-size:.87rem;color:var(--gold);margin:.95rem 0 .32rem;letter-spacing:.05em;text-transform:uppercase}
+.sec-bd h4{font-size:.84rem;color:var(--gl);margin:.7rem 0 .25rem;letter-spacing:.03em}
+.sec-bd ul,.sec-bd ol{margin:.3rem 0 .5rem 1.15rem}
+.sec-bd li{font-size:.83rem;color:var(--mu);margin-bottom:.25rem;line-height:1.62}
+/* GLOSSARY */
+.glos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.8rem;margin:1rem 0}
+.gt{background:var(--bg3);border:1px solid var(--bg5);border-radius:6px;overflow:hidden}
+.gt-hd{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;cursor:pointer}
+.gt-hd:hover{background:var(--bg4)}
+.gt-hd .term{font-size:.87rem;color:var(--gold);font-weight:700;letter-spacing:.04em}
+.gt-hd .grk{font-size:.72rem;color:var(--mu);font-style:italic}
+.gt-hd .arr{color:var(--mu);transition:transform .25s;font-size:.75rem}
+.gt.open .gt-hd .arr{transform:rotate(180deg)}
+.gt-bd{display:none;padding:.65rem 1rem .85rem;border-top:1px solid var(--bg5);font-size:.81rem;color:var(--mu);line-height:1.68}
+.gt.open .gt-bd{display:block}
+.gt-bd .usage{font-size:.73rem;color:var(--gd);margin-top:.45rem;font-style:italic}
+/* PASSAGE CARDS */
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.85rem;margin:1rem 0}
+.pc{background:var(--bg3);border:1px solid var(--bg5);border-radius:6px;padding:.9rem 1rem}
+.pc .ref{font-size:.77rem;color:var(--gold);font-weight:700;letter-spacing:.05em;margin-bottom:.3rem}
+.pc .txt{font-style:italic;font-size:.84rem;color:var(--tx);line-height:1.68;margin-bottom:.5rem}
+.pc .mia-note{font-size:.77rem;color:#5ab8ea;line-height:1.6;margin-bottom:.3rem}
+.pc .dyo-note{font-size:.77rem;color:#a07aea;line-height:1.6;margin-bottom:.3rem}
+.pc .note{font-size:.77rem;color:var(--mu);line-height:1.58}
+/* FATHER CARDS */
+.fc{background:var(--bg3);border:1px solid var(--br);border-radius:6px;padding:.95rem 1.05rem;margin-bottom:.9rem}
+.fc .fn{font-size:.8rem;color:var(--gold);font-weight:700}
+.fc .fw{font-size:.73rem;color:var(--mu);font-style:italic;margin-bottom:.42rem}
+.fc .fq{font-style:italic;font-size:.83rem;color:var(--tx);line-height:1.7;border-left:3px solid var(--gd);padding-left:.75rem;margin:.35rem 0}
+.pl{font-size:.62rem;background:var(--red);color:#e8d0d0;padding:.07rem .3rem;border-radius:2px;vertical-align:middle;margin-left:.3rem;letter-spacing:.05em}
+.fc .fsig{font-size:.76rem;color:var(--mu);margin-top:.42rem;line-height:1.6}
+/* TIMELINE */
+.timeline{margin:1.1rem 0;position:relative;padding-left:1.3rem}
+.timeline::before{content:'';position:absolute;left:.3rem;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gd),transparent)}
+.tl-item{position:relative;margin-bottom:.95rem;padding-left:.7rem}
+.tl-item::before{content:'';position:absolute;left:-.8rem;top:.52rem;width:8px;height:8px;background:var(--gold);border-radius:50%;border:2px solid var(--bg)}
+.tl-item .tl-date{font-size:.72rem;color:var(--gold);font-weight:700;letter-spacing:.05em;margin-bottom:.12rem}
+.tl-item p{font-size:.81rem;color:var(--mu);line-height:1.62}
+/* COMPARISON CHART */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.8rem;margin:1rem 0}
+.comp-card{border-radius:7px;padding:.95rem 1rem}
+.comp-card h4{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.6rem}
+.comp-card ul{margin-left:1rem}
+.comp-card li{font-size:.78rem;line-height:1.6;margin-bottom:.2rem}
+.comp-card.mia{background:var(--mia);border:1px solid var(--mia-b)}
+.comp-card.mia h4{color:#7ad4f0}
+.comp-card.mia li{color:#aaddf8}
+.comp-card.dyo{background:var(--dyo);border:1px solid var(--dyo-b)}
+.comp-card.dyo h4{color:#c07af8}
+.comp-card.dyo li{color:#d8b8fc}
+.comp-card.nes{background:var(--nes);border:1px solid var(--nes-b)}
+.comp-card.nes h4{color:#f07070}
+.comp-card.nes li{color:#f8b0b0}
+.comp-card.eut{background:var(--eut);border:1px solid var(--eut-b)}
+.comp-card.eut h4{color:#d8d870}
+.comp-card.eut li{color:#eeee9a}
+/* ANATHEMA CARDS */
+.ana{background:var(--bg3);border:1px solid #3a2e10;border-radius:6px;padding:.8rem 1rem;margin-bottom:.65rem}
+.ana .anum{font-size:.7rem;color:var(--gd);font-weight:700;letter-spacing:.07em;margin-bottom:.2rem}
+.ana .atxt{font-size:.84rem;color:var(--tx);line-height:1.7;font-style:italic}
+.ana .asig{font-size:.77rem;color:var(--mu);margin-top:.35rem;line-height:1.6}
+/* INFO BOXES */
+.ib{background:var(--bg3);border-left:4px solid var(--gold);border-radius:0 6px 6px 0;padding:.9rem 1.1rem;margin:.85rem 0;font-size:.84rem;line-height:1.75}
+.ib.red{border-left-color:var(--red)}
+.ib.green{border-left-color:#4a7a4a}
+.ib.blue{border-left-color:#3a5a8a}
+.ib.purple{border-left-color:#6a3a9a}
+/* ACCORDIONS — MISCONCEPTIONS / ECUMEN */
+.misc{background:var(--bg3);border:1px solid var(--br);border-radius:6px;margin-bottom:.72rem}
+.misc-hd{display:flex;justify-content:space-between;align-items:center;padding:.78rem 1.05rem;cursor:pointer;user-select:none}
+.misc-hd:hover{background:var(--bg4)}
+.misc-hd h3{font-size:.85rem;color:#c07070;letter-spacing:.03em}
+.misc-hd .arr{color:var(--mu);transition:transform .3s;font-size:.77rem}
+.misc.open .misc-hd .arr{transform:rotate(180deg)}
+.misc-bd{display:none;padding:.72rem 1.05rem .9rem;border-top:1px solid var(--br);font-size:.82rem;color:var(--mu);line-height:1.72}
+.misc.open .misc-bd{display:block}
+.misc-bd h4{color:var(--tx);font-size:.79rem;margin:.5rem 0 .25rem}
+/* FAQ */
+.fi{background:var(--bg3);border:1px solid var(--br);border-radius:6px;margin-bottom:.62rem}
+.fi-hd{display:flex;justify-content:space-between;align-items:center;padding:.72rem 1.05rem;cursor:pointer;user-select:none}
+.fi-hd:hover{background:var(--bg4)}
+.fi-hd h3{font-size:.84rem;color:var(--tx);letter-spacing:.02em}
+.fi-hd .arr{color:var(--mu);transition:transform .3s;font-size:.77rem}
+.fi.open .fi-hd .arr{transform:rotate(180deg)}
+.fi-bd{display:none;padding:.62rem 1.05rem .85rem;border-top:1px solid var(--br);font-size:.82rem;color:var(--mu);line-height:1.7}
+.fi.open .fi-bd{display:block}
+/* SOURCES */
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.9rem;margin:.9rem 0}
+.src-card{background:var(--bg3);border:1px solid var(--br);border-radius:6px;padding:.82rem .92rem}
+.src-card h4{font-size:.77rem;color:var(--gold);margin-bottom:.42rem;letter-spacing:.04em;text-transform:uppercase}
+.src-card li{font-size:.76rem;color:var(--mu);margin-left:.85rem;margin-bottom:.17rem;line-height:1.58}
+/* BACK TO TOP */
+#btt{position:fixed;bottom:1.6rem;right:1.6rem;background:var(--bg5);border:1px solid var(--gd);color:var(--gold);padding:.42rem .6rem;border-radius:6px;cursor:pointer;font-size:.77rem;opacity:0;transition:opacity .3s;z-index:300;font-family:inherit}
+#btt.show{opacity:1}
+/* PERSPECTIVES ROW */
+.persp{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:.9rem 0}
+.persp-card{background:var(--bg3);border-radius:6px;padding:.9rem 1rem}
+.persp-card.oo{border:1px solid var(--mia-b)}
+.persp-card.oo h4{color:#7ad4f0}
+.persp-card.ch{border:1px solid var(--dyo-b)}
+.persp-card.ch h4{color:#c07af8}
+.persp-card h4{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem}
+.persp-card p{font-size:.8rem;color:var(--mu);line-height:1.68}
+@media(max-width:680px){.persp,.comp-grid{grid-template-columns:1fr}}
+@media(max-width:800px){
+  #sidebar{transform:translateX(-100%);transition:transform .3s}
+  #sidebar.open{transform:translateX(0)}
+  #overlay.show{display:block}
+  #main{margin-left:0}
+  #menu-btn{display:block}
+  .content{padding:1.05rem .85rem 3rem}
+  header{padding:1.8rem 1rem 1.6rem}
+  .st{font-size:1.35rem}
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div id="overlay" onclick="closeMobile()"></div>
+
+<div id="sidebar">
+  <div class="sb-logo">
+    <span class="si">☩</span>
+    <div class="st" style="font-size:.67rem;letter-spacing:.12em">THE ORTHODOX LAMP</div>
+  </div>
+  <nav id="sidenav">
+    <div class="nb">Christology</div>
+    <a href="#s1" onclick="closeMobile()">I. Introduction</a>
+    <a href="#s2" onclick="closeMobile()">II. Terminology</a>
+    <a href="#s3" onclick="closeMobile()">III. Alexandrian School</a>
+    <a href="#s4" onclick="closeMobile()">IV. Antiochene School</a>
+    <a href="#s5" onclick="closeMobile()">V. St. Cyril of Alexandria</a>
+    <div class="nb">Positions</div>
+    <a href="#s6" onclick="closeMobile()">VI. Miaphysitism</a>
+    <a href="#s7" onclick="closeMobile()">VII. Dyophysitism</a>
+    <a href="#s8" onclick="closeMobile()">VIII. Nestorianism</a>
+    <a href="#s9" onclick="closeMobile()">IX. Eutychianism</a>
+    <div class="nb">Evidence</div>
+    <a href="#s10" onclick="closeMobile()">X. Biblical Foundations</a>
+    <a href="#s11" onclick="closeMobile()">XI. Church Fathers</a>
+    <div class="nb">Councils</div>
+    <a href="#s12" onclick="closeMobile()">XII. Formula of Union 433</a>
+    <a href="#s13" onclick="closeMobile()">XIII. Council of Ephesus 431</a>
+    <a href="#s14" onclick="closeMobile()">XIV. Council of Chalcedon 451</a>
+    <a href="#s15" onclick="closeMobile()">XV. St. Dioscorus</a>
+    <a href="#s16" onclick="closeMobile()">XVI. Tome of Leo</a>
+    <div class="nb">Analysis</div>
+    <a href="#s17" onclick="closeMobile()">XVII. Misconceptions</a>
+    <a href="#s18" onclick="closeMobile()">XVIII. Modern Dialogues</a>
+    <a href="#s19" onclick="closeMobile()">XIX. FAQ</a>
+    <a href="#s20" onclick="closeMobile()">XX. Sources</a>
+  </nav>
+</div>
+
+<div id="main">
+  <div id="topbar">
+    <button id="menu-btn" onclick="toggleSidebar()">☰</button>
+    <div id="search-wrap">
+      <input id="search" type="search" placeholder="Search this page…" oninput="doSearch(this.value)">
+    </div>
+    <span id="search-info"></span>
+  </div>
+
+  <header>
+    <span class="si">☩</span>
+    <h1 class="st">THE <span>ORTHODOX</span> LAMP</h1>
+    <p class="ss">A Comprehensive Biblical, Historical, and Patristic Examination of Miaphysitism and Dyophysitism</p>
+    <p class="tg">"The Word became flesh and dwelt among us, full of grace and truth." — John 1:14</p>
+    <div class="orn">✦ ✦ ✦</div>
+  </header>
+
+  <div class="content">
+
+    <!-- SECTION 1: INTRODUCTION -->
+    <div class="sec open" id="s1">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">I.</span> Introduction to Christology</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>Christology — the theological inquiry into the person of Jesus Christ — is the central and most consequential question in Christian theology. Who is Jesus Christ? How can the eternal, infinite, impassible God become a finite, mortal, suffering human being without either ceasing to be God or failing to be truly human? This question generated the most intense and consequential debates in the history of the Church, producing councils, creeds, schisms, and a rich tradition of theological reflection that continues to this day.</p>
+
+        <p>The great Christological controversies of the 4th and 5th centuries — culminating in the Council of Chalcedon (AD 451) and the subsequent division between the Chalcedonian (Eastern Orthodox, Roman Catholic) and non-Chalcedonian (Oriental Orthodox) churches — represent the deepest theological fracture in Christian history. Understanding these controversies requires careful attention to terminology, historical context, and the specific claims made by each tradition.</p>
+
+        <div class="ib blue">
+          <strong>The Central Question:</strong> When the eternal Word of God took human flesh in Jesus Christ, how are the divine and human natures related in the one Person of Christ? This is the question that divides Miaphysitism (Oriental Orthodox) from Dyophysitism (Eastern Orthodox, Roman Catholic) — while both traditions unite in rejecting Nestorianism (the teaching of two persons) and Eutychianism (the absorption of humanity by divinity).
+        </div>
+
+        <h3>The Two Main Traditions</h3>
+        <div class="persp">
+          <div class="persp-card oo">
+            <h4>Oriental Orthodox — Miaphysitism</h4>
+            <p>The Oriental Orthodox Churches (Coptic, Ethiopian, Eritrean, Syriac, Armenian, Malankara) confess "one united nature" of the Incarnate Word — fully divine and fully human in an inseparable, indissoluble union. They follow St. Cyril of Alexandria's formula: "one incarnate nature of God the Word." They reject the Council of Chalcedon (451) as introducing Nestorian distinctions.</p>
+          </div>
+          <div class="persp-card ch">
+            <h4>Chalcedonian — Dyophysitism</h4>
+            <p>The Eastern Orthodox, Roman Catholic, and Protestant churches confess "two natures" in the one Person of Christ — divine and human — united without confusion, change, division, or separation. They follow the Definition of Chalcedon (451) as the authoritative expression of the incarnation. They reject the accusation of Nestorianism, insisting the two natures are united in one hypostasis.</p>
+          </div>
+        </div>
+
+        <h3>The Oriental Orthodox Churches</h3>
+        <p>The Oriental Orthodox communion comprises six autocephalous churches: the Coptic Orthodox Church of Alexandria, the Ethiopian Orthodox Tewahedo Church, the Eritrean Orthodox Tewahedo Church, the Syriac Orthodox Church of Antioch, the Armenian Apostolic Church, and the Malankara Orthodox Syrian Church. Together they constitute approximately 60 million Christians and represent some of the oldest continuous Christian communities in the world.</p>
+
+        <h3>Historical Timeline Overview</h3>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-date">AD 325 — Council of Nicaea</div><p>Affirmed the full divinity of Christ against Arianism. Established <em>homoousios</em> — "of the same substance" as the Father. Foundational for all subsequent Christology.</p></div>
+          <div class="tl-item"><div class="tl-date">AD 381 — Council of Constantinople I</div><p>Confirmed Nicaea's teaching, condemned Apollinarianism (which denied Christ's full humanity by saying the Logos replaced his human mind), and affirmed the full divinity of the Holy Spirit.</p></div>
+          <div class="tl-item"><div class="tl-date">AD 428 — Nestorius becomes Patriarch of Constantinople</div><p>His preaching against the title <em>Theotokos</em> (God-bearer) for Mary ignited the controversy that led to Ephesus.</p></div>
+          <div class="tl-item"><div class="tl-date">AD 431 — Council of Ephesus</div><p>Condemned Nestorius and his teaching. Affirmed Mary as <em>Theotokos</em>. St. Cyril of Alexandria was the dominant theological force.</p></div>
+          <div class="tl-item"><div class="tl-date">AD 433 — Formula of Union</div><p>A compromise agreement between Cyril and John of Antioch, reconciling the Alexandrian and Antiochene traditions — though later disputed in its interpretation.</p></div>
+          <div class="tl-item"><div class="tl-date">AD 449 — Robber Council of Ephesus</div><p>Under the presidency of Dioscorus of Alexandria, condemned Eutyches's accusers. Later rejected by Chalcedon.</p></div>
+          <div class="tl-item"><div class="tl-date">AD 451 — Council of Chalcedon</div><p>The decisive rupture. Defined Christ as one person in two natures. Condemned Dioscorus. Rejected by the Oriental Orthodox as introducing Nestorian language.</p></div>
+          <div class="tl-item"><div class="tl-date">AD 553 — Council of Constantinople II</div><p>Attempted to reconcile Chalcedonians and non-Chalcedonians; condemned Three Chapters. Limited success.</p></div>
+          <div class="tl-item"><div class="tl-date">AD 1988–Present — Modern Ecumenical Agreements</div><p>Oriental Orthodox and Eastern Orthodox issued joint statements acknowledging their shared Christological faith, expressing that the centuries-long division may have rested largely on terminological misunderstanding.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: TERMINOLOGY -->
+    <div class="sec" id="s2">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">II.</span> Key Christological Terminology</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>Much of the Christological controversy arose from genuine ambiguity and misunderstanding in theological terminology — particularly between the Greek-speaking East, the Latin-speaking West, and the Syriac-speaking communities of Syria and Mesopotamia. The following glossary explains each key term in its historical and theological context. Click any term to expand its definition.</p>
+        <div class="glos-grid">
+          <div class="gt">
+            <div class="gt-hd" onclick="tgt(this)"><span class="term">Nature (Physis)</span><span class="grk">φύσις</span><span class="arr">▼</span></div>
+            <div class="gt-bd"><strong>Definition:</strong> "Nature" (Greek <em>physis</em>) refers to the essential characteristics or mode of being of something — what a thing <em>is</em> in terms of its defining properties. In Christology, the question is whether Christ has one nature or two after the Incarnation. <strong>The Ambiguity:</strong> Before Chalcedon, "nature" (<em>physis</em>) and "hypostasis" (<em>hypostasis</em>) were often used interchangeably in Alexandrian theology, particularly by St. Cyril. After Chalcedon, Chalcedonian theology carefully distinguished them. This terminological shift is at the heart of the controversy. <div class="usage">Used by Cyril: "one nature" (using physis in the sense of concrete subject); by Chalcedon: "two natures" (using physis in the sense of kind or mode of being)</div></div>
+          </div>
+          <div class="gt">
+            <div class="gt-hd" onclick="tgt(this)"><span class="term">Hypostasis</span><span class="grk">ὑπόστασις</span><span class="arr">▼</span></div>
+            <div class="gt-bd"><strong>Definition:</strong> Originally meaning "substance" or "underlying reality," <em>hypostasis</em> came to mean "individual concrete existence" — the specific, individual subsistence of a being. In the Trinitarian debates, the three hypostases = Father, Son, Holy Spirit; one ousia = divine being shared by all three. In Christology, Chalcedon uses <em>hypostasis</em> to mean the single personal subject in whom both divine and human natures exist. <strong>The Confusion:</strong> Before Nicaea, <em>hypostasis</em> and <em>ousia</em> were often synonymous. After Nicaea, they were distinguished. Cyril's "hypostatic union" (<em>henōsis kath' hypostasin</em>) means the Word and flesh are united in one concrete subject — not merely in appearance or relation. <div class="usage">Key phrase: "hypostatic union" (henōsis kath' hypostasin) — Cyril's term for the real, personal union of divinity and humanity in Christ</div></div>
+          </div>
+          <div class="gt">
+            <div class="gt-hd" onclick="tgt(this)"><span class="term">Person (Prosopon)</span><span class="grk">πρόσωπον</span><span class="arr">▼</span></div>
+            <div class="gt-bd"><strong>Definition:</strong> <em>Prosopon</em> originally meant "face" or "mask" (as in theatrical mask) and came to mean "person" in the sense of a distinct character or role. In Christology, Nestorius used <em>prosopon</em> for the unity of Christ — but his critics argued that a unity of <em>prosopon</em> alone (without hypostatic unity) was too superficial, like an actor's role rather than a real personal union. <strong>The Controversy:</strong> Cyril insisted on a unity of <em>hypostasis</em>, not merely <em>prosopon</em>. Chalcedon used both terms: one <em>prosopon</em> and one <em>hypostasis</em> in Christ. The Oriental Orthodox critique of Chalcedon partly concerns whether the "two natures" formula — even with one hypostasis — adequately safeguards the unity. <div class="usage">Nestorius: unity of prosopon; Cyril and Chalcedon: unity of hypostasis (= prosopon)</div></div>
+          </div>
+          <div class="gt">
+            <div class="gt-hd" onclick="tgt(this)"><span class="term">Essence (Ousia)</span><span class="grk">οὐσία</span><span class="arr">▼</span></div>
+            <div class="gt-bd"><strong>Definition:</strong> <em>Ousia</em> means "being" or "essence" — the fundamental reality of what something is, prior to its individual instances. In the Trinity, one <em>ousia</em> is shared by three hypostases. The Council of Nicaea affirmed the Son is <em>homoousios</em> (of the same ousia/essence) as the Father. <strong>Christological Use:</strong> Christ shares one ousia with the Father (divinity) and one ousia with humanity (consubstantial with us as human). This double consubstantiality is affirmed by both Miaphysites and Chalcedonians. <div class="usage">homoousios: "of the same essence" — Nicene term affirming the Son's full divinity</div></div>
+          </div>
+          <div class="gt">
+            <div class="gt-hd" onclick="tgt(this)"><span class="term">Theotokos</span><span class="grk">Θεοτόκος</span><span class="arr">▼</span></div>
+            <div class="gt-bd"><strong>Definition:</strong> "God-bearer" or "Mother of God" — the title given to the Virgin Mary affirming that the one she bore is truly God. The term was central to the Nestorian controversy: Nestorius preferred <em>Christotokos</em> (Christ-bearer) to avoid attributing birth to the divine nature. Cyril and the Council of Ephesus insisted on <em>Theotokos</em>. <strong>Significance:</strong> <em>Theotokos</em> is not primarily a statement about Mary but about Christ: it affirms that the divine Word is the personal subject of the incarnation — that it was truly God who was born, suffered, and died in the flesh. Both Miaphysites and Chalcedonians affirm <em>Theotokos</em>. <div class="usage">Affirmed at Ephesus (431); rejected by Nestorius; affirmed by all Orthodox, Catholic, and Oriental Orthodox traditions</div></div>
+          </div>
+          <div class="gt">
+            <div class="gt-hd" onclick="tgt(this)"><span class="term">Communicatio Idiomatum</span><span class="grk">κοινωνία ἰδιωμάτων</span><span class="arr">▼</span></div>
+            <div class="gt-bd"><strong>Definition:</strong> The "communication of properties" — the teaching that properties of both natures can be attributed to the one Person of Christ. Because of the union, we can say "God was born," "God died," "the man created the world," etc. <strong>Significance:</strong> Cyril's insistence on <em>communicatio idiomatum</em> was central to his opposition to Nestorius, who restricted properties strictly to each nature and was reluctant to say "God was born" or "God suffered." Both Miaphysites and Chalcedonians affirm the communicatio, though they ground it differently: Miaphysites in the unity of nature, Chalcedonians in the unity of hypostasis. <div class="usage">Classic example: "Mary is Theotokos" — a property of the human nature (being born) is attributed to God because the subject of the birth is God the Word</div></div>
+          </div>
+          <div class="gt">
+            <div class="gt-hd" onclick="tgt(this)"><span class="term">Mia Physis</span><span class="grk">μία φύσις</span><span class="arr">▼</span></div>
+            <div class="gt-bd"><strong>Definition:</strong> "One nature" — the core formula of Miaphysitism, derived from Cyril of Alexandria: "one incarnate nature of God the Word" (<em>mia physis tou Theou Logou sesarkōmenē</em>). <strong>Critical Distinction:</strong> The Oriental Orthodox insist this formula does not mean a single nature in which the humanity is dissolved or confused with divinity (which would be Eutychianism). Rather, the "one" refers to the unity of the subject (the Incarnate Word), while the formula "incarnate" (<em>sesarkōmenē</em>) explicitly preserves the reality of the human nature. <div class="usage">Cyril's formula: mia physis tou Theou Logou sesarkōmenē — "one incarnate nature of God the Word"</div></div>
+          </div>
+          <div class="gt">
+            <div class="gt-hd" onclick="tgt(this)"><span class="term">Incarnation</span><span class="grk">σάρκωσις / ἐνανθρώπησις</span><span class="arr">▼</span></div>
+            <div class="gt-bd"><strong>Definition:</strong> The act by which the eternal Word of God (<em>Logos</em>) became human — taking flesh (<em>sarx</em>) and becoming a complete human being. The Greek <em>enanthropēsis</em> ("becoming human") emphasizes the full humanity assumed; <em>sarkōsis</em> ("becoming flesh") emphasizes the concrete, bodily nature of the assumption. <strong>Significance:</strong> The mode and character of the Incarnation — how the divine and human are related in Christ after the union — is precisely what divides Miaphysitism from Dyophysitism. Both affirm that the Incarnation happened; the dispute is about its inner structure. <div class="usage">John 1:14: "The Word became flesh" — the foundational Incarnation text</div></div>
+          </div>
+          <div class="gt">
+            <div class="gt-hd" onclick="tgt(this)"><span class="term">Union (Henōsis)</span><span class="grk">ἕνωσις</span><span class="arr">▼</span></div>
+            <div class="gt-bd"><strong>Definition:</strong> "Union" — the mode of relationship between divine and human in Christ. Cyril distinguished several types: union in dignity/honor (rejected as insufficient), union in indwelling (rejected), and <em>union according to hypostasis</em> (<em>kath' hypostasin</em>) — the real, personal union he affirmed. <strong>Chalcedon:</strong> Chalcedon described the union with four adverbs: "without confusion, without change, without division, without separation" (<em>asynchytōs, atreptōs, adiairetōs, achōristōs</em>). The Oriental Orthodox accept the first two adverbs but object that the last two introduce the language of division. <div class="usage">Key phrase: "hypostatic union" — union in the person/hypostasis of the Word, not merely in honor or indwelling</div></div>
+          </div>
+          <div class="gt">
+            <div class="gt-hd" onclick="tgt(this)"><span class="term">Composite Nature</span><span class="grk">σύνθετος φύσις</span><span class="arr">▼</span></div>
+            <div class="gt-bd"><strong>Definition:</strong> A concept used by some Oriental Orthodox theologians (especially later ones responding to Chalcedon) to describe the nature of the Incarnate Christ as a "composite" or "compound" nature — one nature that is a real, concrete union of divinity and humanity, analogous to how a human being is a composite of soul and body. <strong>Significance:</strong> The composite-nature language attempts to affirm the full reality of both the divine and human without using the language of "two natures." It has been employed in modern ecumenical discussions as a possible bridge between the two traditions. <div class="usage">Severus of Antioch and later Oriental Orthodox theologians developed this language as a clarification of Cyril's formula</div></div>
+          </div>
+          <div class="gt">
+            <div class="gt-hd" onclick="tgt(this)"><span class="term">Energy / Will</span><span class="grk">ἐνέργεια / θέλημα</span><span class="arr">▼</span></div>
+            <div class="gt-bd"><strong>Definition:</strong> Beyond the nature controversy, the 7th century saw a further debate about whether Christ has one will (Monothelitism) or two wills (Dyothelitism). The Third Council of Constantinople (681) condemned Monothelitism and affirmed two wills and two energies in Christ. <strong>Oriental Orthodox Position:</strong> The Oriental Orthodox have generally affirmed a single will and a single energy in Christ, though framing it in terms of the unity of the subject (the Incarnate Word wills and acts as one). This debate is distinct from but related to the nature controversy. <div class="usage">Third Council of Constantinople (681): affirmed two wills and two energies — accepted by Chalcedonians; contested by some Oriental Orthodox</div></div>
+          </div>
+          <div class="gt">
+            <div class="gt-hd" onclick="tgt(this)"><span class="term">Consubstantial (Homoousios)</span><span class="grk">ὁμοούσιος</span><span class="arr">▼</span></div>
+            <div class="gt-bd"><strong>Definition:</strong> "Of the same substance/essence" — the key Nicene term (325) affirming that the Son is of the same divine essence as the Father, not a created or lesser being. <strong>Christological Extension:</strong> Chalcedon extends the term: Christ is "consubstantial with the Father according to divinity" and "consubstantial with us according to humanity." Both Miaphysites and Chalcedonians affirm this double consubstantiality. The debate is not about whether Christ is fully divine and fully human (both sides affirm this) but about how the divine and human relate in the one Christ. <div class="usage">Nicaea (325): Son is homoousios with the Father; Chalcedon (451): Christ is homoousios with the Father (divine) and homoousios with us (human)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: ALEXANDRIAN SCHOOL -->
+    <div class="sec" id="s3">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">III.</span> The Alexandrian Tradition</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The Alexandrian theological school, centered on the great see of Alexandria in Egypt, developed one of the most influential approaches to Christology in Christian history. Its hallmark was a strong emphasis on the unity of Christ's person, the reality of the Incarnation as a genuine assumption of humanity by the divine Word, and the use of Platonic philosophical categories to express theological truth.</p>
+
+        <h3>Theological Characteristics</h3>
+        <ul>
+          <li><strong>Word-flesh (Logos-sarx) Christology:</strong> The Alexandrians tended to frame the Incarnation as the divine Word directly assuming human flesh, with less emphasis on Christ's human soul as a distinct theological category.</li>
+          <li><strong>Unity of Subject:</strong> The Alexandrian tradition insistently maintained that the divine Word is the one subject of all Christ's experiences — including birth, suffering, and death. The Word is not an external actor in Christ but is personally identified with the entire life of Jesus.</li>
+          <li><strong>Allegorical Exegesis:</strong> Influenced by Origen and Philo, Alexandrian theology practiced allegorical and typological interpretation of Scripture, seeking the spiritual meaning beneath the literal text.</li>
+          <li><strong>Theosis (Deification):</strong> The Alexandrians were particularly concerned with soteriology: the goal of the Incarnation is the <em>theosis</em> (deification) of humanity. Athanasius's famous formula: "God became man so that man might become God."</li>
+        </ul>
+
+        <h3>Key Theologians</h3>
+        <div class="fc">
+          <div class="fn">St. Athanasius of Alexandria (c. AD 296–373)</div>
+          <div class="fw">On the Incarnation; Against the Arians</div>
+          <div class="fq">"He became what we are so that He might make us what He is."</div>
+          <div class="fsig"><strong>Contribution:</strong> Athanasius defended the Nicene <em>homoousios</em> against the Arian attempt to make the Son a created being. His <em>On the Incarnation</em> established the Alexandrian soteriological framework: the Word assumed humanity to deify it. His emphasis on the Word as the direct personal subject of Christ's human life became foundational for Cyril.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Cyril of Alexandria (c. AD 376–444)</div>
+          <div class="fw">Twelve Anathemas; Commentary on John; Scholia on the Incarnation</div>
+          <div class="fq">"We do not divide the one Lord Jesus Christ into two. This division would overthrow the Incarnation, for Christ is one, though he assumed flesh with a rational soul." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Contribution:</strong> Cyril represents the summit of Alexandrian Christology. His formula "one incarnate nature of God the Word" and his insistence on the hypostatic union set the terms for all subsequent Christological debate. Both Miaphysites and Chalcedonians claim him as their theological father.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Gregory of Nyssa (c. AD 335–394)</div>
+          <div class="fw">Catechetical Oration; Against Eunomius</div>
+          <div class="fq">"The divine nature, being incapable of suffering, underwent suffering in the form of the flesh which was united to it." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Contribution:</strong> Gregory of Nyssa, while associated with Cappadocia, shared the Alexandrian concern for the unity of Christ and the reality of the Incarnation's soteriological effect. His mystical theology of <em>epektasis</em> (ever-advancing participation in God) complemented the Alexandrian deification framework.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: ANTIOCHENE SCHOOL -->
+    <div class="sec" id="s4">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">IV.</span> The Antiochene Tradition</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The Antiochene theological school, centered on the great see of Antioch in Syria, developed an approach to Christology that emphasized the completeness and integrity of Christ's human nature — his human soul, human will, human development, and human experience as genuinely his own. Its hallmark was concern that the Alexandrian approach risked dissolving or overshadowing Christ's true humanity.</p>
+
+        <h3>Theological Characteristics</h3>
+        <ul>
+          <li><strong>Word-man (Logos-anthropos) Christology:</strong> The Antiochenes tended to think of the Incarnation as the divine Word dwelling in or assuming a complete human being — including a human soul, mind, and will — rather than merely assuming flesh.</li>
+          <li><strong>Distinction of Natures:</strong> The Antiochenes were careful to maintain the distinction between divine and human attributes in Christ, concerned that mixing them would compromise both (divine impassibility compromised by attributing suffering to God; human reality compromised by making Christ's humanity not truly human).</li>
+          <li><strong>Literal-Historical Exegesis:</strong> Antiochene theology favored the literal, grammatical, and historical reading of Scripture over Alexandrian allegory — an approach more closely aligned with modern historical-critical methods.</li>
+          <li><strong>Moral Exemplar Soteriology:</strong> The Antiochenes tended to emphasize Christ's humanity as the model of moral virtue and obedience — alongside, rather than instead of, the Alexandrian deification model.</li>
+        </ul>
+
+        <h3>Key Theologians</h3>
+        <div class="fc">
+          <div class="fn">Theodore of Mopsuestia (c. AD 350–428)</div>
+          <div class="fw">On the Incarnation; Commentary on John</div>
+          <div class="fq">"The assumed man and the assuming God are one prosopon by honor and authority, not by a confusion of natures." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Contribution:</strong> Theodore was the most systematic Antiochene theologian and the intellectual mentor of Nestorius. His insistence on distinguishing the divine and human natures so sharply that their unity became primarily one of dignity and function (rather than a true hypostatic union) was precisely what Cyril opposed. The Fifth Ecumenical Council (553) condemned his writings posthumously.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">Theodoret of Cyrus (c. AD 393–457/466)</div>
+          <div class="fw">Eranistes; Letters; Ecclesiastical History</div>
+          <div class="fq">"We confess that God the Word assumed the nature of a servant, not an individual man; it was not a person but a nature that was assumed." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Contribution:</strong> Theodoret was the most moderate and able of the Antiochene theologians. He opposed Cyril's Twelve Anathemas, arguing they led to Apollinarianism. He was condemned at the Robber Council of Ephesus (449) but rehabilitated at Chalcedon after recanting his support for Nestorius. His condemnation was later renewed by Constantinople II (553).</div>
+        </div>
+        <div class="fc">
+          <div class="fn">Nestorius, Patriarch of Constantinople (c. AD 386–450)</div>
+          <div class="fw">Book of Heraclides (discovered 1895)</div>
+          <div class="fq">"I would not call a two or three month old infant God." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Contribution:</strong> Nestorius's opposition to <em>Theotokos</em> and his apparent division of Christ into two personal subjects (divine and human) triggered the Nestorian controversy and the Council of Ephesus. His own writings, lost until the discovery of the <em>Book of Heraclides</em> in Syriac in 1895, suggest his actual position was more nuanced than his condemnation implies — but his language consistently failed to express the real hypostatic unity Cyril demanded.</div>
+        </div>
+
+        <h3>Why the Schools Came Into Conflict</h3>
+        <p>The Alexandrian and Antiochene schools were not simply opposed; each was responding to a genuine theological danger. The Alexandrians feared that over-emphasizing the distinction of natures would produce two Sons — the divine Son and the human Jesus — and dissolve the unity of the Incarnate Lord. The Antiochenes feared that under-emphasizing the distinction would make Christ's humanity a mere appearance or costume, compromising the reality of his human struggle, obedience, and sacrifice.</p>
+        <p>Both fears were legitimate. Nestorius, the Antiochene, fell into something close to two Sons. Eutyches, an extreme Alexandrian, fell into the absorption of humanity by divinity. The Christological tradition was seeking language that could simultaneously honor both concerns — and the question of whether Chalcedon's "two natures" formula or Cyril's "one incarnate nature" formula better achieves this remains the heart of the ecumenical debate.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 5: CYRIL OF ALEXANDRIA -->
+    <div class="sec" id="s5">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">V.</span> St. Cyril of Alexandria</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>St. Cyril of Alexandria (c. AD 376–444) is the towering figure of 5th-century Christology and the theological father claimed by both the Oriental Orthodox and Chalcedonian traditions. His precision in defining the hypostatic union, his twelve anathemas against Nestorius, and his formula "one incarnate nature of God the Word" shaped all subsequent Christological debate. He was declared a Doctor of the Church by Pope Leo XIII in 1882 and is venerated as a saint and theologian of the first rank by both the Oriental Orthodox and Eastern Orthodox churches.</p>
+
+        <h3>Biography</h3>
+        <p>Cyril became Patriarch of Alexandria in 412 AD following his uncle Theophilus. His episcopate was marked by fierce theological controversy, political conflict with the imperial court at Constantinople, and the production of a vast body of exegetical and dogmatic writing. He died in 444 AD, seven years before the Council of Chalcedon — and thus never saw the council that his successors rejected.</p>
+
+        <h3>The Nestorian Controversy</h3>
+        <p>Cyril's great theological confrontation was with Nestorius, who became Patriarch of Constantinople in 428 and immediately began preaching against the title <em>Theotokos</em> for Mary. Cyril recognized in Nestorius's position an implicit division of Christ into two subjects — the man Jesus and the divine Word — united only by an association of dignity and honor, not by genuine personal union. His opposition to Nestorius produced some of the most precise and enduring Christological formulations in Christian history.</p>
+
+        <h3>The Twelve Anathemas (430 AD)</h3>
+        <p>Appended to Cyril's Third Letter to Nestorius (430 AD) and ratified at Ephesus, the Twelve Anathemas remain among the most important Christological documents in the Church's history:</p>
+        <div class="ana"><div class="anum">Anathema I</div><div class="atxt">If anyone does not confess that Emmanuel is truly God, and therefore that the holy Virgin is the Theotokos, for she gave birth in the flesh to the Word of God who has become flesh — let him be anathema. <span class="pl">PARAPHRASE</span></div><div class="asig">Establishes the Theotokos as the test of sound Christology: denying it implies denying Christ's divine identity.</div></div>
+        <div class="ana"><div class="anum">Anathema II</div><div class="atxt">If anyone does not confess that the Word of God the Father is united to flesh according to hypostasis, and that Christ is one with his own flesh — one and the same, both God and man together — let him be anathema. <span class="pl">PARAPHRASE</span></div><div class="asig">Establishes the hypostatic union as the precise mode of the Incarnation — not a moral or relational union, but a real personal union.</div></div>
+        <div class="ana"><div class="anum">Anathema III</div><div class="atxt">If anyone divides the hypostases in the one Christ after the union, joining them only in a union of dignity or authority or power, and not rather by a coming together in a union by nature — let him be anathema. <span class="pl">PARAPHRASE</span></div><div class="asig">Directly targets Nestorian "prosopon unity" as insufficient — the union must be genuine and natural, not merely relational.</div></div>
+        <div class="ana"><div class="anum">Anathema IV</div><div class="atxt">If anyone distributes between two persons or hypostases the words used either in the Gospels or in the apostolic writings — whether spoken by Christ himself or about him — and attributes some to a man conceived of separately from the Word, and others to the Word alone — let him be anathema. <span class="pl">PARAPHRASE</span></div><div class="asig">The single subject of all Gospel statements is the Incarnate Word — human experiences cannot be attributed to a separate human person distinct from the Word.</div></div>
+        <div class="ana"><div class="anum">Anathemas V–XII</div><div class="atxt">The remaining anathemas condemn: calling Christ a God-bearing man (V); saying the Word is God or Lord of Christ as though of another (VI); attributing Christ's miracles to a separate divine Word working on a man (VII); worshipping the man assumed separately from the Word (VIII); saying the Spirit is alien or external to Christ (IX); denying that Christ as High Priest intercedes as God-made-flesh rather than as a separate man (X); denying that the flesh is life-giving as proper to the Word (XI); and refusing to confess that the Word suffered in flesh, was crucified in flesh, and tasted death in flesh (XII). <span class="pl">PARAPHRASE of Anathemas V–XII</span></div><div class="asig">Together, the twelve anathemas protect the real, personal identity of the Incarnate Word with the man Jesus at every point — in his power, his intercession, his suffering, and his death.</div></div>
+
+        <h3>Cyril's Key Formula: "One Incarnate Nature of God the Word"</h3>
+        <div class="ib">
+          <strong>Greek:</strong> <em>Mia physis tou Theou Logou sesarkōmenē</em><br>
+          <strong>Translation:</strong> "One incarnate nature of God the Word"<br>
+          <strong>Significance:</strong> Cyril believed he was citing Athanasius. (Modern scholarship recognizes the text was actually by Apollinaris of Laodicea, but Cyril received it in good faith as Athanasian.) The word "incarnate" (<em>sesarkōmenē</em>) is crucial: it means the one nature is the nature of God the Word <em>as having become flesh</em> — not a simple divine nature but the divine nature as genuinely, really, and permanently united to humanity. This formula rules out Eutychianism (which would remove the humanity) and Nestorianism (which would divide the person).
+        </div>
+
+        <h3>Scripture Passages Cited by Cyril</h3>
+        <div class="pc-grid">
+          <div class="pc"><div class="ref">John 1:14</div><div class="txt">"And the Word became flesh and dwelt among us, and we have seen his glory, glory as of the only Son from the Father, full of grace and truth."</div><div class="note"><strong>Cyril's Use:</strong> The subject of the Incarnation is the Word — not a human person who was subsequently united to the Word. "The Word became flesh" — the Word is the active subject of the becoming, and it is one and the same Word who pre-existed and became incarnate.</div></div>
+          <div class="pc"><div class="ref">Philippians 2:5–8</div><div class="txt">"…though he was in the form of God…he emptied himself, by taking the form of a servant, being born in the likeness of men."</div><div class="note"><strong>Cyril's Use:</strong> The "he" who was in the form of God is the same "he" who took the form of a servant. One subject throughout — the divine Son — in two states (pre-incarnate and incarnate), not two subjects.</div></div>
+          <div class="pc"><div class="ref">Acts 20:28</div><div class="txt">"…to care for the church of God, which he obtained with his own blood."</div><div class="note"><strong>Cyril's Use:</strong> God obtained the Church with "his own blood" — the blood of the Crucifixion is attributed directly to God. This is only possible if the divine Word is the personal subject of the suffering and death, not a separate human person.</div></div>
+          <div class="pc"><div class="ref">1 Corinthians 2:8</div><div class="txt">"None of the rulers of this age understood this, for if they had, they would not have crucified the Lord of glory."</div><div class="note"><strong>Cyril's Use:</strong> The one crucified is the "Lord of glory" — a divine title. Cyril uses this as evidence that the divine Word, not merely a human person, was crucified in the flesh.</div></div>
+          <div class="pc"><div class="ref">Hebrews 1:3</div><div class="txt">"He is the radiance of the glory of God and the exact imprint of his nature, and he upholds the universe by the word of his power."</div><div class="note"><strong>Cyril's Use:</strong> The Son is the exact imprint of the Father's nature — confirming his full divinity and consubstantiality with the Father as the starting point of the Incarnation.</div></div>
+          <div class="pc"><div class="ref">Hebrews 2:14</div><div class="txt">"Since therefore the children share in flesh and blood, he himself likewise partook of the same things, that through death he might destroy the one who has the power of death."</div><div class="note"><strong>Cyril's Use:</strong> The divine Son genuinely "partook" of flesh and blood — making them his own, not merely a garment worn. The purpose of the genuine assumption is soteriological: to destroy death by dying as the Incarnate God.</div></div>
+        </div>
+
+        <h3>Cyril's Influence on Both Traditions</h3>
+        <p>The remarkable fact about Cyril is that he is claimed by both sides of the post-Chalcedonian divide. The Oriental Orthodox claim him directly: his formula "one incarnate nature" is their formula. The Chalcedonians also claim him: Chalcedon explicitly honored him, and its definition was crafted partly using his own language and ideas. The debate is whether Chalcedon's "two natures" language is consistent with or contradicts Cyril's own position — a question that modern ecumenical dialogue has increasingly answered in the direction of convergence.</p>
+      </div>
+    </div>
+
+
+    <!-- SECTION 6: MIAPHYSITISM -->
+    <div class="sec" id="s6">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">VI.</span> Miaphysitism Explained</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <div class="ib green">
+          <strong>Definition:</strong> Miaphysitism (from Greek <em>mia</em> — one/unified, and <em>physis</em> — nature) is the Christological doctrine of the Oriental Orthodox Churches, holding that the Incarnate Christ has one united nature that is fully divine and fully human — without confusion, mixture, or separation — in an indissoluble, inseparable union. The term "Miaphysitism" was coined in the 20th century to distinguish this position from Monophysitism.
+        </div>
+
+        <h3>What Miaphysitism Teaches</h3>
+        <ul>
+          <li>The Incarnate Christ is one undivided subject — the eternal Word of God who became flesh.</li>
+          <li>In Christ, divine and human are united in a single nature (<em>mia physis</em>) — inseparably and indissolubly joined after the union.</li>
+          <li>The one nature is fully divine: Christ is consubstantial with the Father and the Holy Spirit.</li>
+          <li>The one nature is fully human: Christ is consubstantial with humanity — truly born, truly suffering, truly dying, truly risen.</li>
+          <li>The union is without confusion (<em>asynchytōs</em>) — the divine does not become the human or vice versa.</li>
+          <li>The union is without separation (<em>achōristōs</em>) — there is no division or distinction of subjects after the union.</li>
+        </ul>
+
+        <h3>What Miaphysitism Does NOT Teach</h3>
+        <div class="ib red">
+          <strong>Miaphysitism ≠ Monophysitism.</strong> Monophysitism (the teaching of Eutyches) holds that Christ has only one nature — the divine — and that his humanity was either absent or completely absorbed by the divine. The Oriental Orthodox explicitly, consistently, and emphatically reject Eutychianism. They condemned Eutyches at the Council of Ephesus II (449) and would condemn him again. The label "Monophysite" is regarded as a slander by Oriental Orthodox Christians.
+        </div>
+        <ul>
+          <li>Miaphysitism does NOT teach that Christ's humanity was absorbed into the divine.</li>
+          <li>Miaphysitism does NOT deny Christ's complete human nature, human soul, human will, or human experience.</li>
+          <li>Miaphysitism does NOT teach that Christ suffered only in appearance.</li>
+          <li>Miaphysitism does NOT teach that Mary gave birth only to a man and not to God.</li>
+        </ul>
+
+        <h3>The Meaning of "Mia" (One)</h3>
+        <p>The Oriental Orthodox insist that the word <em>mia</em> in their formula does not mean "only one" (as in monophysis) but "one unified" or "one composite." The Greek <em>mia</em> can carry the sense of oneness-in-unity, appropriate for a composite reality that is genuinely one without simple reduction. They use the analogy of the human person: a human being is one person though composed of body and soul — we do not say a human has "two natures" (body-nature and soul-nature) as though they were divisible.</p>
+
+        <h3>Biblical Foundations of Miaphysitism</h3>
+        <div class="pc-grid">
+          <div class="pc"><div class="ref">John 1:1–14</div><div class="txt">"In the beginning was the Word…and the Word became flesh."</div><div class="mia-note">🔵 <em>Miaphysite:</em> "The Word became flesh" — not "the Word assumed a human person." The Word is the one subject of all that follows. After the Incarnation, there is one Incarnate Word.</div><div class="note"><strong>Analysis:</strong> The grammar of John 1:14 supports the Miaphysite reading: the Word (divine subject) became (action of assumption) flesh (human reality). The Word remains the subject throughout — not a human person who was subsequently divinized.</div></div>
+          <div class="pc"><div class="ref">Philippians 2:5–11</div><div class="txt">"…being in the form of God…he emptied himself, taking the form of a servant…"</div><div class="mia-note">🔵 <em>Miaphysite:</em> One "he" throughout — the divine Son who existed in God's form is the same who became servant. No second subject introduced.</div><div class="note"><strong>Analysis:</strong> The kenosis passage describes one personal subject in two successive states, not two subjects united. The Miaphysite reads this as confirming the single-subject Christology of Cyril.</div></div>
+          <div class="pc"><div class="ref">Colossians 2:9</div><div class="txt">"For in him the whole fullness of deity dwells bodily."</div><div class="mia-note">🔵 <em>Miaphysite:</em> The fullness of deity dwells in Christ "bodily" — not alongside or external to the body, but in and through the one body-nature of the Incarnate Word.</div><div class="note"><strong>Analysis:</strong> "Bodily" (<em>sōmatikōs</em>) affirms the genuine corporeality of the divine presence — the full divinity is expressed through the human, bodily existence of the Incarnate Word, not as a separate nature dwelling in a human body.</div></div>
+          <div class="pc"><div class="ref">Galatians 4:4–5</div><div class="txt">"But when the fullness of time had come, God sent forth his Son, born of woman, born under the law."</div><div class="mia-note">🔵 <em>Miaphysite:</em> God's Son was born of woman — not a human person who was adopted by God, but God's own Son as the subject of the birth. The Theotokos is affirmed implicitly.</div><div class="note"><strong>Analysis:</strong> The direct statement that God's Son was born of woman grounds the Theotokos and affirms the hypostatic identity of the Incarnate One as the divine Son — one personal identity, one origin from the Virgin.</div></div>
+          <div class="pc"><div class="ref">1 Timothy 3:16</div><div class="txt">"Great indeed, we confess, is the mystery of godliness: He was manifested in the flesh, vindicated by the Spirit…"</div><div class="mia-note">🔵 <em>Miaphysite:</em> "He" (God) was manifested in flesh — one subject, two modes of manifestation (fleshly and spiritual), not two separate subjects.</div><div class="note"><strong>Analysis:</strong> The early Christian confession quoted here makes the divine "he" the subject of fleshly manifestation — supporting the single-subject Christology that is at the heart of Miaphysitism.</div></div>
+          <div class="pc"><div class="ref">Romans 8:3</div><div class="txt">"For God has done what the law, weakened by the flesh, could not do. By sending his own Son in the likeness of sinful flesh…"</div><div class="mia-note">🔵 <em>Miaphysite:</em> God sent "his own Son" in flesh — the Son's personal identity is continuous through both the divine and the incarnate state. The flesh is genuinely "his own."</div><div class="note"><strong>Analysis:</strong> "In the likeness of sinful flesh" does not mean Christ was sinful but that his flesh was real, genuine human flesh — not a phantom. The Oriental Orthodox insist on the full reality of Christ's human flesh as genuinely the flesh of the divine Son.</div></div>
+        </div>
+
+        <h3>The Soteriological Foundation of Miaphysitism</h3>
+        <p>The Oriental Orthodox ground their Christology in the soteriology of St. Athanasius and St. Cyril: "that which is not assumed is not healed" (<em>to aproslepton, atherapeuton</em>) — a principle originally from Gregory of Nazianzus. If the divine Word assumes and personally identifies with human flesh, soul, and experience, then all of humanity is genuinely taken up into the divine life and healed from within. The Miaphysites argue that the Chalcedonian "two natures" formula, by distinguishing two subjects of attribution, risks making the assumption less than fully personal and therefore less than fully salvific.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 7: DYOPHYSITISM -->
+    <div class="sec" id="s7">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">VII.</span> Dyophysitism Explained</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <div class="ib purple">
+          <strong>Definition:</strong> Dyophysitism (from Greek <em>dyo</em> — two, and <em>physis</em> — nature) is the Christological doctrine affirmed by the Council of Chalcedon (451) and held by Eastern Orthodox, Roman Catholic, and most Protestant churches. It teaches that Christ has two natures — divine and human — united in one person (hypostasis) without confusion, change, division, or separation.
+        </div>
+
+        <h3>The Chalcedonian Formula</h3>
+        <div class="ib">
+          "We teach…one and the same Christ, Son, Lord, Only-begotten, known in two natures, without confusion, without change, without division, without separation (<em>asynchytōs, atreptōs, adiairetōs, achōristōs</em>); the distinction of natures being in no way annulled by the union, but rather the characteristics of each nature being preserved and coming together to form one person (<em>prosopon</em>) and one subsistence (<em>hypostasis</em>), not as parted or separated into two persons, but one and the same Son and Only-begotten God the Word, Lord Jesus Christ." — Definition of Chalcedon (451)
+        </div>
+
+        <h3>The Four Adverbs — The Heart of Chalcedon</h3>
+        <ul>
+          <li><strong>Without confusion (asynchytōs):</strong> The divine and human natures do not mix or blend into a third kind of being. Both remain genuinely what they are.</li>
+          <li><strong>Without change (atreptōs):</strong> Neither nature is transformed into the other. The divine does not become human and the human does not become divine in the sense of losing its proper character.</li>
+          <li><strong>Without division (adiairetōs):</strong> The two natures are not separable into two independent realities. They are genuinely united.</li>
+          <li><strong>Without separation (achōristōs):</strong> The two natures cannot be split apart — there is one Christ, not a divine Christ and a human Christ.</li>
+        </ul>
+
+        <h3>What Dyophysitism Teaches</h3>
+        <ul>
+          <li>Christ is one person (hypostasis) — the eternal Son of God — in whom two natures are united.</li>
+          <li>The two natures are genuinely distinct: the divine nature retains its properties (omnipotence, omniscience, eternity, impassibility in itself) and the human nature retains its properties (temporality, passibility, finite knowledge, growth).</li>
+          <li>The one Person is the subject of all Christ's actions and experiences — divine and human attributes are communicated to the one Person.</li>
+          <li>Mary is truly <em>Theotokos</em> — the one to whom she gave birth is truly God.</li>
+          <li>Dyophysitism is NOT Nestorianism: one hypostasis, not two persons.</li>
+        </ul>
+
+        <h3>Biblical Foundations of Dyophysitism</h3>
+        <div class="pc-grid">
+          <div class="pc"><div class="ref">John 1:1 + 1:14</div><div class="txt">"In the beginning was the Word, and the Word was with God, and the Word was God…And the Word became flesh."</div><div class="dyo-note">🟣 <em>Dyophysite:</em> The Word (divine nature: "was God") and the flesh (human nature: "became flesh") are brought together in one subject. The distinction is already present in the text.</div><div class="note"><strong>Analysis:</strong> The Chalcedonian reads the "was God" and "became flesh" as indicating the two natures — one pre-existing, one assumed — in the one Word. The grammar does not eliminate the distinction but rather holds both realities together in the one subject.</div></div>
+          <div class="pc"><div class="ref">Hebrews 4:15</div><div class="txt">"For we do not have a high priest who is unable to sympathize with our weaknesses, but one who in every respect has been tempted as we are, yet without sin."</div><div class="dyo-note">🟣 <em>Dyophysite:</em> The human nature of Christ is genuinely tempted and genuinely sympathizes — properties of the human nature that cannot be attributed to the divine nature as such. The two natures retain their proper characteristics.</div><div class="note"><strong>Analysis:</strong> The Chalcedonian uses this verse to show that Christ's human nature is genuinely his own and genuinely susceptible to the conditions of human existence. The distinction of natures preserves the integrity of both.</div></div>
+          <div class="pc"><div class="ref">Luke 2:52</div><div class="txt">"And Jesus increased in wisdom and in stature and in favor with God and man."</div><div class="dyo-note">🟣 <em>Dyophysite:</em> The divine nature cannot increase — increase and growth are properties of the human nature. The two-natures formula explains how the eternal, all-knowing Word can genuinely grow in wisdom as a human child.</div><div class="note"><strong>Analysis:</strong> This verse is a classic test case. The Chalcedonian assigns increase/growth to the human nature; the divine nature remains unchanged. The Miaphysite assigns the growth to the Incarnate Word in his human mode of existence — both agree that growth is real.</div></div>
+          <div class="pc"><div class="ref">Mark 13:32</div><div class="txt">"But concerning that day or that hour, no one knows, not even the angels in heaven, nor the Son, but only the Father."</div><div class="dyo-note">🟣 <em>Dyophysite:</em> The limited knowledge ("nor the Son") is a property of the human nature — the divine nature is omniscient. The two-natures formula explains why the Son can have both omniscience (divine) and limited knowledge (human).</div><div class="note"><strong>Analysis:</strong> One of the most challenging verses in Christological exegesis. The Chalcedonian explains it by assigning "not knowing" to the human nature. The Miaphysite explains it as the Incarnate Word voluntarily operating in a human mode of knowing — both explanations preserve Christ's full humanity and full divinity.</div></div>
+          <div class="pc"><div class="ref">Colossians 1:15–17</div><div class="txt">"He is the image of the invisible God, the firstborn of all creation. For by him all things were created…and in him all things hold together."</div><div class="dyo-note">🟣 <em>Dyophysite:</em> The divine nature creates and sustains all things — properties impossible to the human nature as such. The two-natures formula allows Christ to be genuinely the Creator (divine nature) and genuinely a creature (human nature).</div><div class="note"><strong>Analysis:</strong> Chalcedonian theology uses this passage to ground the double consubstantiality: Christ is consubstantial with God (Creator of all, image of the invisible God) and consubstantial with humanity (firstborn among many brethren — Rom 8:29).</div></div>
+          <div class="pc"><div class="ref">John 10:30</div><div class="txt">"I and the Father are one."</div><div class="dyo-note">🟣 <em>Dyophysite:</em> The unity with the Father is a property of the divine nature — the human nature is not one with the Father in the same ontological sense. The two-natures formula preserves the distinction.</div><div class="note"><strong>Analysis:</strong> Both Miaphysites and Chalcedonians affirm Christ's unity with the Father as pertaining to his divinity. The Chalcedonian ground this in the divine nature of the one Hypostasis; the Miaphysite grounds it in the divinity of the one Incarnate Nature.</div></div>
+        </div>
+
+        <h3>The Eastern Orthodox and Catholic Positions</h3>
+        <p>Both the Eastern Orthodox and Roman Catholic churches affirm the Chalcedonian formula as the definitive expression of Christian Christology. The Eastern Orthodox add the subsequent councils (Constantinople III — 681, affirming two wills and energies in Christ). The Roman Catholic Church also affirms Chalcedon and Constantinople III. Both hold that Cyril's theology is fully compatible with Chalcedon when properly understood — that the "two natures" language was intended to safeguard precisely the same realities Cyril's "one incarnate nature" formula was designed to protect.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 8: NESTORIANISM AND EUTYCHIANISM -->
+    <div class="sec" id="s8">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">VIII.</span> Nestorianism and Eutychianism</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <h3>Nestorianism</h3>
+        <p>Nestorianism — attributed to Nestorius, Patriarch of Constantinople (428–431) — is the teaching that Christ has two natures and, in effect, two persons or subjects. The divine Word and the human Jesus are so sharply distinguished that their unity becomes primarily a unity of honor, dignity, and function rather than a genuine personal (hypostatic) union. The practical consequence is that God did not truly suffer or die — only the human person Jesus did. Mary is not <em>Theotokos</em> but only <em>Christotokos</em> (Christ-bearer, not God-bearer).</p>
+
+        <div class="ib red">
+          <strong>Both Miaphysites and Chalcedonians reject Nestorianism.</strong> The Council of Ephesus (431) condemned it as the definitive Christological heresy before Chalcedon. Chalcedon explicitly insisted that its "two natures" formula does not produce Nestorianism — the one hypostasis remains the one subject. The Oriental Orthodox accuse Chalcedon of introducing Nestorian language; Chalcedonians deny this and insist their formula is the proper middle way between Nestorius and Eutyches.
+        </div>
+
+        <h3>Eutychianism</h3>
+        <p>Eutychianism — attributed to Eutyches, an archimandrite of Constantinople (c. 380–456) — taught that after the Incarnation Christ had only one nature in which the human was completely absorbed or mixed with the divine. Before the union there were two natures; after the union, only one — and that one was primarily or exclusively divine. Christ's flesh was not consubstantial with ours but "divinized" into something other than ordinary human nature.</p>
+
+        <div class="ib red">
+          <strong>Both Miaphysites and Chalcedonians reject Eutychianism.</strong> The Oriental Orthodox were among the first to condemn Eutyches, and they repeatedly insist that their "one nature" is explicitly not the one nature of Eutyches. Eutyches was condemned at a local synod in Constantinople (448) even before Chalcedon. The Oriental Orthodox reject the label "Monophysite" precisely because it associates them with Eutyches's position, which they regard as heretical.
+        </div>
+
+        <h3>Comparison Chart</h3>
+        <div class="comp-grid">
+          <div class="comp-card mia">
+            <h4>Miaphysitism</h4>
+            <ul>
+              <li>One united nature</li>
+              <li>Fully divine</li>
+              <li>Fully human</li>
+              <li>No confusion</li>
+              <li>No separation</li>
+              <li>One subject: the Incarnate Word</li>
+              <li>Mary is Theotokos ✓</li>
+              <li>Christ truly suffered ✓</li>
+              <li>Follows Cyril's formula</li>
+            </ul>
+          </div>
+          <div class="comp-card dyo">
+            <h4>Dyophysitism</h4>
+            <ul>
+              <li>Two natures</li>
+              <li>Fully divine</li>
+              <li>Fully human</li>
+              <li>No confusion</li>
+              <li>No separation</li>
+              <li>One hypostasis: the Word</li>
+              <li>Mary is Theotokos ✓</li>
+              <li>Christ truly suffered ✓</li>
+              <li>Follows Chalcedonian formula</li>
+            </ul>
+          </div>
+          <div class="comp-card nes">
+            <h4>Nestorianism</h4>
+            <ul>
+              <li>Two natures</li>
+              <li>Two subjects/persons</li>
+              <li>Union of honor only</li>
+              <li>Mary is Christotokos, not Theotokos ✗</li>
+              <li>God did not suffer ✗</li>
+              <li>Human Jesus separate from divine Word ✗</li>
+              <li>Condemned at Ephesus (431)</li>
+              <li>Rejected by all mainstream traditions</li>
+            </ul>
+          </div>
+          <div class="comp-card eut">
+            <h4>Eutychianism</h4>
+            <ul>
+              <li>One nature (divine only)</li>
+              <li>Humanity absorbed ✗</li>
+              <li>Not consubstantial with us ✗</li>
+              <li>Christ's flesh different from ours ✗</li>
+              <li>Rejected by Miaphysites ✗</li>
+              <li>Rejected by Chalcedonians ✗</li>
+              <li>Condemned 448, 451</li>
+              <li>Sometimes mislabeled "Monophysite"</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Why the Distinction Between Miaphysitism and Eutychianism Matters</h3>
+        <p>The accusation that Miaphysitism equals Monophysitism (Eutychianism) is one of the most persistent misconceptions in Christian theological history. The Oriental Orthodox have consistently and explicitly rejected Eutychianism. The key distinction is in the word "incarnate" (<em>sesarkōmenē</em>) in Cyril's formula: "one incarnate nature of God the Word." Eutyches taught one nature without the qualification "incarnate" — that is, a simply divine nature. Cyril taught one nature explicitly defined as incarnate — that is, genuinely including humanity. This is not a semantic difference but a fundamental theological one.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 9: BIBLICAL FOUNDATIONS -->
+    <div class="sec" id="s9">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">IX.</span> Biblical Foundations</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The following biblical passages are central to the Christological debate. For each passage, both the Miaphysite and the Dyophysite interpretation are presented. The goal is not to declare one definitive but to show how each tradition reads the same text through its theological lens — and where they agree, which is often.</p>
+        <div class="pc-grid">
+          <div class="pc"><div class="ref">John 1:1–14</div><div class="txt">"In the beginning was the Word, and the Word was God…and the Word became flesh."</div><div class="mia-note">🔵 One Word — the divine subject who pre-existed and became flesh. After the Incarnation: one Incarnate Word.</div><div class="dyo-note">🟣 Two realities in one subject: "was God" (divine nature) and "became flesh" (human nature) — both present in the one Word.</div><div class="note"><strong>Agreement:</strong> Both traditions confess that the eternal divine Word is the one subject of the Incarnation. The dispute is about whether to count "natures" after the union.</div></div>
+          <div class="pc"><div class="ref">Matthew 1:18–23</div><div class="txt">"…she was found to be with child from the Holy Spirit…and they shall call his name Immanuel (which means, God with us)."</div><div class="mia-note">🔵 "God with us" — a single title for the Incarnate One. The Virgin bore God, not a man alongside God.</div><div class="dyo-note">🟣 "God with us" applies to the one Person — the divine Son who is now genuinely with us in human nature.</div><div class="note"><strong>Significance:</strong> The Immanuel title is one of the strongest biblical affirmations of the Theotokos, which both traditions affirm.</div></div>
+          <div class="pc"><div class="ref">Luke 1:35</div><div class="txt">"The Holy Spirit will come upon you…therefore the child to be born will be called holy — the Son of God."</div><div class="mia-note">🔵 The child born of Mary is called Son of God — not a human person who becomes Son of God, but one who is Son of God from birth.</div><div class="dyo-note">🟣 The divine Son takes a human nature from Mary by the Holy Spirit — the same eternal Son of God is now also human.</div><div class="note"><strong>Significance:</strong> The angelic announcement to Mary is the Annunciation of the Incarnation — and it identifies the child's identity as divine Son of God from the moment of conception.</div></div>
+          <div class="pc"><div class="ref">Philippians 2:6–11</div><div class="txt">"…who, though he was in the form of God, did not count equality with God a thing to be grasped, but emptied himself, taking the form of a servant…"</div><div class="mia-note">🔵 One "he" throughout: pre-existent divine Son who in the Incarnation becomes one Incarnate reality — servant-form not separable from his identity.</div><div class="dyo-note">🟣 Two forms held by one person: "form of God" (divine nature) and "form of a servant" (human nature) — the emptying is the assumption of the second form without abandoning the first.</div><div class="note"><strong>Analysis:</strong> The kenosis (self-emptying) is central to both readings. Agreement: the same Person is both divine and human. Dispute: whether the two forms constitute two natures in a technical theological sense.</div></div>
+          <div class="pc"><div class="ref">Colossians 1:15–20</div><div class="txt">"He is the image of the invisible God…For in him all the fullness of God was pleased to dwell, and through him to reconcile to himself all things."</div><div class="mia-note">🔵 The fullness of God dwells in the Incarnate Christ bodily — the divine and human are one subject who reconciles all things.</div><div class="dyo-note">🟣 Both natures are present: the image of the invisible God (divine nature) who is firstborn among creation (human nature), reconciling through his human death and divine power.</div><div class="note"><strong>Significance:</strong> The passage grounds both the Creator-identity (divine) and the Reconciler-role (through incarnation and death) in the same Christ.</div></div>
+          <div class="pc"><div class="ref">Colossians 2:9</div><div class="txt">"For in him the whole fullness of deity dwells bodily."</div><div class="mia-note">🔵 The fullness of deity is present bodily — in the one bodily existence of the Incarnate Word. No separation between the divine fullness and the body.</div><div class="dyo-note">🟣 The fullness of deity and the body are both present in Christ — two natures (divine fullness, bodily existence) in one person.</div><div class="note"><strong>Analysis:</strong> "Bodily" (<em>sōmatikōs</em>) affirms the genuine bodily reality of Christ's existence — both traditions use this verse to insist on the full reality of both divinity and humanity.</div></div>
+          <div class="pc"><div class="ref">Hebrews 1:1–3</div><div class="txt">"Long ago, at many times and in many ways, God spoke to our fathers by the prophets, but in these last days he has spoken to us by his Son, whom he appointed the heir of all things, through whom also he created the world."</div><div class="mia-note">🔵 God's Son — the same through whom creation occurred — now speaks in the last days as the Incarnate Word. One Son, one revelation.</div><div class="dyo-note">🟣 The divine nature: "through whom he created the world." The human manifestation: "in these last days." Both are present in the one Son.</div><div class="note"><strong>Significance:</strong> The passage affirms the full divinity of Christ (Creator, heir of all things) while also affirming the historical, incarnational event of revelation — grounding both natures in the one Son.</div></div>
+          <div class="pc"><div class="ref">Hebrews 2:14–18</div><div class="txt">"Since therefore the children share in flesh and blood, he himself likewise partook of the same things…For because he himself has suffered when tempted, he is able to help those who are being tempted."</div><div class="mia-note">🔵 The divine Son genuinely partook of flesh and blood — making them his own. His suffering is real and salvific because it is his own, not a human person's external to him.</div><div class="dyo-note">🟣 The assumption of flesh and blood = the human nature. The divine Son assumed this nature genuinely; his sympathy and intercession operate through his human nature.</div><div class="note"><strong>Analysis:</strong> Both traditions agree that Christ's human suffering is real, genuinely his own, and salvifically effective. The difference is in how to describe the relationship between the divine and human in his suffering.</div></div>
+          <div class="pc"><div class="ref">John 10:30</div><div class="txt">"I and the Father are one."</div><div class="mia-note">🔵 The Incarnate Word declares his unity with the Father — a unity of nature (divine nature shared by both). The one Incarnate Christ is one with the Father in divinity.</div><div class="dyo-note">🟣 Unity with the Father pertains to the divine nature of Christ — the same Person who also, in his human nature, prays to the Father (John 17).</div><div class="note"><strong>Analysis:</strong> This verse and John 17 (where Jesus prays to the Father) must be held together. The unity-claim and the prayer both come from the same Person — explaining both requires accounting for the full reality of his divine and human existence.</div></div>
+          <div class="pc"><div class="ref">John 20:28</div><div class="txt">"Thomas answered him, 'My Lord and my God!'"</div><div class="mia-note">🔵 The Risen Christ in his bodily, human existence is confessed as "my God" — affirming that the Incarnate One is fully and personally God, not merely related to God.</div><div class="dyo-note">🟣 Thomas confesses both: "my Lord" (as human Master) and "my God" (as divine Person) — the communicatio idiomatum expressed in one confession.</div><div class="note"><strong>Agreement:</strong> Both traditions cite this verse as the supreme biblical confession of Christ's divinity in and through his human, bodily, risen existence.</div></div>
+          <div class="pc"><div class="ref">Acts 20:28</div><div class="txt">"…the church of God, which he obtained with his own blood."</div><div class="mia-note">🔵 God's own blood — the blood of the Incarnate Word is the blood of God himself. No separation between the divine subject and the blood shed.</div><div class="dyo-note">🟣 The blood of God = the blood of Christ's human nature, which is the blood of the divine Person. Communicatio idiomatum: a property of the human nature (blood) is attributed to God because of the unity of person.</div><div class="note"><strong>Significance:</strong> This verse is one of the strongest New Testament statements of the communicatio idiomatum — both traditions affirm it as expressing the genuine identification of the divine Person with the human suffering.</div></div>
+          <div class="pc"><div class="ref">1 John 4:2</div><div class="txt">"By this you know the Spirit of God: every spirit that confesses that Jesus Christ has come in the flesh is from God."</div><div class="mia-note">🔵 The test of true Christianity is confessing Christ's coming in flesh — affirming the genuine humanity of the Incarnate Word. Docetism and Eutychianism both fail this test.</div><div class="dyo-note">🟣 "Come in the flesh" = the human nature genuinely assumed — confirming the Chalcedonian insistence that the human nature is real and not absorbed.</div><div class="note"><strong>Agreement:</strong> Both traditions use this verse to condemn Docetism and Eutychianism — the failure to affirm genuine incarnation in real flesh.</div></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- SECTION 10: CHURCH FATHERS -->
+    <div class="sec" id="s10">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">X.</span> Church Fathers</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The following citations from Church Fathers — from the 2nd through 6th centuries — address the Incarnation, the unity of Christ, and the Christological issues at stake in the Miaphysite-Dyophysite debate. Citations are verified or clearly marked as paraphrase.</p>
+
+        <div class="fc">
+          <div class="fn">St. Irenaeus of Lyon (c. AD 130–202)</div>
+          <div class="fw">Against Heresies, III.19.1 — c. AD 180</div>
+          <div class="fq">"For this is why the Word of God became man, and the Son of God became the Son of man: so that man, by entering into communion with the Word and thus receiving divine sonship, might become a son of God."</div>
+          <div class="fsig"><strong>Significance:</strong> Irenaeus is the first great systematic theologian. His "recapitulation" Christology — Christ summarizing and renewing all of humanity in himself — grounds the Incarnation soteriologically. The Word became man in order to make man divine. This deification framework is shared by both Oriental Orthodox and Chalcedonian theology.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. Athanasius of Alexandria (c. AD 296–373)</div>
+          <div class="fw">On the Incarnation, §54 — c. AD 318</div>
+          <div class="fq">"He was made man that we might be made God."</div>
+          <div class="fsig"><strong>Significance:</strong> The most famous statement of the deification (<em>theosis</em>) theme in patristic theology. Athanasius uses this as the soteriological foundation for the Incarnation: the Word assumed genuine human nature in order to unite humanity to divinity. The Oriental Orthodox cite Athanasius extensively as the source of Cyril's Christological vision.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. Gregory of Nazianzus (AD 329–390)</div>
+          <div class="fw">Epistle 101 (to Cledonius) — c. AD 382</div>
+          <div class="fq">"For that which He has not assumed He has not healed; but that which is united to His Godhead is also saved."</div>
+          <div class="fsig"><strong>Significance:</strong> This is the most important soteriological principle in Christological debate. Against Apollinaris (who denied Christ had a human soul/mind), Gregory argues that if any part of human nature was not personally assumed by the Word, that part is not saved. This principle is used by both Miaphysites and Chalcedonians to insist on the complete reality of Christ's humanity. The Oriental Orthodox cite it against the accusation that their Christology dissolves the humanity.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. Cyril of Alexandria (c. AD 376–444)</div>
+          <div class="fw">Second Letter to Nestorius — c. AD 430</div>
+          <div class="fq">"We do not say that the nature of the Word was changed and became flesh, or that it was transformed into a complete human being consisting of soul and body. But rather that the Word, having personally united to himself flesh animated by a rational soul, ineffably and incomprehensibly became man." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Cyril's precise formulation in his Second Letter to Nestorius is foundational. He explicitly rejects the idea that the Word was transformed — ruling out any simple mixture or confusion of natures. The Word's personal union with flesh is the mode of Incarnation — not a transformation but a personal assumption.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. Severus of Antioch (c. AD 465–538)</div>
+          <div class="fw">Against the Impious Grammarian, III — c. AD 519</div>
+          <div class="fq">"We confess one composite nature of God the Word incarnate. And we do not separate the one Christ into two natures after the union, though we distinguish, by contemplation alone, the difference of those things from which the one Christ is composed." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Severus of Antioch is the greatest systematic theologian of the Oriental Orthodox tradition after the Chalcedonian schism. His formulation of a "composite nature" and his distinction between real unity and conceptual distinction (<em>theoria</em>) attempts to show that Miaphysitism acknowledges the distinction between divine and human without making them two separate natures in the Chalcedonian sense.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. Ephrem the Syrian (c. AD 306–373)</div>
+          <div class="fw">Hymns on the Nativity, 4.182 — c. AD 360</div>
+          <div class="fq">"Glory to that Hidden One whose Son became apparent! Glory to that Living One whose Son became mortal! Glory to that Great One whose Son descended and became small!" <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Ephrem's Syriac hymns represent one of the oldest liturgical expressions of Incarnation Christology, written in a tradition that predates the Nestorian controversy. His paradoxical language — Hidden/apparent, Living/mortal, Great/small — expresses the Incarnation as genuine divine descent into genuine human reality, without theological abstraction.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. John Chrysostom (c. AD 347–407)</div>
+          <div class="fw">Homilies on John, Homily 11 — c. AD 390</div>
+          <div class="fq">"The Evangelist wished to show us that God the Word condescended to take up the flesh, that He deigned to be born and become man; not that He was changed into flesh — which would be impious to even suppose — but that He clothed Himself in flesh." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Chrysostom, writing before the Christological controversy, expresses the concern shared by both Miaphysites and Dyophysites: the Word was not changed or transformed into flesh, but genuinely assumed it. His language of "clothing" implies distinction; but his context is affirming real Incarnation, not separating natures.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. Leo the Great (c. AD 400–461)</div>
+          <div class="fw">Tome of Leo (Letter 28 to Flavian) — c. AD 449</div>
+          <div class="fq">"Each form accomplishes in communion with the other what is proper to it: the Word performing what belongs to the Word, and the flesh carrying out what belongs to the flesh. The one of these shines forth in miracles, the other succumbs to injuries."</div>
+          <div class="fsig"><strong>Significance:</strong> Leo's Tome was received at Chalcedon with the acclamation "Peter has spoken through Leo!" From the Oriental Orthodox perspective, this formulation — "each form accomplishes what is proper to it" — appears to make the two natures two distinct centers of operation, raising the Nestorian concern about two subjects. Chalcedonians respond that Leo's one Person ensures the unity.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. Basil of Caesarea (c. AD 329–379)</div>
+          <div class="fw">Letter 261 — c. AD 377</div>
+          <div class="fq">"The Lord took on not a body only, but also a human soul." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Basil's brief but important affirmation of Christ's human soul against Apollinaris reflects the Cappadocian consensus that the Incarnation involved a complete human nature — body <em>and</em> soul. This principle is affirmed by all orthodox parties: Miaphysites, Dyophysites, and the Chalcedonian formula.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. Dioscorus of Alexandria (d. AD 454)</div>
+          <div class="fw">Statement at Chalcedon — AD 451</div>
+          <div class="fq">"I accept the word 'from two natures'; I do not accept the word 'two natures.'" <span class="pl">PARAPHRASE — as reported by Chalcedonian sources</span></div>
+          <div class="fsig"><strong>Significance:</strong> This statement, reported by Chalcedonian sources, encapsulates the Oriental Orthodox position: "from two natures" (<em>ek dyo physeōn</em>) is acceptable — affirming the genuine reality of both divine and human in the union — but "two natures" (<em>en dyo physesin</em>) after the union implies a post-incarnational distinction that the Oriental Orthodox regard as Nestorian.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 11: FORMULA OF UNION -->
+    <div class="sec" id="s11">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">XI.</span> The Formula of Union (433)</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The Formula of Union of AD 433 represents one of the most significant and most debated reconciliation efforts in early Church history — the apparent agreement between St. Cyril of Alexandria and John of Antioch following the divisive Council of Ephesus (431).</p>
+
+        <h3>Background</h3>
+        <p>The Council of Ephesus (431) condemned Nestorius but left the Eastern bishops (those loyal to John of Antioch and the Antiochene tradition) outside the conciliar decision. The Emperor Theodosius II pressed for reconciliation. After two years of negotiation, Cyril and John of Antioch reached an agreement in 433 that became known as the Formula of Union.</p>
+
+        <h3>The Formula Itself</h3>
+        <div class="ib">
+          "We confess, therefore, our Lord Jesus Christ, the Only Begotten Son of God, perfect God and perfect man, [consisting] of a rational soul and body; begotten before the ages from the Father according to divinity, and in the last days, for us and for our salvation, [born] of the Virgin Mary according to his humanity; consubstantial with the Father in divinity, and consubstantial with us in humanity. For a union of the two natures has taken place, and therefore we confess one Christ, one Son, one Lord…" — Formula of Union (433) <span class="pl">PARAPHRASE of the key clauses</span>
+        </div>
+
+        <h3>Cyril's Interpretation</h3>
+        <p>Cyril accepted the Formula — but his letters of 433 make clear that he interpreted the phrase "union of the two natures" as describing what took place <em>before</em> the union, not as describing a permanent post-union duality. He understood himself to be affirming the same hypostatic union he had always taught, using language the Antiochenes could accept. He wrote that the phrase "from two natures" (<em>ek dyo physeōn</em>) was the correct reading — not "in two natures."</p>
+
+        <h3>Antiochene Interpretation</h3>
+        <p>The Antiochenes (and later Chalcedon) interpreted the same Formula as affirming the permanent reality of both natures after the union. They understood "union of two natures" as a durable theological description, not merely a description of the event of Incarnation. This interpretive difference — over whether the Formula described a prior event or a permanent state — is at the heart of why the same Formula could be accepted by both sides in 433 and yet lead to renewed controversy by 449.</p>
+
+        <h3>Significance</h3>
+        <p>The Formula of Union is historically significant because: (1) it shows that genuine agreement between Alexandrian and Antiochene Christology was possible; (2) it demonstrates that Cyril's "one nature" formula was always intended to be compatible with the full reality of both divinity and humanity; and (3) it provided the raw material — particularly the "two natures" phrase — that Chalcedon would expand into its full Definition. Whether Chalcedon legitimately developed the Formula of Union or departed from Cyril's intention in accepting it remains the central question of the Chalcedonian-Oriental Orthodox ecumenical dialogue.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 12: COUNCIL OF EPHESUS -->
+    <div class="sec" id="s12">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">XII.</span> The Council of Ephesus (431)</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <h3>Background</h3>
+        <p>The Council of Ephesus was convened by Emperor Theodosius II in June 431 to resolve the controversy between Cyril of Alexandria and Nestorius of Constantinople. It is counted as the Third Ecumenical Council by both the Chalcedonian and Oriental Orthodox traditions.</p>
+
+        <h3>Key Decisions</h3>
+        <ul>
+          <li>Condemned and deposed Nestorius, declaring him anathema.</li>
+          <li>Affirmed the title <em>Theotokos</em> for the Virgin Mary as theologically correct and necessary.</li>
+          <li>Ratified Cyril's Second Letter to Nestorius as the standard of orthodox Christology.</li>
+          <li>Affirmed the Nicene Creed as the supreme doctrinal standard, forbidding any addition of a different faith.</li>
+        </ul>
+
+        <h3>Political and Theological Dynamics</h3>
+        <p>Cyril opened the Council before the arrival of the Syrian bishops supporting John of Antioch — a procedural controversy that would continue to be debated. The Antiochene faction convened their own counter-council, condemning Cyril and Memnon of Ephesus. Both sides appealed to the Emperor. Eventually, Nestorius alone was deposed, and the conciliar decisions of Cyril's council were ratified by the Empire.</p>
+
+        <h3>Significance for Oriental Orthodoxy</h3>
+        <p>The Council of Ephesus is fully accepted by all Oriental Orthodox churches as an Ecumenical Council. Its condemnation of Nestorius and affirmation of <em>Theotokos</em> established the Cyrillian Christological standard. When Oriental Orthodox reject Chalcedon, they do so precisely in the name of Ephesus — arguing that Chalcedon's "two natures" language contradicts what Ephesus ratified in Cyril's formula.</p>
+
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-date">428 — Nestorius Becomes Patriarch of Constantinople</div><p>Immediately begins preaching against Theotokos, setting off the controversy.</p></div>
+          <div class="tl-item"><div class="tl-date">429 — Cyril's First Letter to Nestorius</div><p>Cyril begins his theological opposition, sending letters to Nestorius, to Rome, to Constantinople, and to Egypt explaining the theological stakes.</p></div>
+          <div class="tl-item"><div class="tl-date">430 — Twelve Anathemas Appended to Third Letter</div><p>Cyril's twelve anathemas, appended to his Third Letter to Nestorius, provoked immediate counter-anathemas from the Antiochene bishops.</p></div>
+          <div class="tl-item"><div class="tl-date">June 22, 431 — Council Opens at Ephesus</div><p>Cyril opens the Council without waiting for the Antiochene bishops — a decision that would fuel accusations of procedural irregularity.</p></div>
+          <div class="tl-item"><div class="tl-date">June 22, 431 — Nestorius Condemned</div><p>In a single session, the Council reads Cyril's letters, the letters of Celestine of Rome, and concludes with the condemnation of Nestorius.</p></div>
+          <div class="tl-item"><div class="tl-date">Late June 431 — Counter-Council</div><p>John of Antioch and his bishops convene separately, condemning Cyril and Memnon.</p></div>
+          <div class="tl-item"><div class="tl-date">August 431 — Imperial Resolution</div><p>Theodosius II eventually endorsed the deposition of Nestorius while allowing the Eastern bishops to avoid explicit acceptance of Cyril's anathemas.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 13: COUNCIL OF CHALCEDON -->
+    <div class="sec" id="s13">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">XIII.</span> The Council of Chalcedon (451)</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <h3>Background</h3>
+        <p>The Council of Chalcedon (October–November 451) is counted by Eastern Orthodox, Roman Catholic, and Protestant churches as the Fourth Ecumenical Council and the most important Christological council in church history. It is rejected by the Oriental Orthodox churches as a departure from the Cyrillian faith affirmed at Ephesus.</p>
+
+        <h3>The Definition of Chalcedon</h3>
+        <div class="ib">
+          "Following, then, the holy Fathers, we all with one voice teach that it should be confessed that our Lord Jesus Christ is one and the same Son, the Same perfect in Godhead, the Same perfect in manhood, truly God and truly man, the Same consisting of a rational soul and body; consubstantial with the Father according to the Godhead, and the Same consubstantial with us according to the manhood; like us in all things, apart from sin; begotten before the ages from the Father, but in the last days the Same, for us and for our salvation, born of the Virgin Mary the Theotokos according to the manhood; one and the same Christ, Son, Lord, Only-begotten; acknowledged in two natures without confusion, without change, without division, without separation; the difference of the natures being by no means removed because of the union, but the property of each nature being preserved and coalescing in one person (prosopon) and one hypostasis — not parted or divided into two persons, but one and the same Son and Only-begotten, God the Word, the Lord Jesus Christ." — Definition of Chalcedon (451)
+        </div>
+
+        <h3>Oriental Orthodox Objections</h3>
+        <ul>
+          <li><strong>The phrase "in two natures" (<em>en dyo physesin</em>):</strong> The Oriental Orthodox insist that this phrase — which Chalcedon used instead of "from two natures" (<em>ek dyo physeōn</em>) — implies a permanent post-incarnational distinction of natures that Cyril never intended and that leads to Nestorian language.</li>
+          <li><strong>The Tome of Leo:</strong> The Council endorsed Leo's Tome, which (in Oriental Orthodox reading) makes the two natures two distinct operating subjects — "each form accomplishes what is proper to it" — approaching Nestorianism.</li>
+          <li><strong>The condemnation of Dioscorus:</strong> The Council deposed and exiled Dioscorus of Alexandria, the successor of Cyril, without (in the Oriental Orthodox view) adequate theological justification.</li>
+          <li><strong>Canon 28:</strong> The Council granted Constantinople second place after Rome on grounds of political importance — a decision rejected by Alexandria, Rome, and the Oriental Orthodox as departing from the apostolic ordering of the churches.</li>
+        </ul>
+
+        <h3>Chalcedonian Response to Oriental Orthodox Objections</h3>
+        <p>Chalcedonian theologians argue: (1) "In two natures" is not Nestorian because Chalcedon explicitly insists on one hypostasis and condemns dividing Christ into two persons; (2) Leo's "each form" language is held together by the single Person in whom both forms operate; (3) Dioscorus was deposed for procedural and disciplinary, not primarily theological, reasons; (4) The Chalcedonian formula actually develops and protects Cyril's intentions better than Cyril's own formula, which (if read carelessly) might suggest Eutychianism.</p>
+
+        <h3>The Council's Long-Term Consequences</h3>
+        <p>Chalcedon produced the most consequential schism in Christian history. The Oriental Orthodox churches — comprising the ancient sees of Alexandria, Antioch (in part), and Armenia, and their daughter churches in Ethiopia, Eritrea, Syria, and India — separated from the Chalcedonian church. This division, now 1,570 years old, divided a quarter of the ancient Christian world and remains the largest unresolved schism in the pre-modern church.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 14: ST. DIOSCORUS -->
+    <div class="sec" id="s14">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">XIV.</span> St. Dioscorus and the Oriental Orthodox Position</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <h3>Biography</h3>
+        <p>Dioscorus of Alexandria (d. 454) was the successor of St. Cyril as Patriarch of Alexandria. He served as Patriarch from 444 until his deposition at Chalcedon in 451. He is venerated as a saint and confessor by all Oriental Orthodox churches, who regard him as a faithful defender of the Cyrillian faith in the face of imperial and ecclesiastical pressure.</p>
+
+        <h3>Role at the Robber Council (449)</h3>
+        <p>In 449, Emperor Theodosius II convened a council at Ephesus — later dubbed the "Robber Council" (<em>latrocinium</em>) by Pope Leo I — under Dioscorus's presidency. The council acquitted Eutyches (who had been condemned at a local synod in 448), condemned Flavian of Constantinople and Theodoret of Cyrus, and endorsed a strongly non-Chalcedonian Christology. Leo's Tome, sent to the Council, was not read. Flavian died shortly after his mistreatment at the council.</p>
+
+        <h3>Role at Chalcedon (451)</h3>
+        <p>When Empress Pulcheria and Emperor Marcian convened Chalcedon in 451, Dioscorus was tried and deposed — though the Oriental Orthodox insist he was never given the opportunity to present his theological case and was condemned on procedural and political grounds rather than genuine heresy. He refused to sign the Chalcedonian Definition and was exiled to Gangra in Paphlagonia, where he died in 454.</p>
+
+        <h3>The Oriental Orthodox Understanding</h3>
+        <p>The Oriental Orthodox regard Dioscorus as a confessor for the faith — deposed not because he was heretical but because he refused to abandon the Cyrillian formula under imperial pressure. They point out: (1) he explicitly condemned Eutyches at the Robber Council even while acquitting him for procedural reasons; (2) his theological position was identical to Cyril's, not Eutyches's; (3) his deposition served the imperial policy of reconciling the Chalcedonian and Nestorian-leaning parties at the expense of the Alexandrian tradition.</p>
+
+        <h3>Common Criticisms and Historical Reassessments</h3>
+        <p>Critics of Dioscorus point to his irregular conduct at the Robber Council — the use of soldiers and monks to intimidate bishops, the refusal to read Leo's Tome, and the death of Flavian. Modern historians, including W.H.C. Frend and Aloys Grillmeier, have acknowledged that Chalcedon's proceedings against Dioscorus were influenced by political factors and that his theological position was substantially Cyrillian. The question of whether he was condemned justly or unjustly remains a matter of ecumenical sensitivity.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 15: TOME OF LEO -->
+    <div class="sec" id="s15">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">XV.</span> The Tome of Leo</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <h3>What It Taught</h3>
+        <p>The Tome of Leo (Leo's Letter 28, sent to Flavian of Constantinople in 449) is one of the most significant Christological documents in Western Christian history. Leo articulates a "two-natures" Christology in which each nature retains its own properties and operates according to its own mode of activity, in communion with the other, within the one Person of Christ.</p>
+
+        <div class="ib">
+          "For each form accomplishes in communion with the other what is proper to it — the Word performing what is proper to the Word, and the flesh carrying out what belongs to the flesh. The one shines forth in miracles, the other succumbs to injuries. And just as the Word does not withdraw from equality with the Father, so also the body does not abandon the nature of our kind." — Tome of Leo (Letter 28), Chapter 4
+        </div>
+
+        <h3>Why Chalcedonians Embrace It</h3>
+        <p>Chalcedonians received the Tome at the Council of Chalcedon with the acclamation "Peter has spoken through Leo!" — attributing to it apostolic authority. They regard the Tome as the definitive Western expression of Chalcedonian Christology: the two natures preserve their distinct properties while being unified in the one Person. Leo's emphasis on the single personal subject protects against Nestorianism; his emphasis on the distinct properties of each nature protects against Eutychianism.</p>
+
+        <h3>Oriental Orthodox Criticisms</h3>
+        <p>The Oriental Orthodox object to Leo's Tome on the following grounds:</p>
+        <ul>
+          <li><strong>"Each form accomplishes what is proper to it":</strong> This language appears to make the two natures two distinct operating subjects — "the Word performing" and "the flesh carrying out" — as though they were two independent actors rather than one Incarnate Word acting through one united nature.</li>
+          <li><strong>The analogy of two operating forms:</strong> The Oriental Orthodox argue that dividing Christ's activities between "what belongs to the Word" and "what belongs to the flesh" approaches the Nestorian error of distributing gospel statements about Christ to two distinct subjects.</li>
+          <li><strong>Cyril's judgment:</strong> Oriental Orthodox scholars note that Cyril himself had objected to Antiochene language dividing Christ's activities between two natures — and that Leo's language is closer to that Antiochene formulation than to Cyril's.</li>
+        </ul>
+
+        <h3>Historical Significance</h3>
+        <p>The Tome of Leo remains one of the fault lines between Chalcedonian and Oriental Orthodox theology. It is also one of the texts examined in modern ecumenical dialogue, where Chalcedonian theologians have argued that Leo's language, read in light of Chalcedon's insistence on one hypostasis, does not in fact produce Nestorianism. The Oriental Orthodox response has been that the language itself is problematic regardless of the accompanying safeguards.</p>
+      </div>
+    </div>
+
+
+    <!-- SECTION 16: MISCONCEPTIONS -->
+    <div class="sec" id="s16">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">XVI.</span> Common Misconceptions</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+
+        <div class="misc">
+          <div class="misc-hd" onclick="tmi(this)"><h3>Misconception 1: Miaphysitism = Monophysitism</h3><span class="arr">▼</span></div>
+          <div class="misc-bd">
+            <h4>The Misconception</h4>
+            <p>Oriental Orthodox are often labeled "Monophysites," implying they hold the same view as Eutyches — that Christ has only one nature, the divine, with humanity either absent or absorbed.</p>
+            <h4>The Correction</h4>
+            <p>The Oriental Orthodox explicitly, unanimously, and consistently reject Eutychianism. They condemned Eutyches in their own councils. Their formula — "one incarnate nature of God the Word" — is Cyril's own formula, which includes the word "incarnate" (<em>sesarkōmenē</em>), explicitly affirming the full reality of the human nature. The "one" in Miaphysitism refers to the unity of the subject (the Incarnate Word), not the elimination of the human. The term "Monophysite" is regarded as historically inaccurate and as a polemical label imposed from outside.</p>
+            <h4>Modern Scholarly Consensus</h4>
+            <p>The 1990 Joint Statement of the Eastern Orthodox and Oriental Orthodox commissions explicitly acknowledged that neither family is Nestorian or Eutychian and that "their common faith in the one Lord Jesus Christ" had been obscured by "different theological languages and different cultural expressions." The "Monophysite" label is rejected in modern ecumenical scholarship.</p>
+          </div>
+        </div>
+
+        <div class="misc">
+          <div class="misc-hd" onclick="tmi(this)"><h3>Misconception 2: Dyophysitism = Nestorianism</h3><span class="arr">▼</span></div>
+          <div class="misc-bd">
+            <h4>The Misconception</h4>
+            <p>Oriental Orthodox polemics sometimes accuse the Chalcedonian tradition of effectively teaching Nestorianism — two persons in Christ, one divine and one human.</p>
+            <h4>The Correction</h4>
+            <p>Chalcedon explicitly condemned Nestorianism and insisted on one hypostasis (person) in Christ. The "two natures" formula was accompanied by the insistence on "one prosopon and one hypostasis" — one personal subject in whom both natures are united. The Chalcedonians were not teaching two Christs or two Sons. The concern is whether their <em>language</em> creates the appearance of Nestorianism even if the <em>intention</em> is orthodox — a legitimate discussion, but distinct from the accusation that Chalcedon is straightforwardly Nestorian.</p>
+          </div>
+        </div>
+
+        <div class="misc">
+          <div class="misc-hd" onclick="tmi(this)"><h3>Misconception 3: Oriental Orthodox Deny Christ's Full Humanity</h3><span class="arr">▼</span></div>
+          <div class="misc-bd">
+            <h4>The Misconception</h4>
+            <p>Because they speak of "one nature," Oriental Orthodox are sometimes accused of not affirming the reality of Christ's human body, soul, will, and experience.</p>
+            <h4>The Correction</h4>
+            <p>The Oriental Orthodox explicitly affirm that Christ has a complete human nature — body, rational soul, and human will — genuinely, truly, and without any diminution. Their liturgical texts, theological writings, and ecumenical statements all confirm this. They confess Christ as "perfect man" (<em>teleos anthropos</em>) alongside "perfect God" (<em>teleos Theos</em>). The Cyrillian principle — "what is not assumed is not healed" — drives them to insist on complete humanity precisely because complete humanity is what needs to be saved.</p>
+          </div>
+        </div>
+
+        <div class="misc">
+          <div class="misc-hd" onclick="tmi(this)"><h3>Misconception 4: The Schism Was Purely Political</h3><span class="arr">▼</span></div>
+          <div class="misc-bd">
+            <h4>The Misconception</h4>
+            <p>Some historians have argued that the Chalcedonian schism was primarily a political dispute — imperial ambitions, rivalries between patriarchates, Egyptian nationalism — with the theology being a pretext.</p>
+            <h4>The Correction</h4>
+            <p>Political factors were certainly present: rivalry between Alexandria and Constantinople, the ambitions of canon 28, imperial interference in theological decisions, and regional identities. But to reduce the schism to politics ignores the genuine and serious theological conviction on both sides. The Oriental Orthodox accepted genuine suffering — deposition, exile, persecution — for a theological formula, not merely for political position. The theological debate about how to confess the unity and duality of Christ was, and is, a genuine theological question that cannot be dismissed as mere politics.</p>
+          </div>
+        </div>
+
+        <div class="misc">
+          <div class="misc-hd" onclick="tmi(this)"><h3>Misconception 5: The Disagreement Is Only Semantic</h3><span class="arr">▼</span></div>
+          <div class="misc-bd">
+            <h4>The Misconception</h4>
+            <p>Modern ecumenical discussions have sometimes suggested that the division is "merely verbal" — that both sides mean the same thing but express it differently.</p>
+            <h4>The Correction</h4>
+            <p>The modern ecumenical agreements (1990, 2001) do affirm that the two families share the same basic Christological faith and that terminology has been a major source of confusion. However, genuine theological differences remain: the Oriental Orthodox do not accept the three post-Chalcedonian councils (Constantinople III, Nicaea II, Constantinople IV) as ecumenical; they maintain one will and energy in Christ (against Constantinople III's condemnation of Monothelitism); and their understanding of the relationship between Christ's divine and human operations remains differently structured than the Chalcedonian. The division is not "merely" verbal, even if verbal differences have exacerbated genuine agreements.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 17: MODERN DIALOGUES -->
+    <div class="sec" id="s17">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">XVII.</span> Modern Ecumenical Agreements</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <h3>Oriental Orthodox — Eastern Orthodox Dialogue</h3>
+        <div class="fc">
+          <div class="fn">Joint Declaration — Agreed Statement on Christology (1989/1990)</div>
+          <div class="fw">Pro Oriente Dialogue; later confirmed by the official Joint Commission</div>
+          <div class="fq">"We have now clearly understood that both families have always loyally maintained the same authentic Orthodox Christological faith and the unbroken continuity of the apostolic tradition, though they have used Christological terms in different ways." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> The agreed statements of the 1980s and 1990s between Eastern Orthodox and Oriental Orthodox representatives acknowledged that neither family is Nestorian or Eutychian, and that their separation has been maintained partly on the basis of terminological misunderstanding. The statements recommended the lifting of anathemas and the restoration of full communion — though this has not yet been formally achieved at the pan-Orthodox level.</div>
+        </div>
+
+        <h3>Oriental Orthodox — Roman Catholic Dialogue</h3>
+        <div class="fc">
+          <div class="fn">Common Declaration of Pope John Paul II and Pope Shenouda III of Alexandria (1973)</div>
+          <div class="fw">Vatican, Rome — May 1973</div>
+          <div class="fq">"In the name of this faith in the one Lord Jesus Christ, perfect God and perfect Man, we sign this declaration." — Joint Declaration of John Paul II and Shenouda III (1973) <span class="pl">PARAPHRASE of concluding phrase</span></div>
+          <div class="fsig"><strong>Significance:</strong> The 1973 agreement between the Coptic Orthodox Pope Shenouda III and Pope Paul VI (signed), and later affirmed by John Paul II and Shenouda III in a 1973 joint declaration, expressed the shared Christological faith of the two churches: "perfect God and perfect Man." Similar agreements have been reached between Rome and the Syriac Orthodox, the Ethiopian Orthodox, and the Armenian Apostolic Church. These declarations represent the most concrete Christological convergence achieved in modern ecumenism.</div>
+        </div>
+
+        <h3>Areas of Agreement</h3>
+        <ul>
+          <li>Both families confess the same Lord Jesus Christ — perfect God and perfect Man.</li>
+          <li>Both families affirm the Theotokos and the full reality of Christ's divine and human existence.</li>
+          <li>Both families reject Nestorianism and Eutychianism.</li>
+          <li>Both families affirm the Council of Ephesus (431) as authoritative.</li>
+          <li>Both families trace their Christology to St. Cyril of Alexandria.</li>
+        </ul>
+
+        <h3>Remaining Disagreements</h3>
+        <ul>
+          <li>The Oriental Orthodox do not accept Chalcedon (451), Constantinople III (681), Nicaea II (787), or Constantinople IV (870) as ecumenical councils.</li>
+          <li>The Chalcedonians do not revoke the condemnation of Dioscorus.</li>
+          <li>The question of will and energy in Christ (Monothelitism vs. Dyothelitism) remains a point of divergence.</li>
+          <li>Full Eucharistic communion has not been restored.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SECTION 18: FAQ -->
+    <div class="sec" id="s18">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">XVIII.</span> Frequently Asked Questions</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>What is Miaphysitism?</h3><span class="arr">▼</span></div><div class="fi-bd">Miaphysitism is the Christological doctrine of the Oriental Orthodox Churches, teaching that the Incarnate Christ has one united nature that is fully divine and fully human — without confusion, mixture, or separation. It follows St. Cyril of Alexandria's formula: "one incarnate nature of God the Word" (<em>mia physis tou Theou Logou sesarkōmenē</em>). The word "incarnate" is crucial: it affirms the full reality of Christ's humanity within the one nature.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>Is Miaphysitism the same as Monophysitism?</h3><span class="arr">▼</span></div><div class="fi-bd">No. Monophysitism (Eutychianism) teaches that Christ has only one nature — the divine — with the humanity absorbed or dissolved. The Oriental Orthodox explicitly, repeatedly, and consistently reject Eutychianism. They condemned Eutyches themselves. Miaphysitism affirms one <em>united</em> nature that is genuinely both divine and human. The label "Monophysite" is regarded as historically inaccurate and is rejected by Oriental Orthodox scholars and by modern ecumenical dialogue.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>What did St. Cyril of Alexandria teach?</h3><span class="arr">▼</span></div><div class="fi-bd">St. Cyril taught the "hypostatic union" — that the eternal Word of God is personally and inseparably united to human flesh in the one Person of Christ. His formula "one incarnate nature of God the Word" was intended to affirm both the genuine unity of Christ and the full reality of his humanity. His Twelve Anathemas against Nestorius defined the limits of orthodox Christological expression. Both the Oriental Orthodox and the Chalcedonian traditions claim Cyril as their theological father.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>Why did the Council of Chalcedon divide the Church?</h3><span class="arr">▼</span></div><div class="fi-bd">Chalcedon's Definition — particularly the phrase "in two natures" (<em>en dyo physesin</em>) and its endorsement of Leo's Tome — was rejected by the Oriental Orthodox as departing from Cyril's "one incarnate nature" formula and introducing language approaching Nestorianism. They also objected to the deposition of Dioscorus. Political factors (rivalry between Alexandria and Constantinople, imperial interference) intensified theological disagreements. The result was the permanent separation of the Oriental Orthodox churches from the Chalcedonian communion.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>What is the difference between "in two natures" and "from two natures"?</h3><span class="arr">▼</span></div><div class="fi-bd">"From two natures" (<em>ek dyo physeōn</em>) describes the Incarnation as a union that comes about through the bringing together of divine and human — which the Oriental Orthodox accept as descriptive of the event of the Incarnation. "In two natures" (<em>en dyo physesin</em>) describes the permanent state of Christ after the Incarnation as existing in two distinct natures — which the Oriental Orthodox reject as implying a permanent duality of subjects or centers of activity. Chalcedon chose "in two natures"; the Oriental Orthodox prefer "from two natures."</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>What is Nestorianism and why is it rejected by everyone?</h3><span class="arr">▼</span></div><div class="fi-bd">Nestorianism is the teaching attributed to Nestorius that Christ has two natures and effectively two persons or subjects — the divine Word and the human Jesus — united primarily by honor and dignity rather than a genuine personal union. It is rejected by both Miaphysites and Dyophysites because it divides Christ into two Sons (a divine Son and a human son), prevents the proper attribution of divine properties to Christ's human actions (communicatio idiomatum), and makes Mary a Christotokos rather than a Theotokos. The Council of Ephesus (431) condemned it definitively.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>What is Eutychianism and why is it rejected?</h3><span class="arr">▼</span></div><div class="fi-bd">Eutychianism is the teaching attributed to Eutyches that after the Incarnation Christ has only one nature — the divine — with the humanity completely absorbed or mixed into the divine. Christ is therefore not consubstantial with us as human beings. It is rejected by both Miaphysites and Dyophysites because it destroys the reality of Christ's human nature, makes his suffering and death unreal (or inhuman), undermines the soteriology of "what is not assumed is not healed," and makes the Incarnation a phantom rather than a genuine union.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>Are Oriental Orthodox and Eastern Orthodox closer today?</h3><span class="arr">▼</span></div><div class="fi-bd">Significantly closer than they have been since 451. The ecumenical dialogues of the 1980s–1990s produced agreed statements affirming that both families hold the same Christological faith and that the separation has been partly maintained through terminological misunderstanding. Some local Orthodox churches have moved toward greater pastoral accommodation. However, full Eucharistic communion has not been restored, and formal pan-Orthodox synodal decisions recognizing the Oriental Orthodox as fully orthodox have not been issued.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>What is the Formula of Union (433)?</h3><span class="arr">▼</span></div><div class="fi-bd">The Formula of Union of 433 was the reconciliation agreement between St. Cyril of Alexandria and John of Antioch following the Council of Ephesus. It affirmed Christ as "perfect God and perfect man," consubstantial with the Father in divinity and with us in humanity, with "a union of the two natures" having taken place. Cyril accepted it while interpreting it in a Cyrillian sense ("from two natures" in the event of union); the Antiochenes read it as affirming a permanent duality. The Formula provided the raw material for Chalcedon's Definition.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>What does "Theotokos" mean and why does it matter?</h3><span class="arr">▼</span></div><div class="fi-bd"><em>Theotokos</em> means "God-bearer" or "Mother of God" — the title given to the Virgin Mary affirming that the one she bore is truly God. It is not primarily a statement about Mary but a Christological statement: the divine Word is the personal subject of the Incarnation, so that it was truly God who was born, grew, suffered, and died in the flesh. Nestorius's rejection of <em>Theotokos</em> in favor of <em>Christotokos</em> (Christ-bearer) was the flashpoint that revealed his Christological problem. Both Miaphysites and Chalcedonians fully affirm <em>Theotokos</em>.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>What does "hypostatic union" mean?</h3><span class="arr">▼</span></div><div class="fi-bd">The "hypostatic union" is Cyril's term for the mode of the Incarnation: the eternal Word of God is united to human flesh not merely in an association of honor or function, but in a genuine, real, personal (<em>kath' hypostasin</em>) union. The Word became flesh not by transformation but by genuine personal assumption — making the flesh his own. Both Miaphysites and Dyophysites affirm the hypostatic union; they differ in what follows from it: for Miaphysites, the hypostatic union produces one united nature; for Chalcedonians, it holds two natures in one person.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>What is the Oriental Orthodox understanding of St. Dioscorus?</h3><span class="arr">▼</span></div><div class="fi-bd">The Oriental Orthodox venerate Dioscorus as a saint and confessor — a faithful defender of Cyrillian Christology who was deposed at Chalcedon for political and procedural reasons, not genuine heresy. They point out that his theological position was identical to Cyril's and that he explicitly condemned Eutyches even at the Robber Council. He refused to sign the Chalcedonian Definition and accepted exile rather than betray the Cyrillian formula. His feast is celebrated in the Coptic, Syriac, and other Oriental Orthodox calendars.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>What is the significance of the principle "what is not assumed is not healed"?</h3><span class="arr">▼</span></div><div class="fi-bd">This principle, from St. Gregory of Nazianzus (Epistle 101), is the soteriological foundation for insisting on the complete humanity of Christ. If the Word assumed only a human body (Apollinarianism) and not a human soul, then the soul is not saved. If the Word's human nature was absorbed into the divine (Eutychianism), then humanity is not genuinely saved from within. Both Miaphysites and Dyophysites use this principle to insist on the completeness of Christ's human nature — body, soul, and will — as genuinely, permanently, and fully assumed by the divine Word.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>What is Apollinarianism and how does it relate to these debates?</h3><span class="arr">▼</span></div><div class="fi-bd">Apollinarianism (attributed to Apollinaris of Laodicea, c. 310–390) taught that the divine Word replaced the human soul (or human mind) in Christ — making Christ's human nature incomplete. It was condemned at the Council of Constantinople (381). The Gregorian principle "what is not assumed is not healed" was directed specifically against Apollinaris. The accusation that Miaphysitism leads to Apollinarianism is one of the charges leveled by Chalcedonian critics; the Oriental Orthodox consistently deny it, affirming Christ's complete human soul and mind alongside his complete divinity.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>How does Christology connect to the doctrine of salvation (soteriology)?</h3><span class="arr">▼</span></div><div class="fi-bd">Christology and soteriology are inseparable in the patristic tradition. The standard framework: humanity needed to be saved; God alone can save; therefore, the Savior must be both genuinely God and genuinely human. If Christ is not truly God (Arianism), he cannot save. If he is not truly human (Docetism, Eutychianism), our humanity is not saved. If his divine and human are two separate persons (Nestorianism), the Savior is not genuinely one with us. All the Christological formulas are attempts to express the genuine unity and genuine duality that makes salvation possible: the divine Word personally identified with our humanity, healing and deifying it from within.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>Why do Oriental Orthodox reject the Council of Chalcedon as ecumenical?</h3><span class="arr">▼</span></div><div class="fi-bd">The Oriental Orthodox reject Chalcedon for several reasons: (1) the "in two natures" formula contradicts Cyril's "one incarnate nature" formula and introduces what they regard as Nestorian language; (2) the endorsement of Leo's Tome with its "each form accomplishes what is proper to it" language; (3) the unjust deposition of Dioscorus; (4) the political manipulation of the Council by the imperial court; and (5) the subsequent use of Chalcedon to justify persecution of non-Chalcedonian Christians. They accept the first three ecumenical councils (Nicaea, Constantinople, Ephesus) as authoritative.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>What are the Oriental Orthodox Churches today?</h3><span class="arr">▼</span></div><div class="fi-bd">The Oriental Orthodox communion comprises six autocephalous churches: (1) the Coptic Orthodox Church of Alexandria (Egypt, North Africa); (2) the Ethiopian Orthodox Tewahedo Church; (3) the Eritrean Orthodox Tewahedo Church; (4) the Syriac Orthodox Church of Antioch; (5) the Armenian Apostolic Church (both Catholicosates); and (6) the Malankara Orthodox Syrian Church (India). Together these churches comprise approximately 60 million Christians and represent some of the oldest and most ancient Christian communities in the world, with traditions extending to the apostolic era.</div></div>
+
+        <div class="fi"><div class="fi-hd" onclick="tf(this)"><h3>Can the Christological schism be healed?</h3><span class="arr">▼</span></div><div class="fi-bd">Modern ecumenical theologians — including both Chalcedonian and Oriental Orthodox scholars — have increasingly expressed hope that the schism can be healed. The agreed statements of the 1980s–1990s affirm a shared Christological faith. The remaining obstacles are: formal synodal decisions at the pan-Orthodox level recognizing the Oriental Orthodox as orthodox; the question of the post-Chalcedonian councils (which Oriental Orthodox do not accept); the question of will and energy (Monothelitism vs. Dyothelitism); and the pastoral and liturgical arrangements for a restored communion. The theology suggests convergence is possible; the ecclesiastical and institutional steps remain to be taken.</div></div>
+      </div>
+    </div>
+
+    <!-- SECTION 19: SOURCES -->
+    <div class="sec" id="s19">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">XIX.</span> Sources and Further Reading</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <div class="src-grid">
+          <div class="src-card"><h4>Scripture References</h4><ul><li>John 1:1–14; 10:30; 20:28</li><li>Philippians 2:5–11</li><li>Colossians 1:15–20; 2:9</li><li>Hebrews 1:1–3; 2:14–18; 4:15</li><li>Matthew 1:18–23; Luke 1:35; 2:52</li><li>Romans 8:3; Galatians 4:4–5</li><li>Acts 20:28; 1 Cor 2:8; 1 Tim 3:16</li><li>1 John 4:2; Mark 13:32</li></ul></div>
+          <div class="src-card"><h4>Church Fathers Cited</h4><ul><li>Irenaeus — Against Heresies, III</li><li>Athanasius — On the Incarnation</li><li>Gregory of Nazianzus — Epistle 101</li><li>Gregory of Nyssa — Catechetical Oration</li><li>Basil of Caesarea — Letter 261</li><li>Ephrem the Syrian — Hymns on the Nativity</li><li>John Chrysostom — Homilies on John</li><li>Cyril of Alexandria — Twelve Anathemas; Letters</li><li>Leo the Great — Tome (Letter 28)</li><li>Severus of Antioch — Against the Grammarian</li><li>Dioscorus — Chalcedon statements</li></ul></div>
+          <div class="src-card"><h4>Council Documents</h4><ul><li>Council of Nicaea (325) — Creed</li><li>Council of Constantinople (381)</li><li>Council of Ephesus (431) — Acts</li><li>Formula of Union (433)</li><li>Council of Chalcedon (451) — Definition</li><li>Council of Constantinople II (553)</li><li>Council of Constantinople III (681)</li><li>Ecumenical Agreed Statements (1989–1990)</li></ul></div>
+          <div class="src-card"><h4>Academic Books</h4><ul><li>Grillmeier, A. — <em>Christ in Christian Tradition</em>, Vols. 1–2</li><li>Frend, W.H.C. — <em>The Rise of the Monophysite Movement</em></li><li>McGuckin, J.A. — <em>St. Cyril of Alexandria: The Christological Controversy</em></li><li>Wessel, S. — <em>Cyril of Alexandria and the Nestorian Controversy</em></li><li>Torrance, T.F. — <em>Theology in Reconciliation</em></li><li>Meyendorff, J. — <em>Christ in Eastern Christian Thought</em></li></ul></div>
+          <div class="src-card"><h4>Oriental Orthodox Sources</h4><ul><li>Samuel, V.C. — <em>The Council of Chalcedon Re-examined</em></li><li>Shenouda III — <em>The Nature of Christ</em></li><li>Dioscorus of Alexandria — Acts of Chalcedon</li><li>Severus of Antioch — Complete Works (CSCO)</li><li>Timothy Aelurus — Against Chalcedon</li><li>Philoxenus of Mabbug — Writings</li></ul></div>
+          <div class="src-card"><h4>Recommended Reading</h4><ul><li>Davis, L.D. — <em>The First Seven Ecumenical Councils</em></li><li>Young, F. — <em>From Nicaea to Chalcedon</em></li><li>Anastos, M. — <em>Aspects of the Mind of Byzantium</em></li><li>Kelly, J.N.D. — <em>Early Christian Doctrines</em></li><li>Pelikan, J. — <em>The Christian Tradition</em>, Vol. 1</li><li>Wickham, L. — <em>Cyril of Alexandria: Select Letters</em></li></ul></div>
+        </div>
+        <div class="ib" style="margin-top:1rem">
+          <strong>A Note on Method:</strong> This resource has attempted to present both the Oriental Orthodox and Chalcedonian positions accurately and fairly. The Oriental Orthodox perspective is primary — as befits a resource of "The Orthodox Lamp" — but the Chalcedonian position is presented as it presents itself, not as a caricature. All quotations are verified or clearly marked as paraphrase. Students and researchers are strongly encouraged to read primary sources in translation and to consult the modern ecumenical agreed statements as the most authoritative contemporary expression of where the two traditions stand.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .content -->
+</div><!-- #main -->
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+
+<script>
+// PROGRESS BAR
+window.addEventListener('scroll',()=>{
+  const st=document.documentElement.scrollTop;
+  const sh=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  document.getElementById('progress-bar').style.width=(st/sh*100)+'%';
+},{passive:true});
+
+// SECTION TOGGLE
+function ts(h){h.closest('.sec').classList.toggle('open')}
+// GLOSSARY TOGGLE
+function tgt(h){h.closest('.gt').classList.toggle('open')}
+// MISCONCEPTION TOGGLE
+function tmi(h){h.closest('.misc').classList.toggle('open')}
+// FAQ TOGGLE
+function tf(h){h.closest('.fi').classList.toggle('open')}
+
+// SIDEBAR
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeMobile(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ACTIVE NAV LINK
+const secs=document.querySelectorAll('.sec[id]');
+const navLinks=document.querySelectorAll('#sidenav a');
+function updateNav(){
+  let cur='';
+  secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id;});
+  navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+}
+window.addEventListener('scroll',updateNav,{passive:true});
+
+// BACK TO TOP
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{btt.classList.toggle('show',window.scrollY>400);},{passive:true});
+
+// SEARCH
+let highlights=[];
+function clearHL(){
+  highlights.forEach(el=>{const p=el.parentNode;if(p)p.replaceChild(document.createTextNode(el.textContent),el);});
+  highlights=[];
+  document.querySelectorAll('.content *').forEach(el=>{if(el.nodeType===1&&el.normalize)el.normalize();});
+}
+function doSearch(q){
+  clearHL();
+  const info=document.getElementById('search-info');
+  if(!q||q.length<2){info.textContent='';return;}
+  const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+  const walker=document.createTreeWalker(document.querySelector('.content'),NodeFilter.SHOW_TEXT,
+    {acceptNode:n=>n.parentNode.nodeName==='SCRIPT'||n.parentNode.nodeName==='STYLE'?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  let count=0;
+  nodes.forEach(node=>{
+    const val=node.nodeValue;if(!re.test(val))return;re.lastIndex=0;
+    const frag=document.createDocumentFragment();let last=0,m;
+    while((m=re.exec(val))!==null){
+      if(m.index>last)frag.appendChild(document.createTextNode(val.slice(last,m.index)));
+      const span=document.createElement('span');span.className='hl';span.textContent=m[0];
+      frag.appendChild(span);highlights.push(span);count++;last=re.lastIndex;
+    }
+    if(last<val.length)frag.appendChild(document.createTextNode(val.slice(last)));
+    node.parentNode.replaceChild(frag,node);
+  });
+  info.textContent=count?count+' match'+(count>1?'es':''):'No matches';
+  if(highlights.length)highlights[0].scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>

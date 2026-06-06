@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE ORTHODOX LAMP — The Mysteries of Christ</title>
+<style>
+:root{--gold:#c9a84c;--gl:#e8c96a;--gd:#8a6a20;--bg:#0d0d0d;--bg2:#141414;--bg3:#1a1a1a;--bg4:#222;--tx:#e8e0d0;--mu:#a09880;--red:#8b2020;--br:#2a2a2a;--bg5:#3a2e10;--sidebar-w:270px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:Georgia,'Times New Roman',serif;line-height:1.78;min-height:100vh}
+a{color:var(--gold);text-decoration:none}a:hover{color:var(--gl)}
+#progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(to right,var(--gd),var(--gold),var(--gl));width:0%;z-index:500;transition:width .1s linear}
+#sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:var(--bg2);border-right:1px solid var(--br);overflow-y:auto;z-index:200;display:flex;flex-direction:column}
+#sidebar .sb-logo{padding:1.2rem 1rem .85rem;border-bottom:1px solid var(--br);text-align:center}
+#sidebar .sb-logo .si{font-size:1.4rem;color:var(--gold)}
+#sidebar .sb-logo .st{font-size:.66rem;letter-spacing:.13em;color:var(--mu);text-transform:uppercase;margin-top:.18rem}
+#sidebar nav{flex:1;padding:.55rem 0}
+#sidebar nav a{display:block;padding:.44rem 1.15rem;font-size:.75rem;color:var(--mu);border-left:3px solid transparent;transition:all .2s;letter-spacing:.02em;line-height:1.38}
+#sidebar nav a:hover{color:var(--tx);background:var(--bg3)}
+#sidebar nav a.active{color:var(--gold);border-left-color:var(--gold);background:var(--bg5)}
+#sidebar nav .nb{padding:.3rem 1.15rem .06rem;font-size:.58rem;letter-spacing:.12em;color:var(--gd);text-transform:uppercase;margin-top:.4rem}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:190}
+#main{margin-left:var(--sidebar-w);min-height:100vh}
+#topbar{position:sticky;top:0;background:rgba(13,13,13,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--br);padding:.48rem 1.2rem;display:flex;align-items:center;gap:.65rem;z-index:100}
+#menu-btn{background:none;border:1px solid var(--br);color:var(--mu);padding:.24rem .5rem;border-radius:4px;cursor:pointer;font-size:.92rem;display:none}
+#search-wrap{flex:1;max-width:400px}
+#search{width:100%;background:var(--bg3);border:1px solid var(--br);color:var(--tx);padding:.38rem .7rem;border-radius:4px;font-size:.81rem;font-family:inherit}
+#search:focus{outline:none;border-color:var(--gold)}
+#search-info{font-size:.7rem;color:var(--mu)}
+.hl{background:rgba(201,168,76,.35);border-radius:2px;padding:0 1px}
+header{text-align:center;padding:2.8rem 2rem 2rem;background:linear-gradient(to bottom,var(--bg2),var(--bg));border-bottom:1px solid var(--br);position:relative;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center top,rgba(201,168,76,.08) 0%,transparent 65%);pointer-events:none}
+.si{font-size:1.7rem;color:var(--gold);display:block;margin-bottom:.4rem}
+.st{font-size:1.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx)}
+.st span{color:var(--gold)}
+.ss{font-size:.86rem;color:var(--mu);margin:.46rem 0 .6rem;letter-spacing:.04em;font-style:italic;max-width:620px;margin-left:auto;margin-right:auto}
+.tg{font-size:.77rem;color:var(--gd);font-style:italic;margin-bottom:.6rem}
+.orn{color:var(--gold);letter-spacing:.6em;font-size:.82rem}
+.content{max-width:860px;margin:0 auto;padding:1.7rem 1.7rem 4rem}
+/* SECTION */
+.sec{background:var(--bg2);border:1px solid var(--br);border-radius:8px;margin-bottom:1.25rem}
+.sec-hd{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.2rem;cursor:pointer;user-select:none;border-radius:8px;transition:background .2s}
+.sec-hd:hover{background:var(--bg3)}
+.sec-hd h2{font-size:.94rem;letter-spacing:.05em;color:var(--gold);text-transform:uppercase}
+.sec-hd .num{font-size:.68rem;color:var(--gd);margin-right:.6rem;font-family:monospace}
+.sec-hd .arr{color:var(--mu);transition:transform .3s;font-size:.78rem}
+.sec.open .sec-hd .arr{transform:rotate(180deg)}
+.sec-bd{display:none;padding:0 1.2rem 1.2rem;border-top:1px solid var(--br)}
+.sec.open .sec-bd{display:block}
+/* PROSE */
+.sec-bd p{font-size:.84rem;color:var(--mu);line-height:1.78;margin:.58rem 0}
+.sec-bd h3{font-size:.85rem;color:var(--gold);margin:.92rem 0 .3rem;letter-spacing:.05em;text-transform:uppercase}
+.sec-bd h4{font-size:.82rem;color:var(--gl);margin:.65rem 0 .22rem}
+.sec-bd ul,.sec-bd ol{margin:.28rem 0 .48rem 1.1rem}
+.sec-bd li{font-size:.81rem;color:var(--mu);margin-bottom:.22rem;line-height:1.6}
+/* SACRAMENT BADGE */
+.sac-badge{display:inline-block;background:var(--bg5);border:1px solid var(--gd);color:var(--gold);font-size:.7rem;padding:.2rem .6rem;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.8rem}
+/* SCRIPTURE CARDS */
+.sv-grid{display:grid;grid-template-columns:1fr;gap:.8rem;margin:1rem 0}
+.sv{background:var(--bg3);border:1px solid var(--bg5);border-radius:6px;padding:.9rem 1rem}
+.sv .ref{font-size:.78rem;color:var(--gold);font-weight:700;letter-spacing:.05em;margin-bottom:.25rem}
+.sv .txt{font-style:italic;font-size:.83rem;color:var(--tx);line-height:1.68;margin-bottom:.45rem;border-left:3px solid var(--gd);padding-left:.7rem}
+.sv .labels{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.4rem}
+.sv .labels span{font-size:.67rem;padding:.15rem .4rem;border-radius:3px;font-weight:600}
+.sv .labels .prot{background:#3a1a1a;color:#d08080}
+.sv .labels .oo{background:var(--bg5);color:var(--gl)}
+.sv .labels .ctx{background:#1a2a1a;color:#80c080}
+.sv .note{font-size:.79rem;color:var(--mu);line-height:1.6}
+/* FATHER CARDS */
+.fc{background:var(--bg3);border:1px solid var(--br);border-radius:6px;padding:.88rem 1rem;margin-bottom:.82rem}
+.fc .fn{font-size:.79rem;color:var(--gold);font-weight:700}
+.fc .fw{font-size:.71rem;color:var(--mu);font-style:italic;margin-bottom:.38rem}
+.fc .fq{font-style:italic;font-size:.82rem;color:var(--tx);line-height:1.7;border-left:3px solid var(--gd);padding-left:.72rem;margin:.32rem 0}
+.pl{font-size:.6rem;background:var(--red);color:#e8d0d0;padding:.06rem .28rem;border-radius:2px;vertical-align:middle;margin-left:.28rem;letter-spacing:.05em}
+.fc .fsig{font-size:.74rem;color:var(--mu);margin-top:.38rem;line-height:1.58}
+/* OBJECTION ACCORDIONS */
+.obj{background:var(--bg3);border:1px solid #3a1a1a;border-radius:6px;margin-bottom:.7rem}
+.obj-hd{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;cursor:pointer;user-select:none}
+.obj-hd:hover{background:var(--bg4)}
+.obj-hd h3{font-size:.83rem;color:#c07070;letter-spacing:.03em}
+.obj-hd .arr{color:var(--mu);transition:transform .3s;font-size:.75rem}
+.obj.open .obj-hd .arr{transform:rotate(180deg)}
+.obj-bd{display:none;padding:.7rem 1rem .88rem;border-top:1px solid #3a1a1a;font-size:.81rem;color:var(--mu);line-height:1.7}
+.obj.open .obj-bd{display:block}
+.obj-bd h4{color:var(--tx);font-size:.78rem;margin:.5rem 0 .22rem}
+/* FAQ */
+.fi{background:var(--bg3);border:1px solid var(--br);border-radius:6px;margin-bottom:.6rem}
+.fi-hd{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;cursor:pointer;user-select:none}
+.fi-hd:hover{background:var(--bg4)}
+.fi-hd h3{font-size:.82rem;color:var(--tx);letter-spacing:.02em}
+.fi-hd .arr{color:var(--mu);transition:transform .3s;font-size:.75rem}
+.fi.open .fi-hd .arr{transform:rotate(180deg)}
+.fi-bd{display:none;padding:.6rem 1rem .82rem;border-top:1px solid var(--br);font-size:.81rem;color:var(--mu);line-height:1.7}
+.fi.open .fi-bd{display:block}
+/* INFO BOXES */
+.ib{background:var(--bg3);border-left:4px solid var(--gold);border-radius:0 6px 6px 0;padding:.85rem 1.05rem;margin:.82rem 0;font-size:.83rem;line-height:1.75}
+.ib.red{border-left-color:var(--red)}
+.ib.green{border-left-color:#4a7a4a}
+.ib.blue{border-left-color:#3a5a8a}
+/* TIMELINE */
+.timeline{margin:1rem 0;position:relative;padding-left:1.25rem}
+.timeline::before{content:'';position:absolute;left:.28rem;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gd),transparent)}
+.tl-item{position:relative;margin-bottom:.88rem;padding-left:.65rem}
+.tl-item::before{content:'';position:absolute;left:-.75rem;top:.5rem;width:7px;height:7px;background:var(--gold);border-radius:50%;border:2px solid var(--bg)}
+.tl-item .tl-date{font-size:.7rem;color:var(--gold);font-weight:700;letter-spacing:.05em;margin-bottom:.1rem}
+.tl-item p{font-size:.79rem;color:var(--mu);line-height:1.6}
+/* PERSPECTIVES */
+.persp{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:.85rem 0}
+.persp-card{background:var(--bg3);border-radius:6px;padding:.85rem .95rem}
+.persp-card.prot{border:1px solid #3a1a1a}
+.persp-card.prot h4{color:#d08080;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.38rem}
+.persp-card.oo{border:1px solid var(--bg5)}
+.persp-card.oo h4{color:var(--gl);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.38rem}
+.persp-card p{font-size:.79rem;color:var(--mu);line-height:1.65}
+/* SOURCES */
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:.85rem;margin:.85rem 0}
+.src-card{background:var(--bg3);border:1px solid var(--br);border-radius:6px;padding:.78rem .88rem}
+.src-card h4{font-size:.74rem;color:var(--gold);margin-bottom:.4rem;letter-spacing:.04em;text-transform:uppercase}
+.src-card li{font-size:.73rem;color:var(--mu);margin-left:.82rem;margin-bottom:.15rem;line-height:1.55}
+#btt{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--bg5);border:1px solid var(--gd);color:var(--gold);padding:.4rem .58rem;border-radius:6px;cursor:pointer;font-size:.75rem;opacity:0;transition:opacity .3s;z-index:300;font-family:inherit}
+#btt.show{opacity:1}
+@media(max-width:680px){.persp{grid-template-columns:1fr}}
+@media(max-width:800px){
+  #sidebar{transform:translateX(-100%);transition:transform .3s}
+  #sidebar.open{transform:translateX(0)}
+  #overlay.show{display:block}
+  #main{margin-left:0}
+  #menu-btn{display:block}
+  .content{padding:1rem .82rem 3rem}
+  header{padding:1.7rem .95rem 1.5rem}
+  .st{font-size:1.3rem}
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div id="overlay" onclick="closeMobile()"></div>
+<div id="sidebar">
+  <div class="sb-logo">
+    <span class="si">☩</span>
+    <div class="st" style="font-size:.64rem;letter-spacing:.12em">THE ORTHODOX LAMP</div>
+  </div>
+  <nav id="sidenav">
+    <div class="nb">Introduction</div>
+    <a href="#s1" onclick="closeMobile()">I. Introduction</a>
+    <a href="#s2" onclick="closeMobile()">II. What is a Sacrament?</a>
+    <div class="nb">The Seven Mysteries</div>
+    <a href="#s3" onclick="closeMobile()">III. Baptism</a>
+    <a href="#s4" onclick="closeMobile()">IV. Chrismation</a>
+    <a href="#s5" onclick="closeMobile()">V. Eucharist</a>
+    <a href="#s6" onclick="closeMobile()">VI. Confession</a>
+    <a href="#s7" onclick="closeMobile()">VII. Holy Matrimony</a>
+    <a href="#s8" onclick="closeMobile()">VIII. Holy Orders</a>
+    <a href="#s9" onclick="closeMobile()">IX. Anointing of the Sick</a>
+    <div class="nb">Defense</div>
+    <a href="#s10" onclick="closeMobile()">X. Sacraments in Early Church</a>
+    <a href="#s11" onclick="closeMobile()">XI. Protestant Objections</a>
+    <a href="#s12" onclick="closeMobile()">XII. Sacraments and Salvation</a>
+    <a href="#s13" onclick="closeMobile()">XIII. FAQ</a>
+    <a href="#s14" onclick="closeMobile()">XIV. Sources</a>
+  </nav>
+</div>
+<div id="main">
+  <div id="topbar">
+    <button id="menu-btn" onclick="toggleSidebar()">☰</button>
+    <div id="search-wrap"><input id="search" type="search" placeholder="Search this page…" oninput="doSearch(this.value)"></div>
+    <span id="search-info"></span>
+  </div>
+  <header>
+    <span class="si">☩</span>
+    <h1 class="st">THE <span>ORTHODOX</span> LAMP</h1>
+    <p class="ss">The Mysteries of Christ — A Comprehensive Biblical, Historical, and Patristic Defense of the Seven Sacraments</p>
+    <p class="tg">"Do you not know that all of us who have been baptized into Christ Jesus were baptized into his death?" — Romans 6:3</p>
+    <div class="orn">✦ ✦ ✦</div>
+  </header>
+  <div class="content">
+
+    <!-- S1: INTRODUCTION -->
+    <div class="sec open" id="s1">
+      <div class="sec-hd" onclick="ts(this)"><h2><span class="num">I.</span> Introduction</h2><span class="arr">▼</span></div>
+      <div class="sec-bd">
+        <p>The Seven Holy Mysteries — Baptism, Chrismation, the Eucharist, Confession, Holy Matrimony, Holy Orders, and the Anointing of the Sick — stand at the heart of Oriental Orthodox Christian life. They are not mere rites or ceremonies. They are the living channels through which the grace of the Triune God flows into the life of the believer, uniting the visible and invisible, the material and the divine, the human and the holy.</p>
+        <div class="ib blue"><strong>Why "Mysteries"?</strong> The Oriental Orthodox call the sacraments <em>musteria</em> (μυστήρια) — Mysteries — because each one involves the hidden action of God within a visible, physical act. St. Paul uses this language: "the mystery hidden for ages and generations but now revealed to his saints…Christ in you, the hope of glory" (Col 1:26–27). The Mystery is not something unknowable but something whose full depth can never be exhausted — the presence of the living God acting through matter to transform the human person.</div>
+        <h3>The Sacramental Principle</h3>
+        <p>Orthodox sacramental theology rests on the Incarnation: when God the Word became flesh, he forever sanctified matter as a vehicle of divine grace. Water, oil, bread, wine, the laying on of hands — these are not arbitrary religious props but extensions of the incarnational logic: the invisible God made known through visible means. St. Cyril of Alexandria writes: "Since we have become partakers of the Holy Spirit, we have been made sons of God and fellows of the divine nature" (<em>Commentary on John</em>) — and this participation is mediated through the sacramental life of the Church.</p>
+        <div class="persp">
+          <div class="persp-card prot"><h4>Protestant Perspective</h4><p>Most Protestants recognize two sacraments (Baptism and the Lord's Supper) as "ordinances" — visible signs of God's grace that symbolize or commemorate saving acts. They generally hold that grace comes through faith alone, and sacraments are responses to or confirmations of faith, not instruments of grace in themselves.</p></div>
+          <div class="persp-card oo"><h4>Oriental Orthodox Perspective</h4><p>The Oriental Orthodox confess seven Mysteries as genuine means of grace — not merely symbols, but real instruments through which God acts. Sacraments are not alternatives to faith but expressions and nourishments of faith. The visible rite and the invisible grace are inseparable in the divine economy.</p></div>
+        </div>
+        <h3>The Goal of This Resource</h3>
+        <p>This resource presents the biblical, historical, and patristic foundations of each of the Seven Mysteries, addresses common Protestant objections fairly, and demonstrates that sacramental Christianity is not a medieval invention but the continuous practice of the Church from the apostolic age. Primary sources are cited throughout. Protestant objections are presented accurately before responses are offered.</p>
+      </div>
+    </div>
+
+    <!-- S2: WHAT IS A SACRAMENT -->
+    <div class="sec" id="s2">
+      <div class="sec-hd" onclick="ts(this)"><h2><span class="num">II.</span> What is a Sacrament?</h2><span class="arr">▼</span></div>
+      <div class="sec-bd">
+        <p>The word "sacrament" derives from the Latin <em>sacramentum</em>, used by Tertullian and other Latin Fathers to translate the Greek <em>mysterion</em>. A sacrament, classically defined, is an outward and visible sign of an inward and invisible grace — instituted by Christ and administered by the Church as a genuine means through which God works in the life of the faithful.</p>
+        <h3>The Three Elements of a Sacrament</h3>
+        <ul>
+          <li><strong>Matter (Materia):</strong> The physical element — water, oil, bread, wine, the laying on of hands. The material world is not spiritually irrelevant but the medium of God's action.</li>
+          <li><strong>Form (Forma):</strong> The words of institution and prayer — the epiclesis, the dominical formula, the liturgical action that specifies the meaning of the physical act.</li>
+          <li><strong>Intent (Intentio):</strong> The Church's intention to do what Christ commanded — sacraments are acts of the whole Body of Christ, not merely individual performances.</li>
+        </ul>
+        <h3>Why Seven?</h3>
+        <p>The number seven was systematically articulated in the medieval West (Peter Lombard, 12th century) and was received into Eastern theology through St. Theodore the Studite and later councils. The Oriental Orthodox affirm seven Mysteries not as an arbitrary number but as the fulness of God's sacramental provision for the whole span of human life — from birth (Baptism) through formation (Chrismation, Eucharist, Confession) to the great vocations of life (Matrimony, Holy Orders) and the final passage through suffering and death (Anointing). The seven Mysteries accompany the entire Christian life.</p>
+        <h3>The Sacraments and Scripture</h3>
+        <p>Each Mystery is directly grounded in the commands and actions of Jesus Christ recorded in the New Testament, and each has roots in the Old Testament typology that Jesus fulfills. Baptism fulfills circumcision and the Exodus; the Eucharist fulfills the Passover and the manna; Holy Orders fulfills the Levitical priesthood in a new key. The sacramental system is not an imposition on Scripture but the natural development of the Incarnational principle throughout the Church's life.</p>
+      </div>
+    </div>
+
+
+    <!-- S3: BAPTISM -->
+    <div class="sec" id="s3">
+      <div class="sec-hd" onclick="ts(this)"><h2><span class="num">III.</span> Holy Baptism</h2><span class="arr">▼</span></div>
+      <div class="sec-bd">
+        <div class="sac-badge">✦ First Mystery — Gateway to the Church</div>
+        <p>Holy Baptism is the first and foundational Mystery — the sacrament of new birth, regeneration, and entry into the Body of Christ. Through the threefold immersion in water in the name of the Holy Trinity, the believer dies to sin and rises to new life in Christ, receives forgiveness of sins, and is united to the Church. The Oriental Orthodox practice baptism by triple immersion, followed immediately by Chrismation and Holy Communion — the three initiatory Mysteries given together, as in the ancient Church.</p>
+        <h3>What Baptism Accomplishes</h3>
+        <ul>
+          <li><strong>New Birth:</strong> The believer is "born again of water and the Spirit" (John 3:5) — a genuine ontological transformation, not merely a declaration.</li>
+          <li><strong>Remission of Sins:</strong> All sin — original and personal — is forgiven in the waters of Baptism (Acts 2:38).</li>
+          <li><strong>Union with Christ:</strong> The baptized is united to Christ's death and resurrection (Romans 6:3–4), dying to the old self and rising in newness of life.</li>
+          <li><strong>Adoption:</strong> The baptized becomes a child of God (Galatians 3:26–27).</li>
+          <li><strong>Incorporation into the Church:</strong> Baptism is the door into the Body of Christ (1 Corinthians 12:13).</li>
+        </ul>
+        <h3>Biblical Foundations</h3>
+        <div class="sv-grid">
+          <div class="sv"><div class="ref">John 3:5</div><div class="txt">"Jesus answered, 'Truly, truly, I say to you, unless one is born of water and the Spirit, he cannot enter the kingdom of God.'"</div><div class="labels"><span class="ctx">Spoken by Jesus</span><span class="prot">Symbolic / Water = Word</span><span class="oo">Baptismal Regeneration</span></div><div class="note"><strong>Protestant:</strong> Some argue "water" refers to physical birth (amniotic fluid) or the Word of God, not baptism. <strong>Oriental Orthodox:</strong> The parallel with John 1:13 and the pairing of water with Spirit points directly to the baptismal rite, as the earliest Fathers (Justin, Cyril of Jerusalem) uniformly read it. The phrase "born of water" was never interpreted symbolically in the ancient Church's catechetical tradition. <strong>Analysis:</strong> The context of the passage — Jesus explaining to Nicodemus the necessity of new birth — and the consistent patristic reading make the baptismal interpretation the most historically grounded. The conjunction of water and Spirit in a single birth-event reflects baptism as a pneumatic, not merely ritual, act.</div></div>
+          <div class="sv"><div class="ref">Acts 2:38</div><div class="txt">"And Peter said to them, 'Repent and be baptized every one of you in the name of Jesus Christ for the forgiveness of your sins, and you will receive the gift of the Holy Spirit.'"</div><div class="labels"><span class="ctx">Peter at Pentecost</span><span class="prot">Baptism follows forgiveness</span><span class="oo">Baptism is for forgiveness</span></div><div class="note"><strong>Protestant:</strong> Some interpret "for" (<em>eis</em>) as "because of" — meaning baptism follows an already-accomplished forgiveness. <strong>OO:</strong> The standard Greek lexical meaning of <em>eis aphesin</em> is "unto/for the forgiveness" — the same phrase used in Matthew 26:28 ("poured out…for the forgiveness of sins"). The parallel is exact: baptism is for forgiveness as Christ's blood is for forgiveness. <strong>Analysis:</strong> The structural parallel with Matthew 26:28 strengthens the sacramental reading. Peter's sermon is the first post-Pentecost instruction on Christian initiation and it ties baptism directly to forgiveness and the gift of the Spirit.</div></div>
+          <div class="sv"><div class="ref">Romans 6:3–4</div><div class="txt">"Do you not know that all of us who have been baptized into Christ Jesus were baptized into his death? We were buried therefore with him by baptism into death, in order that, just as Christ was raised from the dead by the glory of the Father, we too might walk in newness of life."</div><div class="labels"><span class="ctx">Pauline doctrine</span><span class="prot">Describes conversion/faith</span><span class="oo">Real union with Christ in baptism</span></div><div class="note"><strong>OO:</strong> Paul says "baptized into his death" — not "believe ourselves into his death." The water-immersion-and-emergence imagery directly reflects the rite of baptism as death-and-resurrection. The new life is the fruit of this real sacramental union. <strong>Analysis:</strong> This passage is Paul's most explicit theology of baptism. The spatial language ("buried with him," "into death") is not metaphorical for faith but describes the physical act of immersion as the locus of the believer's real participation in Christ's paschal mystery.</div></div>
+          <div class="sv"><div class="ref">1 Peter 3:21</div><div class="txt">"Baptism, which corresponds to this [Noah's ark], now saves you, not as a removal of dirt from the body but as an appeal to God for a good conscience, through the resurrection of Jesus Christ."</div><div class="labels"><span class="ctx">Apostolic letter</span><span class="prot">"Appeal" = symbolic</span><span class="oo">Baptism saves</span></div><div class="note"><strong>Protestant:</strong> "Appeal" (<em>eperōtēma</em>) suggests baptism is a human act toward God (a pledge), not a divine act toward us. <strong>OO:</strong> The text says plainly "baptism now saves you." The parenthetical "not as removal of dirt" guards against magical understanding, not against real saving efficacy. The saving work is "through the resurrection" — baptism is effective because it connects the believer to the resurrection. <strong>Analysis:</strong> The typological parallel (Noah/flood → believer/baptism) requires a real salvation-event correspondence, not merely a symbolic one. Peter's qualification guards against formalism, not sacramentalism.</div></div>
+          <div class="sv"><div class="ref">Titus 3:5</div><div class="txt">"…he saved us, not because of works done by us in righteousness, but according to his own mercy, by the washing of regeneration and renewing of the Holy Spirit."</div><div class="labels"><span class="ctx">Pauline letter</span><span class="prot">Describes spiritual renewal</span><span class="oo">Baptism as regeneration</span></div><div class="note"><strong>OO:</strong> "Washing of regeneration" (<em>loutrou paliggenesias</em>) directly names baptism as the instrument of the new birth Paul described in Romans 6. The pairing with "renewing of the Holy Spirit" anticipates Chrismation — the two initiatory sacraments together. <strong>Analysis:</strong> The phrase "washing of regeneration" is one of the most explicit biblical descriptions of baptismal regeneration. The fact that salvation is "not because of works" does not exclude sacramental grace — sacraments are God's works, not human achievements.</div></div>
+          <div class="sv"><div class="ref">Galatians 3:26–27</div><div class="txt">"For in Christ Jesus you are all sons of God, through faith. For as many of you as were baptized into Christ have put on Christ."</div><div class="labels"><span class="ctx">Pauline — faith and baptism</span><span class="prot">Faith is primary; baptism secondary</span><span class="oo">Baptism as putting on Christ</span></div><div class="note"><strong>OO:</strong> Paul uses baptism ("put on Christ") as the concrete event in which the faith-relationship is actualized. "Through faith" and "baptized into Christ" are parallel descriptions of the same entry into Christ — faith and baptism are not alternatives but complements. <strong>Analysis:</strong> The clothing metaphor ("put on Christ") is physical, concrete, and implies a real transformation. The unity of faith and baptism here is characteristic of Pauline sacramental theology throughout.</div></div>
+          <div class="sv"><div class="ref">Acts 22:16</div><div class="txt">"And now why do you wait? Rise and be baptized and wash away your sins, calling on his name."</div><div class="labels"><span class="ctx">Ananias to Paul</span><span class="oo">Direct link: baptism washes sins</span></div><div class="note"><strong>OO:</strong> The imperative "be baptized and wash away your sins" makes the washing of sins the direct purpose of the sacramental act. The phrase "calling on his name" is the faith-dimension — again, faith and baptism are simultaneous, not sequential alternatives. <strong>Analysis:</strong> This is one of the clearest New Testament connections between the act of baptism and the forgiveness of sins — spoken to Paul himself, the great Apostle of faith, making it impossible to argue that faith alone made baptism unnecessary for him.</div></div>
+          <div class="sv"><div class="ref">Colossians 2:11–12</div><div class="txt">"In him also you were circumcised with a circumcision made without hands…having been buried with him in baptism, in which you were also raised with him through faith in the powerful working of God."</div><div class="labels"><span class="ctx">Baptism as new circumcision</span><span class="oo">Infant baptism foundation</span></div><div class="note"><strong>OO:</strong> Paul uses circumcision — which in the Old Covenant was given to infants — as the type of which baptism is the fulfillment. If circumcision initiated infants into the covenant community, baptism as its fulfillment does the same. <strong>Analysis:</strong> This passage is the primary biblical argument for infant baptism: as the covenant community was constituted by circumcision given to infants, the new covenant community is constituted by baptism — which should similarly include the children of believers.</div></div>
+        </div>
+        <h3>Patristic Evidence</h3>
+        <div class="fc">
+          <div class="fn">St. Justin Martyr (c. AD 100–165)</div><div class="fw">First Apology, Chapter 61 — c. AD 155</div>
+          <div class="fq">"As many as are persuaded and believe that what we teach and say is true, and undertake to be able to live accordingly, are instructed to pray and to entreat God with fasting, for the remission of their past sins, while we pray and fast along with them. Then they are brought by us where there is water, and are regenerated in the same manner in which we were ourselves regenerated. For in the name of God, the Father and Lord of the universe, and of our Savior Jesus Christ, and of the Holy Spirit, they then receive the washing with water."</div>
+          <div class="fsig"><strong>Significance:</strong> This is the earliest non-biblical description of Christian baptism. Justin explicitly calls it "regeneration" — new birth — and describes the trinitarian formula and the water-washing. This is mid-2nd century, within living memory of the apostolic age. The description is sacramental, not symbolic.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Irenaeus of Lyon (c. AD 130–202)</div><div class="fw">Against Heresies, III.17.1 — c. AD 180</div>
+          <div class="fq">"For as we are lepers in sin, we are made clean, by means of the sacred water and the invocation of the Lord, from our old transgressions; being spiritually regenerated as newborn infants, even as the Lord has declared: 'Unless a man be born again through water and the Spirit, he shall not enter into the kingdom of heaven.'" <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Irenaeus quotes John 3:5 explicitly as referring to baptism — the standard patristic reading. He also uses "spiritually regenerated" — confirming that baptism is a genuine, real new birth, not merely an outward declaration.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">Tertullian of Carthage (c. AD 155–240)</div><div class="fw">On Baptism, Chapter 1 — c. AD 200</div>
+          <div class="fq">"Happy is our sacrament of water, in that, by washing away the sins of our early blindness, we are set free and admitted into eternal life!"</div>
+          <div class="fsig"><strong>Significance:</strong> Tertullian calls baptism a "sacrament" (his introduction of that Latin term) that washes away sins and admits the believer to eternal life. He wrote the first Christian treatise entirely devoted to baptism — De Baptismo — demonstrating how central the sacrament was in the early 3rd-century Church.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Cyprian of Carthage (c. AD 200–258)</div><div class="fw">Epistle 62 (to Jubaianus) — c. AD 255</div>
+          <div class="fq">"It is necessary that he should be first born, that he may afterwards be nourished. But birth cannot be without baptism. Unless he is first baptized and reborn spiritually, he is not yet able to receive the Bread." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Cyprian's sacramental sequence — baptism first, then Eucharist — reflects the same Order of Initiation practiced by Oriental Orthodox today. His language of "born…by baptism" confirms regenerative baptism as the universal 3rd-century understanding.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Cyril of Jerusalem (c. AD 313–386)</div><div class="fw">Mystagogical Catechesis, II.4 — c. AD 350</div>
+          <div class="fq">"O strange and inconceivable thing! We did not really die, we were not really buried, we were not really crucified and raised again; but our imitation was in a figure, and our salvation in reality. Christ was actually crucified, and actually buried, and truly rose again; and all these things He has freely given us, that we, sharing His sufferings by imitation, might gain salvation in reality."</div>
+          <div class="fsig"><strong>Significance:</strong> Cyril's Mystagogical Catecheses are the most complete early description of the initiatory sacraments. Here he explains how the baptismal immersion is a real participation in Christ's death and resurrection — the "imitation" is the physical act; the salvation is the real spiritual fruit. Both are genuine.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. John Chrysostom (c. AD 347–407)</div><div class="fw">Baptismal Instructions, II.11 — c. AD 390</div>
+          <div class="fq">"Baptism delivers us from slavery and leads us to freedom; it takes us away from the devil and brings us near to God; it removes us from the authority of darkness and transfers us to the kingdom of light; it washes away the defilement of sin and grants the gift of the Spirit." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Chrysostom's extensive baptismal catecheses demonstrate the theological depth and pastoral importance of baptism in the late 4th-century Church. His enumeration of baptism's effects — freedom, nearness to God, forgiveness, Spirit — mirrors the sacramental theology articulated in the New Testament.</div>
+        </div>
+        <h3>Common Protestant Objections</h3>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection: Baptism is only a symbol</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>Baptism is an outward declaration of an inward faith already present — it symbolizes salvation but does not convey it. Grace comes through faith alone, and the physical act of water-baptism adds nothing to the spiritual transaction that happened at conversion.</p><h4>Biblical Response</h4><p>The New Testament language is consistently stronger than symbolism: "baptism now <em>saves</em> you" (1 Pet 3:21); "be baptized and <em>wash away</em> your sins" (Acts 22:16); "washing of <em>regeneration</em>" (Titus 3:5); "baptized into his <em>death</em>" (Rom 6:3). If baptism is merely symbolic, Peter's statement that it "saves" is extraordinarily misleading. The burden of proof is on the symbolic interpretation to explain why inspired apostles used such strong language for a merely illustrative ceremony.</p><h4>Historical Response</h4><p>No early Christian writer in the first three centuries interpreted baptism as merely symbolic. Justin Martyr (c. 155), Irenaeus (c. 180), Tertullian (c. 200), Origen (c. 230), Cyprian (c. 250), Cyril of Jerusalem (c. 350), Chrysostom (c. 390) — all describe baptism as effecting regeneration, forgiveness, and new life. The symbolic interpretation is a post-Reformation development, not an ancient one.</p></div>
+        </div>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection: Infant baptism is unbiblical</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>The New Testament always presents baptism following personal faith and repentance — an act of the believing individual. Infants cannot exercise faith, so they cannot validly receive baptism. The practice was a later corruption.</p><h4>Biblical Response</h4><p>Colossians 2:11–12 presents baptism as the fulfillment of circumcision — which was given to 8-day-old infants in the Old Covenant. If circumcision initiated infants into the covenant community of Israel, baptism as its New Covenant fulfillment should do the same. Additionally, household baptisms in Acts (16:15, 16:33, 18:8) likely included children. Jesus declared "of such is the kingdom of God" of children (Luke 18:16) and said "unless one is born of water and Spirit, he cannot enter the kingdom" (John 3:5) — universal language including children.</p><h4>Historical Response</h4><p>Origen (c. AD 185–254) states explicitly: "The Church received from the apostles the tradition of giving baptism also to infants" (<em>Commentary on Romans</em>, V.9). This is Origen — the great biblical scholar — describing infant baptism as an apostolic tradition. This places infant baptism in the apostolic era, not as a later innovation.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4: CHRISMATION -->
+    <div class="sec" id="s4">
+      <div class="sec-hd" onclick="ts(this)"><h2><span class="num">IV.</span> Holy Chrismation</h2><span class="arr">▼</span></div>
+      <div class="sec-bd">
+        <div class="sac-badge">✦ Second Mystery — Seal of the Spirit</div>
+        <p>Holy Chrismation (from Greek <em>chrisma</em> — anointing) is the sacrament in which the newly baptized receives the personal gift of the Holy Spirit through anointing with consecrated oil (the Holy Chrism or Myron). It is the New Covenant fulfillment of the apostolic laying on of hands — conferring the Spirit's seal, confirming the grace of Baptism, and empowering the believer for Christian life and witness. In Oriental Orthodox practice, Chrismation is administered immediately after Baptism, sealing the triple immersion with the Spirit's presence.</p>
+        <h3>Biblical Foundations</h3>
+        <div class="sv-grid">
+          <div class="sv"><div class="ref">Acts 8:14–17</div><div class="txt">"Now when the apostles at Jerusalem heard that Samaria had received the word of God, they sent to them Peter and John, who came down and prayed for them that they might receive the Holy Spirit, for he had not yet fallen on any of them, but they had only been baptized…Then they laid their hands on them and they received the Holy Spirit."</div><div class="labels"><span class="ctx">Acts — apostolic practice</span><span class="prot">Special apostolic gift, not ongoing</span><span class="oo">Sacrament of the Spirit distinct from Baptism</span></div><div class="note"><strong>OO:</strong> The Samaritans had been validly baptized but had not yet received the Spirit — this establishes Chrismation as a distinct sacramental act from Baptism. The apostles specifically travel from Jerusalem to lay hands on the baptized — treating this as an essential completion of initiation. <strong>Analysis:</strong> The Protestant response that this was a unique apostolic gift to the Samaritan mission fails to explain why an equally unique laying-on-of-hands was needed for the Ephesians (Acts 19:6) and others. The pattern suggests a normative apostolic practice, not an exception.</div></div>
+          <div class="sv"><div class="ref">2 Corinthians 1:21–22</div><div class="txt">"And it is God who establishes us and you in Christ, and has anointed us, and who has also put his seal on us and given us his Spirit in our hearts as a guarantee."</div><div class="labels"><span class="ctx">Paul — anointing and sealing</span><span class="oo">Foundation of Chrismation theology</span></div><div class="note"><strong>OO:</strong> Paul uses three connected acts — "anointed," "sealed," "given the Spirit" — all applying to the same event of Christian initiation. This triad (anointing + seal + Spirit) directly corresponds to the rite of Chrismation. <strong>Analysis:</strong> The word "anointed" (<em>chrisas</em>) is the verb behind <em>chrisma</em>. Paul's language is the theological grounding for the sacrament of anointing with oil as the conferral of the Spirit's seal — not metaphorical but referencing a real sacramental event.</div></div>
+          <div class="sv"><div class="ref">Ephesians 1:13</div><div class="txt">"In him you also, when you heard the word of truth, the gospel of your salvation, and believed in him, were sealed with the promised Holy Spirit."</div><div class="labels"><span class="ctx">Pauline — sealed with Spirit</span><span class="oo">Seal of the Spirit at initiation</span></div><div class="note"><strong>OO:</strong> "Sealed with the promised Holy Spirit" is the apostolic description of what Chrismation effects — the Spirit's seal applied at Christian initiation. The "seal" (<em>sphragis</em>) is one of the most ancient names for Chrismation in patristic literature. <strong>Analysis:</strong> The sequence — hearing, believing, being sealed — matches the catechumenal pattern: instruction, baptism, Chrismation (sealing with the Spirit). Faith leads to sacramental sealing, not as an alternative to it.</div></div>
+          <div class="sv"><div class="ref">1 John 2:20, 27</div><div class="txt">"But you have been anointed by the Holy One, and you all have knowledge…But the anointing that you received from him abides in you."</div><div class="labels"><span class="ctx">Johannine — the anointing</span><span class="oo">Ongoing life of the Spirit through Chrismation</span></div><div class="note"><strong>OO:</strong> John refers to a specific past event — "the anointing you received" — that abides in the believers and gives them knowledge of truth. This is not merely metaphorical but refers to the real sacramental anointing of initiation. <strong>Analysis:</strong> The perfect tense "received" points to a definite past event, not a continuing subjective experience. John's community understood the anointing as a specific, datable event in their Christian initiation — precisely what Chrismation is.</div></div>
+        </div>
+        <h3>Patristic Evidence</h3>
+        <div class="fc">
+          <div class="fn">St. Cyril of Jerusalem (c. AD 313–386)</div><div class="fw">Mystagogical Catechesis, III — c. AD 350</div>
+          <div class="fq">"But beware of supposing this to be plain ointment. For as the Bread of the Eucharist, after the invocation of the Holy Ghost, is mere bread no longer, but the Body of Christ, so also this holy ointment is no more simple ointment, nor so to say common, after invocation, but it is Christ's gift of grace, and, by the advent of the Holy Ghost, is made fit to impart His Divine Nature."</div>
+          <div class="fsig"><strong>Significance:</strong> This is the clearest patristic description of the theology of Chrismation. Cyril explicitly parallels the Chrism with the Eucharist — both are transformed by the epiclesis (invocation of the Spirit) into genuine vehicles of divine grace. The Chrism is not mere oil but the gift of grace imparting the divine nature.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">Tertullian of Carthage (c. AD 155–240)</div><div class="fw">On Baptism, Chapter 7 — c. AD 200</div>
+          <div class="fq">"After that, when we have issued from the font, we are thoroughly anointed with a blessed unction — a practice derived from the old discipline, wherein on entering the priesthood, men were wont to be anointed with oil from a horn…Thus, too, our flesh undergoes the action of baptism in water: the spirit is cleansed in God, and the flesh is anointed."</div>
+          <div class="fsig"><strong>Significance:</strong> Tertullian, at the end of the 2nd century, describes post-baptismal anointing as a universal and ancient practice. He traces its roots to the Old Testament anointing of priests and kings — connecting Chrismation to the royal and priestly dignity bestowed on all the baptized.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Hippolytus of Rome (c. AD 170–235)</div><div class="fw">Apostolic Tradition, 21 — c. AD 215</div>
+          <div class="fq">"And then the bishop shall anoint the one who has been baptized with the holy oil, saying: 'I anoint you with holy oil in God the Father Almighty and Christ Jesus and the Holy Spirit.'" <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> The Apostolic Tradition (attributed to Hippolytus) provides one of the earliest liturgical descriptions of post-baptismal anointing. The trinitarian formula and the episcopal administration confirm that Chrismation was understood as a distinct sacramental act requiring the proper minister and form.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Ephrem the Syrian (c. AD 306–373)</div><div class="fw">Hymns on Virginity, 7 — c. AD 360</div>
+          <div class="fq">"In Baptism is Christ's death; in oil and the laying on of hands, His resurrection." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Ephrem's poetic theology connects the two initiatory sacraments to the two aspects of the Paschal Mystery: Baptism = death with Christ; Chrismation = resurrection with Christ. This Syriac theological tradition, independent of the Greek tradition, confirms the universality of sacramental initiation in the early Oriental Christianity.</div>
+        </div>
+        <h3>Protestant Objections and Responses</h3>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection: Confirmation/Chrismation is a man-made addition</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>The New Testament does not command a specific rite of "Chrismation" separate from baptism. The laying on of hands in Acts was a unique apostolic gift, not an ongoing sacrament. Post-baptismal anointing is a later ecclesiastical addition without biblical mandate.</p><h4>Response</h4><p>Acts 8:14–17 and 19:1–6 show a consistent apostolic pattern of laying on hands after baptism to convey the Spirit. Paul's language of "anointed," "sealed," and "given the Spirit" (2 Cor 1:21–22) points to a specific initiation event beyond baptism itself. Tertullian (c. 200 AD) and Hippolytus (c. 215 AD) describe post-baptismal anointing as universal ancient practice. Origen states that the gift of the Holy Spirit is given after baptism through the bishop's hand-laying. This is not a late addition but an apostolic practice attested from the earliest Christian documents.</p></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- S5: EUCHARIST -->
+    <div class="sec" id="s5">
+      <div class="sec-hd" onclick="ts(this)"><h2><span class="num">V.</span> The Holy Eucharist</h2><span class="arr">▼</span></div>
+      <div class="sec-bd">
+        <div class="sac-badge">✦ Third Mystery — Center of the Christian Life</div>
+        <p>The Holy Eucharist (from Greek <em>eucharistia</em> — thanksgiving) is the central Mystery of the Christian life — the sacrament in which bread and wine are truly transformed into the Body and Blood of our Lord Jesus Christ through the prayer of the Church and the descent of the Holy Spirit (the <em>epiclesis</em>). The Eucharist is not a mere memorial of a past event but the living presence of the Risen Christ — his Body and Blood truly given to the faithful for their sanctification, theosis, and eternal life.</p>
+        <div class="ib"><strong>Oriental Orthodox Eucharistic Theology:</strong> The OO affirm a real, genuine transformation of the bread and wine — not a philosophical transubstantiation in the scholastic sense, but a real and mysterious change effected by the Holy Spirit in response to the Church's prayer. The Eucharist is the sacrifice of Christ made present — the one eternal sacrifice of Calvary offered continuously in time through the liturgical act.</div>
+        <h3>Biblical Foundations</h3>
+        <div class="sv-grid">
+          <div class="sv"><div class="ref">John 6:51–58</div><div class="txt">"I am the living bread that came down from heaven. If anyone eats of this bread, he will live forever. And the bread that I will give for the life of the world is my flesh… Whoever feeds on my flesh and drinks my blood has eternal life, and I will raise him up on the last day."</div><div class="labels"><span class="ctx">Bread of Life Discourse</span><span class="prot">Figurative / refers to faith</span><span class="oo">Eucharistic Real Presence</span></div><div class="note"><strong>Protestant:</strong> Verse 63 ("the flesh profits nothing") shows Jesus meant spiritual/figurative eating — faith in his teaching, not physical consumption. <strong>OO:</strong> When Jesus's disciples say "This is a hard saying" (v.60) and many leave (v.66), Jesus does not correct a misunderstanding — suggesting they understood him literally, and he intended literalness. The Greek <em>trōgō</em> (v.54, 56, 57, 58 — "gnaw/chew") is an explicitly physical eating word, not used metaphorically in Greek literature. The Eucharistic context is confirmed by every early Father. <strong>Analysis:</strong> The shift from <em>esthiō</em> (general eat) to <em>trōgō</em> (physically chew) in verse 54 is a deliberate intensification. The departure of disciples (not just confusion) suggests Jesus's hearers understood a literal claim — one they found offensive. Jesus's refusal to clarify it as symbolic is the strongest argument for the literal reading.</div></div>
+          <div class="sv"><div class="ref">Matthew 26:26–28</div><div class="txt">"Now as they were eating, Jesus took bread, and after blessing it broke it and gave it to the disciples, and said, 'Take, eat; this is my body.' And he took a cup, and when he had given thanks he gave it to them, saying, 'Drink of it, all of you, for this is my blood of the covenant, which is poured out for many for the forgiveness of sins.'"</div><div class="labels"><span class="ctx">Institution narrative</span><span class="prot">"Is" means represents / symbolizes</span><span class="oo">"Is" = identity statement</span></div><div class="note"><strong>Protestant:</strong> "This is my body" means "this represents/symbolizes my body" — Aramaic idiom for metaphorical identity. <strong>OO:</strong> The word <em>estin</em> (is) in Greek identity statements does not naturally mean "represents" without contextual markers. No early Christian writer read the Words of Institution as merely symbolic — not one, for 1,500 years. The symbolic reading originates with Zwingli (1484–1531). <strong>Analysis:</strong> The consistent patristic reading of the institution narrative as real presence across East and West, Greek and Latin, for fifteen centuries constitutes overwhelming historical evidence for the literal interpretation.</div></div>
+          <div class="sv"><div class="ref">1 Corinthians 10:16–17</div><div class="txt">"The cup of blessing that we bless, is it not a participation in the blood of Christ? The bread that we break, is it not a participation in the body of Christ? Because there is one bread, we who are many are one body, for we all partake of the one bread."</div><div class="labels"><span class="ctx">Pauline Eucharistic theology</span><span class="oo">Real participation/communion</span></div><div class="note"><strong>OO:</strong> <em>Koinōnia</em> (participation/communion) is a strong word — real sharing in, not merely commemoration of. Paul says the cup is a real participation in Christ's blood. The unity of the Church flows from the real, common partaking of the one Body of Christ. <strong>Analysis:</strong> The parallel Paul draws with pagan idol sacrifices (v.20–21) requires a real body/blood to be present — one cannot be "sharing in demons" merely symbolically at a pagan feast. The logic requires that both the Christian Eucharist and the pagan sacrifice involve a genuine real presence of a supernatural being.</div></div>
+          <div class="sv"><div class="ref">1 Corinthians 11:27–29</div><div class="txt">"Whoever, therefore, eats the bread or drinks the cup of the Lord in an unworthy manner will be guilty concerning the body and blood of the Lord… For anyone who eats and drinks without discerning the body eats and drinks judgment on himself."</div><div class="labels"><span class="ctx">Eucharistic unworthiness</span><span class="oo">Real Body and Blood — real guilt</span></div><div class="note"><strong>OO:</strong> One cannot be "guilty of the body and blood of the Lord" by treating a symbol disrespectfully. The judgment incurred for not "discerning the body" requires that the body is truly present to be discerned or not discerned. Paul treats the Eucharist with deadly seriousness. <strong>Analysis:</strong> Paul connects improper Eucharistic reception with actual physical illness and death in the Corinthian community (v.30). This extraordinary consequence makes no sense if the elements are merely symbolic — the judgment requires a real sacred presence being profaned.</div></div>
+          <div class="sv"><div class="ref">Luke 24:30–35</div><div class="txt">"When he was at table with them, he took the bread and blessed and broke it and gave it to them. And their eyes were opened, and they recognized him."</div><div class="labels"><span class="ctx">Emmaus Road</span><span class="oo">Recognition in the breaking of bread</span></div><div class="note"><strong>OO:</strong> The Emmaus disciples recognized the Risen Christ "in the breaking of bread" — the New Testament's most common phrase for the Eucharist (Acts 2:42, 20:7). The Eucharist is the place where the Risen Christ makes himself known — a theology of real presence in the liturgical act. <strong>Analysis:</strong> Luke's careful repetition of Eucharistic language (took, blessed, broke, gave) mirrors the institution narrative (22:19) and the feeding miracles — establishing the Eucharist as the context of resurrection encounter. Christ is still recognizably present in the breaking of bread.</div></div>
+        </div>
+        <h3>Patristic Evidence</h3>
+        <div class="fc">
+          <div class="fn">St. Ignatius of Antioch (c. AD 35–108)</div><div class="fw">Letter to the Smyrnaeans, Chapter 7 — c. AD 107</div>
+          <div class="fq">"They abstain from the Eucharist and from prayer, because they confess not the Eucharist to be the flesh of our Savior Jesus Christ, which suffered for our sins, and which the Father, of His goodness, raised up again."</div>
+          <div class="fsig"><strong>Significance:</strong> Ignatius — a disciple of the Apostle John, writing within living memory of the apostles — explicitly states that the Eucharist IS the flesh of Christ. He uses this as a test of orthodoxy: those who deny real presence refuse the Eucharist. This is the earliest post-apostolic witness to Eucharistic real presence, and it is unambiguous.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Justin Martyr (c. AD 100–165)</div><div class="fw">First Apology, Chapter 66 — c. AD 155</div>
+          <div class="fq">"For not as common bread and common drink do we receive these; but in like manner as Jesus Christ our Savior, having been made flesh by the Word of God, had both flesh and blood for our salvation, so likewise have we been taught that the food which is blessed by the prayer of His word, and from which our blood and flesh by transmutation are nourished, is the flesh and blood of that Jesus who was made flesh."</div>
+          <div class="fsig"><strong>Significance:</strong> Justin explicitly states that the Eucharistic food is NOT common bread and drink but the flesh and blood of Jesus. He uses the Incarnation as the theological model: as the Word became flesh, so the bread becomes the flesh of the Word. This is written in the mid-2nd century — not the medieval period — as an explanation to pagans of what Christians believe.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Irenaeus of Lyon (c. AD 130–202)</div><div class="fw">Against Heresies, IV.18.5 — c. AD 180</div>
+          <div class="fq">"For as the bread, which is produced from the earth, when it receives the invocation of God, is no longer common bread, but the Eucharist, consisting of two realities, earthly and heavenly; so also our bodies, when they receive the Eucharist, are no longer corruptible, having the hope of the resurrection to eternity."</div>
+          <div class="fsig"><strong>Significance:</strong> Irenaeus describes the Eucharist as "two realities" — earthly bread and heavenly body — brought together by the invocation (<em>epiclesis</em>). This is precisely the Oriental Orthodox epicletic theology of the Eucharist: the Holy Spirit transforms the earthly elements into heavenly realities. Irenaeus also connects Eucharist to resurrection — the same link made in John 6:54.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Cyril of Jerusalem (c. AD 313–386)</div><div class="fw">Mystagogical Catechesis, IV.1–3 — c. AD 350</div>
+          <div class="fq">"The bread and the wine of the Eucharist before the holy invocation of the adorable Trinity were simple bread and wine, while after the invocation the bread becomes the Body of Christ, and the wine the Blood of Christ."</div>
+          <div class="fsig"><strong>Significance:</strong> Cyril's statement is definitive: after the epiclesis, the bread IS the Body of Christ and the wine IS the Blood of Christ. He explicitly marks the change as occurring at the invocation of the Trinity — the Oriental Orthodox understanding of the moment of Eucharistic transformation. There is no ambiguity in Cyril's sacramental theology.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. John Chrysostom (c. AD 347–407)</div><div class="fw">Homilies on 1 Corinthians, 24.1 — c. AD 395</div>
+          <div class="fq">"What then? Do we not offer every day? We offer indeed, but making a recollection of His death, and there is one sacrifice, not many. How is it one, and not many? Because it was once offered, as that in the holy of holies. This is a figure of that, and that of this. For we always offer the same, not one sheep now and tomorrow another, but always the same thing: so that the sacrifice is one."</div>
+          <div class="fsig"><strong>Significance:</strong> Chrysostom articulates the Oriental Orthodox understanding of the Eucharist as a sacrifice — the one sacrifice of Christ made perpetually present in the liturgical act. This resolves the Protestant objection that a "repeated" Eucharistic sacrifice contradicts Hebrews 9–10: Chrysostom explains it is the one sacrifice offered continually, not a new or different sacrifice.</div>
+        </div>
+        <h3>Protestant Objections</h3>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection: John 6 is figurative — "the flesh profits nothing"</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>Jesus himself clarified his Bread of Life discourse in verse 63: "The Spirit is the one who gives life; the flesh profits nothing. The words that I have spoken to you are spirit and life." This shows he meant spiritual/figurative eating, not literal flesh-eating.</p><h4>Response</h4><p>"The flesh profits nothing" refers to fallen, unaided human nature — the contrast is between Spirit-given life and self-generated fleshly religion, not between literal and figurative interpretation of the Eucharist. This reading is confirmed by John's consistent use of "flesh" (<em>sarx</em>) for fallen human nature (cf. John 1:13, 3:6, 8:15). If "the flesh profits nothing" meant "eating my flesh profits nothing," Jesus would have been contradicting himself — having just said "my flesh is true food" (v.55). The patristic tradition never read v.63 as a retraction of real presence. Cyril of Alexandria, commenting on this passage, explains that the flesh of Christ is life-giving precisely because it belongs to the divine Word — it is not ordinary flesh but the flesh of God.</p></div>
+        </div>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection: The Eucharist is a mere memorial (Zwinglian)</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>"Do this in remembrance of me" (1 Cor 11:24–25) establishes the Lord's Supper as a memorial meal — a commemoration of Christ's past sacrifice, not a re-presentation of it. Christ offered himself "once for all" (Hebrews 9:12) and a repeated sacrifice would undermine the finality of Calvary.</p><h4>Response</h4><p>The Greek word <em>anamnēsis</em> ("remembrance") does not mean a mere mental recollection. In the Old Testament liturgical context (Leviticus 24:7; Numbers 10:10), <em>zikkaron</em> (the Hebrew equivalent) refers to a memorial that makes the original event present and efficacious before God — not a passive memory. The Passover Seder is <em>zikkaron</em> — Israel re-lives the Exodus, not merely recalls it. The Eucharist as <em>anamnēsis</em> makes Christ's sacrifice present and efficacious, which is precisely how Chrysostom describes it. Furthermore, Hebrews 9–10's "once for all" refers to Christ not needing to die again — not to the liturgical offering of the one sacrifice. The difference between a new sacrifice (condemned) and the one eternal sacrifice made present (affirmed) is the patristic and Orthodox distinction.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S6: CONFESSION -->
+    <div class="sec" id="s6">
+      <div class="sec-hd" onclick="ts(this)"><h2><span class="num">VI.</span> Holy Confession (Repentance)</h2><span class="arr">▼</span></div>
+      <div class="sec-bd">
+        <div class="sac-badge">✦ Fourth Mystery — Healing of the Soul</div>
+        <p>The Mystery of Confession — also called Repentance (<em>metanoia</em>), Penance, or the Second Baptism — is the sacrament in which the penitent confesses sins to a priest, receives absolution in the name of Christ, and is restored to the full life of grace. It is not a human tribunal but a divine healing: the priest serves as a physician of souls and a witness to God's forgiveness, not as its source. The absolution is Christ's forgiveness, spoken through his minister.</p>
+        <h3>Biblical Foundations</h3>
+        <div class="sv-grid">
+          <div class="sv"><div class="ref">John 20:21–23</div><div class="txt">"Jesus said to them again, 'Peace be with you. As the Father has sent me, even so I am sending you.' And when he had said this, he breathed on them and said to them, 'Receive the Holy Spirit. If you forgive the sins of any, they are forgiven them; if you withhold forgiveness from any, it is withheld.'"</div><div class="labels"><span class="ctx">Resurrection appearance — priestly commission</span><span class="prot">Refers to preaching forgiveness</span><span class="oo">Real authority to forgive or retain sins</span></div><div class="note"><strong>Protestant:</strong> The authority given is the authority to proclaim the Gospel — declaring who is forgiven (those who believe) or retained (those who reject). <strong>OO:</strong> The juridical/priestly structure is unmistakable: "if you forgive…they are forgiven; if you retain…they are retained." This is a real, conditional authority — if the power were merely proclamatory, the "if you retain" clause would have no force (God forgives all believers regardless of what a preacher says). <strong>Analysis:</strong> The deliberate parallel with the sending of the Father — and the accompanying breath of the Spirit — places this commissioning on the same level as apostolic authority. The conditional structure requires genuine sacramental power, not merely declaratory preaching.</div></div>
+          <div class="sv"><div class="ref">Matthew 18:18</div><div class="txt">"Truly, I say to you, whatever you bind on earth shall be bound in heaven, and whatever you loose on earth shall be loosed in heaven."</div><div class="labels"><span class="ctx">Binding and loosing</span><span class="prot">Refers to church discipline, not individual absolution</span><span class="oo">Authority to forgive and retain sins</span></div><div class="note"><strong>OO:</strong> The rabbinic background of "binding and loosing" includes both judicial decisions (allowing/forbidding practices) and the forgiveness or retention of sins in the community. The context of Matthew 18 (church discipline, restoration of sinners) supports a real sacramental authority over sin-status within the covenant community. <strong>Analysis:</strong> The extraordinary statement that earth's decision is ratified in heaven requires more than merely declaratory authority. The heaven-earth correspondence implies that the Church's priestly action is genuinely effective — God is not a mere rubber-stamp on human proclamation.</div></div>
+          <div class="sv"><div class="ref">James 5:16</div><div class="txt">"Therefore, confess your sins to one another and pray for one another, that you may be healed. The prayer of a righteous person has great power as it is working."</div><div class="labels"><span class="ctx">Apostolic letter</span><span class="oo">Vocal confession of sins — commanded</span></div><div class="note"><strong>OO:</strong> James commands vocal, audible confession of sins — not merely mental acknowledgment before God. The connection with healing (physical and spiritual) reflects the early Church's understanding of Confession as a healing sacrament. <strong>Analysis:</strong> The context of James 5 — immediately before and after the anointing of the sick — places Confession within the sacramental framework. The instruction to confess to "one another" in a ministerial context (priests — v.14) reflects the sacramental practice, not merely mutual lay consolation.</div></div>
+          <div class="sv"><div class="ref">Matthew 16:19</div><div class="txt">"I will give you the keys of the kingdom of heaven, and whatever you bind on earth shall be bound in heaven, and whatever you loose on earth shall be loosed in heaven."</div><div class="labels"><span class="ctx">Keys of the Kingdom</span><span class="oo">Priestly authority over the Kingdom's access</span></div><div class="note"><strong>OO:</strong> The "keys" imagery conveys genuine authority over entry into the Kingdom — including the authority to restore those who have fallen from grace through post-baptismal sin. This is the foundation of the sacramental authority exercised in Confession. <strong>Analysis:</strong> Keys are instruments of access — they open what is closed. Given to Peter and the apostolic ministry, they authorize the Church to pronounce absolution (open) or excommunication (close) — with divine ratification.</div></div>
+        </div>
+        <h3>Patristic Evidence</h3>
+        <div class="fc">
+          <div class="fn">Tertullian of Carthage (c. AD 155–240)</div><div class="fw">On Repentance (De Paenitentia), Chapters 9–10 — c. AD 203</div>
+          <div class="fq">"If you draw back from making confession [of sins], consider in your heart what it means to have done evil. Oh how miserable you are if you are ashamed to confess! God wishes you to put away your sin; before Him you are not able to hide it. Why do you flee from the cure?" <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Tertullian's <em>De Paenitentia</em> is the earliest extended treatment of the sacrament of Confession. He describes the practice of <em>exomologesis</em> — public (or at least priestly) confession of sins as the means of restoration after post-baptismal sin. This demonstrates that the sacramental practice of Confession was universal in the early 3rd-century Church.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">Origen of Alexandria (c. AD 184–253)</div><div class="fw">Homilies on Leviticus, 2.4 — c. AD 240</div>
+          <div class="fq">"There is a seventh [way of forgiveness] though severe and laborious: the remission of sins through penance, when the sinner…does not shrink from declaring his sin to a priest of the Lord and from seeking medicine…'If any among you is sick, let him call the presbyters of the Church, and they shall pray over him…and the prayer of faith shall save the sick man, and if he have committed sins, they shall be forgiven him.'"</div>
+          <div class="fsig"><strong>Significance:</strong> Origen explicitly lists Confession to a priest as a means of forgiveness, quotes James 5 to support it, and describes it as a "medicine" dispensed through the priestly ministry. This is Origen — the greatest biblical scholar of the pre-Nicene period — describing the sacrament of Confession as an established practice of the Church.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Cyprian of Carthage (c. AD 200–258)</div><div class="fw">On the Lapsed (De Lapsis), Chapter 29 — c. AD 251</div>
+          <div class="fq">"Let each confess his sin while he is still in this world, while his confession can still be accepted, while satisfaction and remission given by the priests are still pleasing before God." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Cyprian writes during the Decian persecution, addressing Christians who had apostatized under pressure. His solution is sacramental Confession — explicit vocal confession of sin before a priest, with priestly absolution. This confirms the practice in the mid-3rd-century North African Church.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. John Chrysostom (c. AD 347–407)</div><div class="fw">Homilies on John, 86 — c. AD 391</div>
+          <div class="fq">"Priests have received a power which God has given neither to angels nor to archangels. It was said to them: 'Whatsoever you shall bind on earth shall be bound in heaven; and whatsoever you shall loose on earth shall be loosed in heaven.' Temporal rulers have indeed the power of binding; but they can only bind the body. Priests, in contrast, can bind with a bond that pertains to the soul itself and transcends the very heavens."</div>
+          <div class="fsig"><strong>Significance:</strong> Chrysostom's famous statement on priestly authority to bind and loose — directly connected to Matthew 18:18 and the sacrament of Confession — describes this authority as exceeding that of even angels. This is the unanimous patristic understanding: priestly absolution is a genuine, divinely-authorized act, not merely declaratory preaching.</div>
+        </div>
+        <h3>Protestant Objections</h3>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection: Only God can forgive sins</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>Mark 2:7 — "Who can forgive sins but God alone?" — establishes that forgiveness belongs exclusively to God. Priests claiming to forgive sins usurp a divine prerogative. Private confession to God (1 John 1:9) is sufficient.</p><h4>Response</h4><p>The Oriental Orthodox fully agree that only God forgives sins. The priest does not forgive as an independent agent but as the instrument of God's forgiveness — exactly as Jesus said: "If you forgive…they are forgiven" (John 20:23). The objection proves too much: it would equally eliminate the preacher who "declares" forgiveness, since only God actually forgives. The real question is how God chooses to mediate his forgiveness — and Jesus explicitly chose to do so through his ministers (John 20:21–23). This is consistent with the pattern throughout Scripture: God heals through physicians (Sirach 38:1–4), feeds through agriculture, and forgives through his ordained ministers.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S7: Holy Matrimony -->
+    <section class="sec" id="s7">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2>VII. Holy Matrimony — The Mystery of Sacred Union</h2><span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <div class="sac-badge">The Seventh Mystery</div>
+        <p>Holy Matrimony is the Mystery by which a man and woman are united in a lifelong covenant of love that mirrors the union of Christ and the Church. In the Oriental Orthodox tradition, marriage is not merely a civil or social contract but a sacred Mystery — a participation in divine love. The couple become one flesh not only physically but spiritually, and their union is sealed by God's blessing through the Church.</p>
+        <p>The rite involves crowning (stephanooma), exchange of rings, a common cup of wine, and the joining of hands before the priest. The crowns symbolize both the royal dignity of the couple and the martyric nature of Christian marriage — a calling to self-sacrificial love.</p>
+        <h3>Scriptural Foundations</h3>
+        <div class="sv-grid">
+          <div class="sv"><div class="ref">Genesis 2:24</div><div class="labels"><span class="oo">OO</span></div><div class="txt">"Therefore a man shall leave his father and his mother and hold fast to his wife, and they shall become one flesh."</div><div class="interp">The foundational institution of marriage as a divinely ordained "one flesh" union. Jesus himself quotes this verse in Matthew 19:5 to establish marriage's sacred indissolubility.</div></div>
+          <div class="sv"><div class="ref">Matthew 19:4–6</div><div class="labels"><span class="oo">OO</span></div><div class="txt">"What therefore God has joined together, let not man separate."</div><div class="interp">Christ's explicit teaching that God himself is the author of the marital union — "God has joined." This makes marriage not merely human but divine in origin and character, a Mystery in the truest sense.</div></div>
+          <div class="sv"><div class="ref">John 2:1–11</div><div class="labels"><span class="oo">OO</span></div><div class="txt">Jesus attends and blesses a wedding at Cana, performing his first miracle there.</div><div class="interp">Christ's presence at the wedding of Cana and his miraculous provision signifies his blessing upon Christian marriage. The Church Fathers universally interpret this as Christ hallowing and dignifying the institution of marriage.</div></div>
+          <div class="sv"><div class="ref">Ephesians 5:25–32</div><div class="labels"><span class="oo">OO</span></div><div class="txt">"Husbands, love your wives, as Christ loved the church and gave himself up for her… This mystery is profound, and I am saying that it refers to Christ and the church."</div><div class="interp">St. Paul explicitly calls marriage a <em>mysterion</em> — the very word for sacrament — and identifies it as an icon of Christ's union with the Church. This passage is the direct scriptural basis for marriage as a Mystery in the Oriental Orthodox tradition.</div></div>
+          <div class="sv"><div class="ref">1 Corinthians 7:38–39</div><div class="labels"><span class="oo">OO</span></div><div class="txt">"So then he who marries his betrothed does well… A wife is bound to her husband as long as he lives."</div><div class="interp">Paul affirms the goodness of marriage and its lifelong binding character "in the Lord," further reinforcing marriage as a sacred and permanent covenant under God's authority.</div></div>
+          <div class="sv"><div class="ref">Revelation 19:7–9</div><div class="labels"><span class="oo">OO</span></div><div class="txt">"Let us rejoice and exult and give him the glory, for the marriage of the Lamb has come, and his Bride has made herself ready."</div><div class="interp">The eschatological "Marriage of the Lamb" reveals that earthly Christian marriage is a foreshadowing and participation in the ultimate divine-human union. This is why marriage bears sacramental significance — it points toward and participates in the eternal union of Christ and his Church.</div></div>
+          <div class="sv"><div class="ref">Hebrews 13:4</div><div class="labels"><span class="ctx">CTX</span></div><div class="txt">"Let marriage be held in honor among all, and let the marriage bed be undefiled."</div><div class="interp">The apostolic injunction to honor marriage as intrinsically honorable — not merely tolerated but esteemed — reinforces its positive, sacred character as a divine institution.</div></div>
+          <div class="sv"><div class="ref">Proverbs 18:22</div><div class="labels"><span class="ctx">CTX</span></div><div class="txt">"He who finds a wife finds a good thing and obtains favor from the LORD."</div><div class="interp">The Old Testament wisdom tradition affirms marriage as a divine gift and blessing, laying the groundwork for the New Testament elevation of marriage to a Mystery.</div></div>
+        </div>
+        <h3>Witness of the Church Fathers</h3>
+        <div class="fc">
+          <div class="fn">St. Ignatius of Antioch (c. AD 35–107)</div><div class="fw">Letter to Polycarp, Chapter 5 — c. AD 107</div>
+          <div class="fq">"It becomes both men and women who marry, to form their union with the approval of the bishop, that their marriage may be according to God, and not after their own lust."</div>
+          <div class="fsig"><strong>Significance:</strong> Ignatius — writing within a decade of the Apostle John's death — specifies that Christian marriage must be performed with the bishop's approval, establishing marriage as an ecclesiastical act requiring Church blessing, not a purely private or civil affair. This is the earliest known post-apostolic witness to the Church's oversight of Christian marriage.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">Tertullian (c. AD 155–220)</div><div class="fw">To His Wife, Book II, Chapter 9 — c. AD 200</div>
+          <div class="fq">"How shall we ever be able adequately to describe the happiness of that marriage which the Church arranges, the Sacrifice strengthens, upon which the blessing sets a seal, at which angels are present as witnesses, and to which the Father gives His consent?" <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Tertullian describes Christian marriage as arranged by the Church, strengthened by the Eucharistic sacrifice, and sealed by blessing — with the Father's consent and angelic witnesses. This is a fully sacramental understanding of marriage in the late 2nd/early 3rd century, across both East and West.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. John Chrysostom (c. AD 347–407)</div><div class="fw">Homily 20 on Ephesians 5 — c. AD 390</div>
+          <div class="fq">"Consider how great is the mystery of marriage. God made woman from the man's side, not from his feet… He gave her to him as a helper, and set her beside him as an equal in honor. And Paul calls this a great mystery, saying it refers to Christ and the Church." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Chrysostom's extended commentary on Ephesians 5 explains how marriage is a mystical icon of the Christ-Church relationship. His homilies on marriage represent the fullest patristic treatment of Christian matrimony as a sacred Mystery in the Eastern tradition.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Clement of Alexandria (c. AD 150–215)</div><div class="fw">Stromata (Miscellanies), Book III — c. AD 198</div>
+          <div class="fq">"Marriage is a holy state. The God who created man from the beginning made him male and female, and blessed them, saying 'Be fruitful and multiply.' Therefore marriage is not to be disparaged but honored, and the one who enters it lawfully is not sinning but doing a holy thing." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Clement defends the holiness of marriage against Gnostic groups who despised it as fleshly and inferior to celibacy. His defense grounds marriage's sanctity in creation — "the God who made us male and female" — and explicitly calls it a "holy state," language consistent with sacramental theology.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Gregory of Nyssa (c. AD 335–395)</div><div class="fw">On Virginity, Chapter 3 — c. AD 371</div>
+          <div class="fq">"Marriage, too, has received the blessing of God and is not to be excluded from the gifts bestowed by Him. It is one path; virginity is another. Both lead to God when walked faithfully." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Gregory — writing a treatise on virginity — nevertheless explicitly affirms marriage as "a gift from God" and a legitimate path to God. This balanced view characterizes Orthodox anthropology: marriage is holy, not merely tolerated, even if monasticism is considered the angelic life. Marriage is a "gift bestowed by Him" — a sacramental reality.</div>
+        </div>
+        <h3>Protestant Objections</h3>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection: Marriage is not a sacrament — it's a civil institution</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>Marriage predates Christianity, exists across all cultures, and has no institution by Christ with a physical element. Paul says the unmarried can devote themselves to God more fully (1 Cor 7:32–35). The Reformers (Luther, Calvin) rejected marriage as a sacrament.</p><h4>Response</h4><p>The key error here is importing a Latin/Western definition of "sacrament" (instituted by Christ, with defined matter and form) and using it to evaluate Eastern theology. The Oriental Orthodox never defined sacraments in this Scholastic way. Marriage is a mysterion because St. Paul explicitly calls it that in Ephesians 5:32 — and connects it directly to Christ and the Church. Christ blessed and sanctified marriage by his presence at Cana. The Church's blessing does not merely validate a civil contract but transforms the union into a participation in the Christ-Church mystery. As for Paul's preference for celibacy in 1 Cor 7, he immediately adds: "if you do marry, you have not sinned" (v.28) and calls the celibate life an exceptional gift, not the universal norm.</p></div>
+        </div>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection: Ephesians 5:32 is about Christ and the Church, not a sacrament</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>Paul uses marriage as an analogy to explain Christ's love for the Church — he is not saying marriage itself is a sacrament. The "mystery" (mysterion) refers to the spiritual truth about Christ and the Church, not to the rite of marriage.</p><h4>Response</h4><p>The Oriental Orthodox position is that the "mystery" applies to both simultaneously — and this is exactly the point. Earthly marriage is a mysterion precisely because it participates in and iconically represents the Christ-Church mystery. The two levels are inseparable: Paul says "I am saying that it refers to Christ and the Church" precisely to show that marriage is not merely a human institution but bears divine meaning. That is the definition of a sacramental sign in Eastern theology: a visible, created reality that genuinely participates in and reveals an invisible, divine reality. Marriage is a Mystery because of this participation, not despite it.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Holy Orders -->
+    <section class="sec" id="s8">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2>VIII. Holy Orders — The Mystery of Apostolic Ministry</h2><span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <div class="sac-badge">The Sixth Mystery</div>
+        <p>Holy Orders is the Mystery by which men are consecrated and set apart for the threefold ministry of the Church: bishop (episcopos), priest (presbyteros), and deacon (diakonos). Through the laying on of hands and prayer, the Holy Spirit descends upon the ordained, configuring them to Christ the High Priest and conferring the grace necessary for their ministry.</p>
+        <p>In the Oriental Orthodox tradition, apostolic succession is not merely historical continuity but a living spiritual reality — the very grace of Christ's ministry transmitted through an unbroken chain of hands from the Apostles to the present day. Without valid Orders, the sacramental life of the Church cannot be fully maintained.</p>
+        <h3>Scriptural Foundations</h3>
+        <div class="sv-grid">
+          <div class="sv"><div class="ref">Acts 6:1–6</div><div class="labels"><span class="oo">OO</span></div><div class="txt">"And what they said pleased the whole gathering, and they chose Stephen, a man full of faith and of the Holy Spirit… These they set before the apostles, and they prayed and laid their hands on them."</div><div class="interp">The appointment of the first deacons through apostolic laying on of hands — the first recorded sacramental ordination in the New Testament. The gesture of hand-laying, coupled with prayer, is the precise form of Holy Orders still practiced in the Oriental Orthodox Church today.</div></div>
+          <div class="sv"><div class="ref">1 Timothy 4:14</div><div class="labels"><span class="oo">OO</span></div><div class="txt">"Do not neglect the gift you have, which was given you by prophecy when the council of elders laid their hands on you."</div><div class="interp">Paul reminds Timothy that his ministry gift (charisma) was imparted through the laying on of hands. The Greek <em>charisma</em> here is a supernatural gift of grace — confirming that ordination is not merely a commissioning or recognition of existing gifts but the actual conferral of a new grace.</div></div>
+          <div class="sv"><div class="ref">2 Timothy 1:6</div><div class="labels"><span class="oo">OO</span></div><div class="txt">"For this reason I remind you to fan into flame the gift of God, which is in you through the laying on of my hands."</div><div class="interp">Paul says the gift of God is "in you" — an indwelling divine grace transmitted through the apostolic gesture. This cannot be reduced to a mere symbol; a symbol does not place anything "in" a person. The grace of ordination is a real, resident gift that can be stirred up and exercised.</div></div>
+          <div class="sv"><div class="ref">Acts 14:23</div><div class="labels"><span class="oo">OO</span></div><div class="txt">"And when they had appointed elders for them in every church, with prayer and fasting they committed them to the Lord in whom they had believed."</div><div class="interp">Paul and Barnabas appoint (Greek: <em>cheirotonēsantes</em> — "ordaining by stretching out the hand") elders in every church they plant. This universal apostolic practice of structured ordained ministry is the foundation of the Oriental Orthodox episcopate and presbyterate.</div></div>
+          <div class="sv"><div class="ref">John 20:21–23</div><div class="labels"><span class="oo">OO</span></div><div class="txt">"As the Father has sent me, even so I am sending you… Receive the Holy Spirit. If you forgive the sins of any, they are forgiven them."</div><div class="interp">Christ's breath-giving and commissioning of the Apostles is the original institution of the ordained ministry. The pattern — sent as Christ was sent, empowered by the Spirit, authoritative over sin — describes not a generic "priesthood of all believers" but a specific, Spirit-empowered apostolic office transmitted through succession.</div></div>
+          <div class="sv"><div class="ref">Hebrews 5:4</div><div class="labels"><span class="ctx">CTX</span></div><div class="txt">"And no one takes this honor for himself, but only when called by God, just as Aaron was."</div><div class="interp">The high priesthood is not self-appointed — it requires divine call and legitimate appointment. The Oriental Orthodox theology of Holy Orders reflects this exactly: ordination by the bishop is the visible sign of the divine call, maintaining the pattern established in both Testaments.</div></div>
+          <div class="sv"><div class="ref">Titus 1:5</div><div class="labels"><span class="ctx">CTX</span></div><div class="txt">"This is why I left you in Crete, so that you might put what remained into order, and appoint elders in every town as I directed you."</div><div class="interp">Paul's instruction to Titus to appoint (ordain) elders throughout Crete demonstrates the apostolic mandate to establish ordained leadership in every local church — a mandate that continues through apostolic succession in the Oriental Orthodox episcopate.</div></div>
+          <div class="sv"><div class="ref">1 Peter 2:9</div><div class="labels"><span class="prot">PROT</span></div><div class="txt">"But you are a chosen race, a royal priesthood, a holy nation, a people for his own possession."</div><div class="interp">Protestants cite this as the "priesthood of all believers," arguing against a distinct ordained priesthood. The Oriental Orthodox affirm the universal royal priesthood — but note that Peter is quoting Exodus 19:6, where Israel had both a universal priesthood and a distinct Levitical/Aaronic priesthood. The two are complementary, not mutually exclusive. The ordained priesthood serves and enables the universal priesthood.</div></div>
+        </div>
+        <h3>Witness of the Church Fathers</h3>
+        <div class="fc">
+          <div class="fn">St. Clement of Rome (c. AD 35–99)</div><div class="fw">First Letter to the Corinthians (1 Clement), Chapters 40–44 — c. AD 96</div>
+          <div class="fq">"Our apostles also knew, through our Lord Jesus Christ, that there would be strife on account of the office of the episcopate. For this reason, therefore, inasmuch as they had obtained a perfect fore-knowledge of this, they appointed those already mentioned, and afterwards gave instructions, that when these should fall asleep, other approved men should succeed them in their ministry."</div>
+          <div class="fsig"><strong>Significance:</strong> Writing within the lifetimes of apostolic eyewitnesses, Clement of Rome explicitly describes apostolic succession — the apostles appointing successors, who would in turn appoint further successors. This is not a later ecclesiastical development but a practice Clement attributes to apostolic foresight and institution. This is the earliest extant non-canonical account of apostolic succession.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Ignatius of Antioch (c. AD 35–107)</div><div class="fw">Letter to the Smyrnaeans, Chapter 8 — c. AD 107</div>
+          <div class="fq">"Wherever the bishop appears, there let the multitude also be; even as wherever Jesus Christ is, there is the Catholic Church. It is not lawful to baptize or give communion without the consent of the bishop."</div>
+          <div class="fsig"><strong>Significance:</strong> Ignatius — writing from prison en route to martyrdom — establishes the bishop as the indispensable center of the sacramental life of the Church. Baptism and Eucharist require episcopal oversight. This is the earliest explicit statement of episcopal sacramental authority outside the New Testament itself.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Irenaeus of Lyons (c. AD 130–202)</div><div class="fw">Against Heresies, Book III, Chapter 3 — c. AD 180</div>
+          <div class="fq">"It is within the power of all, therefore, in every Church, who may wish to see the truth, to contemplate clearly the tradition of the apostles manifested throughout the whole world; and we are in a position to reckon up those who were by the apostles instituted bishops in the Churches, and to demonstrate the succession of these men to our own times."</div>
+          <div class="fsig"><strong>Significance:</strong> Irenaeus provides explicit lists of episcopal succession in Rome and other sees, arguing that apostolic truth can be verified by apostolic succession. He then gives the famous unbroken succession from Peter to Linus to Anacletus to Clement, etc. This establishes that the 2nd-century Church universally held apostolic succession as essential to authentic Christianity.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Cyprian of Carthage (c. AD 200–258)</div><div class="fw">Epistle 66 (To Florentius Puppianus) — c. AD 254</div>
+          <div class="fq">"The bishop is in the Church, and the Church is in the bishop; and if anyone is not with the bishop, he is not in the Church." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Cyprian's famous dictum captures the Oriental Orthodox ecclesiology perfectly: the bishop is not merely an administrator but the sacramental focus of the local Church. Without valid episcopal Orders, there is no Church — because there is no Eucharist, no Baptism, no authoritative ministry. This is why apostolic succession is not optional but constitutive of the Church's very being.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. John Chrysostom (c. AD 347–407)</div><div class="fw">On the Priesthood (De Sacerdotio), Book III — c. AD 390</div>
+          <div class="fq">"The work of the priesthood is done on earth, but it is ranked among heavenly ordinances. And this is only right, for it was neither man, nor angel, nor archangel, nor any other created power, but the Paraclete himself who established this ministry, and who still, even yet, forces men to take it on."</div>
+          <div class="fsig"><strong>Significance:</strong> Chrysostom's treatise On the Priesthood is the masterwork of Eastern theology on ordained ministry. He insists that the priesthood is a heavenly ordinance established by the Holy Spirit himself — not a human institution or social convention. This completely rules out the Protestant view that ordination is merely a human recognition of gifts.</div>
+        </div>
+        <h3>Protestant Objections</h3>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection: All believers are priests — there is no distinct ordained priesthood in the New Testament</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>1 Peter 2:9 establishes a "royal priesthood" of all believers, and the book of Hebrews declares Christ the only High Priest (Heb 4:14–15). There is no "second priesthood" in the New Testament — the Levitical system was abolished by Christ.</p><h4>Response</h4><p>The Oriental Orthodox affirm both truths. The universal royal priesthood of all believers is celebrated and taught. Christ alone is the eternal High Priest after the order of Melchizedek. But neither truth abolishes the distinct ordained ministry. In Israel, the universal "kingdom of priests" (Exod 19:6) coexisted with the Levitical priesthood — and the two were not in competition. Similarly, in the New Covenant, the ordained presbyter-bishop does not compete with Christ's high priesthood but participates in it — acting in persona Christi at the altar. The epistle to the Hebrews abolishes the Levitical sacrificial system (the repeated animal sacrifices) but does not abolish the concept of a priestly ministry; rather, it elevates it in Christ. The ordained priest does not offer a new sacrifice but makes present the one unrepeatable sacrifice of Christ — which is why the Eucharist is a "living memorial."</p></div>
+        </div>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection: Apostolic succession is a later Catholic/Orthodox invention</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>The concept of bishops and apostolic succession developed late in Church history as an organizational convenience or power structure, not as a New Testament institution. Early churches were egalitarian communities with no fixed hierarchy.</p><h4>Response</h4><p>This claim cannot survive contact with the primary sources. By AD 96, Clement of Rome describes apostolic succession in detail (1 Clement 44). By AD 107, Ignatius of Antioch writes seven letters, all presupposing a three-tiered ministry (bishop, presbyters, deacons) as established and universal. By AD 180, Irenaeus provides explicit succession lists for multiple churches. This is not "late" — these are the earliest post-canonical writers we have. Furthermore, Paul himself gives instructions for ordaining elders in every city (Titus 1:5), warns against hasty ordination (1 Tim 5:22), and describes the grace given through apostolic hand-laying (2 Tim 1:6). The New Testament itself presupposes the ordained ministry and its transmission.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: Holy Unction -->
+    <section class="sec" id="s9">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2>IX. Holy Unction — The Mystery of Healing and Wholeness</h2><span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <div class="sac-badge">The Fifth Mystery</div>
+        <p>Holy Unction (Euchelaion — "Oil of Prayer") is the Mystery by which the sick are anointed with blessed oil by a priest, with prayer for healing of body and soul, and for the forgiveness of sins. Far from being limited to the dying (the "Last Rites" of the Western tradition), the Oriental Orthodox practice of Holy Unction is for any person seeking healing — physical, spiritual, or both. In the Coptic and Ethiopian traditions it is offered to the entire congregation on specific occasions as a communal blessing.</p>
+        <p>The dominical authority for this Mystery is James 5:14–15 — one of the most explicit sacramental texts in the New Testament — combined with the apostolic practice recorded in Mark 6:13 and the healing ministry of Jesus throughout the Gospels.</p>
+        <h3>Scriptural Foundations</h3>
+        <div class="sv-grid">
+          <div class="sv"><div class="ref">James 5:14–15</div><div class="labels"><span class="oo">OO</span></div><div class="txt">"Is anyone among you sick? Let him call for the elders of the church, and let them pray over him, anointing him with oil in the name of the Lord. And the prayer of faith will save the one who is sick, and the Lord will raise him up. And if he has committed sins, he will be forgiven."</div><div class="interp">The most explicit New Testament institution of Holy Unction: elders (plural, ordained), anointing with oil, prayer of faith, healing, and forgiveness of sins. This passage contains every element of the sacrament as practiced today: the material (oil), the minister (church elders), the action (anointing), the invocation (in the name of the Lord), and the twofold effect (healing and forgiveness). This is not a general instruction about healing prayer but a specific apostolic ordinance.</div></div>
+          <div class="sv"><div class="ref">Mark 6:12–13</div><div class="labels"><span class="oo">OO</span></div><div class="txt">"So they went out and proclaimed that people should repent. And they cast out many demons and anointed with oil many who were sick and healed them."</div><div class="interp">The Twelve Apostles, commissioned by Jesus, anoint the sick with oil as a central act of their ministry. This is the apostolic precedent — set during Jesus' own earthly ministry — for the sacramental use of oil in healing. The practice did not begin after Pentecost; it was already apostolic from the earthly ministry of Jesus.</div></div>
+          <div class="sv"><div class="ref">Isaiah 61:1–3</div><div class="labels"><span class="ctx">CTX</span></div><div class="txt">"The Spirit of the Lord GOD is upon me, because the LORD has anointed me… to grant to those who mourn in Zion… the oil of gladness instead of mourning."</div><div class="interp">The Messianic prophecy that Jesus quotes in his Nazareth manifesto (Luke 4:18) includes anointing as a central act of his mission. Christ, the Anointed One (Messiah/Christos), brings the oil of healing and gladness to replace mourning and brokenness — fulfilled sacramentally in Holy Unction.</div></div>
+          <div class="sv"><div class="ref">Luke 10:34</div><div class="labels"><span class="ctx">CTX</span></div><div class="txt">The Good Samaritan "went to him and bound up his wounds, pouring on oil and wine."</div><div class="interp">The Church Fathers frequently interpret the Good Samaritan parable allegorically: Christ is the Samaritan who pours oil (Holy Unction) and wine (the Eucharist) on wounded humanity. This typological reading reinforces the sacramental understanding of oil as a healing gift of divine grace.</div></div>
+          <div class="sv"><div class="ref">Matthew 25:36</div><div class="labels"><span class="ctx">CTX</span></div><div class="txt">"I was sick and you visited me."</div><div class="interp">Christ identifies himself with the sick — and the Christian ministry to the sick is a ministry to Christ himself. Holy Unction is the Church's sacramental expression of this ministry: the healing touch of Christ extended through his ordained ministers.</div></div>
+          <div class="sv"><div class="ref">Exodus 30:22–25</div><div class="labels"><span class="ctx">CTX</span></div><div class="txt">"Take the finest spices… and make of these a sacred anointing oil… It shall be a holy anointing oil."</div><div class="interp">The Old Testament institution of sacred anointing oil for the consecration of priests and tabernacle furnishings establishes the typological foundation for New Testament sacramental anointing. The Holy Spirit works through material realities — this is the consistent theology of both Testaments.</div></div>
+          <div class="sv"><div class="ref">Psalm 23:5</div><div class="labels"><span class="ctx">CTX</span></div><div class="txt">"You anoint my head with oil; my cup overflows."</div><div class="interp">The Psalmist's experience of divine anointing as the mark of God's care and provision prefigures the New Covenant sacramental anointing. The shepherd-God who anoints the head points forward to the Great Shepherd who anoints through his Church.</div></div>
+        </div>
+        <h3>Witness of the Church Fathers</h3>
+        <div class="fc">
+          <div class="fn">Origen of Alexandria (c. AD 184–253)</div><div class="fw">Homilies on Leviticus, Homily 2 — c. AD 240</div>
+          <div class="fq">"There is still a seventh kind of forgiveness, even a hard and laborious one: when we wash our couch with our tears… and by the remission of sins through the anointing of the sick, according to what the Apostle James says." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Origen lists Holy Unction alongside the other means of forgiveness in the Church — confirming that anointing the sick with prayer for forgiveness was a recognized ecclesiastical practice in Alexandria by the mid-3rd century, and citing James 5 as its apostolic authority. The forgiveness dimension of Holy Unction is explicit here.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">Pope Innocent I (c. AD 401–417)</div><div class="fw">Letter to Decentius, Bishop of Gubbio — AD 416</div>
+          <div class="fq">"There is no doubt that this text [James 5:14] is to be received or understood of the faithful who are sick; it can be received of those sick people who are able to be anointed with the holy oil of chrism… the bishop should be believed capable of preparing the chrism."</div>
+          <div class="fsig"><strong>Significance:</strong> This 5th-century papal letter — addressing a bishop's question about which church practices are universally binding — treats James 5:14–15 as the apostolic institution of a sacramental anointing prepared by the bishop. The universality of the practice is presumed; Pope Innocent's only concern is clarifying its proper administration. This evidence from the Western church confirms the universal patristic understanding.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. John Chrysostom (c. AD 347–407)</div><div class="fw">Homilies on Matthew, Homily 32 — c. AD 390</div>
+          <div class="fq">"Do you not know that the laying on of hands and the anointing of the sick… are powerful means by which the Holy Spirit works healing in the body and soul of the faithful?" <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Chrysostom speaks of anointing the sick as a regular ministry of the Church through which the Holy Spirit works. His pairing of laying on of hands with anointing confirms the sacramental, Spirit-filled character of the rite — not a mere symbolic gesture but a genuine vehicle of divine healing grace.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">St. Cyril of Alexandria (c. AD 376–444)</div><div class="fw">Commentary on the Gospel of John — c. AD 425</div>
+          <div class="fq">"The unction with holy oil is one of the gifts of the Church… Through it the Holy Spirit is given to the faithful for their healing and sanctification. As the Apostle says: 'Is anyone sick among you?'" <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Cyril of Alexandria — the great Christological theologian and patriarch who presided at the Council of Ephesus — affirms holy oil as a gift of the Church administered for healing and sanctification, citing James 5 as its apostolic basis. This confirms the Oriental Orthodox tradition's continuity with Alexandrian patristic theology.</div>
+        </div>
+        <div class="fc">
+          <div class="fn">The Apostolic Constitutions — c. AD 375–380</div><div class="fw">Book VIII, Chapter 29</div>
+          <div class="fq">"O Lord God, the God of spirits and of all flesh… Sanctify this oil, as Thou didst sanctify the tabernacle of the congregation, the holy altar, and the ark of the covenant… and make it effectual for sanctification and for the healing of bodies and souls." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> The Apostolic Constitutions — a 4th-century compilation of earlier liturgical and disciplinary traditions from Syria — contains a prayer for the blessing of oil for the sick. This prayer explicitly connects the healing oil to the Old Testament typology of the tabernacle, while invoking its dual purpose of bodily and spiritual healing. It reflects universal Eastern liturgical practice by the late 4th century.</div>
+        </div>
+        <h3>Protestant Objections</h3>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection: James 5 refers only to miraculous healing gifts, not a permanent sacrament</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>The healing described in James 5 was a miraculous charismatic gift of the apostolic age, like the gifts described in 1 Corinthians 12. Once the apostolic period ended, miraculous healing gifts ceased (cessationism). Therefore James 5 does not authorize a permanent sacrament for the entire Church age.</p><h4>Response</h4><p>Cessationism — the doctrine that miraculous gifts ended with the apostolic age — is itself a post-Reformation theological construct with no support in the pre-Reformation Church. The fathers from Irenaeus to Augustine all describe miraculous healings continuing in the Church. Moreover, James 5 does not appeal to any special charismatic gift; it instructs the sick to call for the elders (presbyteroi — the ordinary ordained leaders of the congregation, not charismatic healers) to anoint and pray. This is an instruction for the Church's ordinary pastoral ministry to the sick — not a description of extraordinary miracles. The consistent patristic witness from Origen (AD 240) to Pope Innocent I (AD 416) treats James 5 as the apostolic warrant for an ongoing ecclesial practice. The burden of proof falls on those who would restrict what James universally commands.</p></div>
+        </div>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection: The oil is simply medicinal — this is not sacramental language</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>Oil was a common ancient medicine (cf. Luke 10:34). James 5 may simply be advising sick Christians to use available medical treatments while praying — not instituting a sacrament. The healing is attributed to "the prayer of faith," not to the oil itself.</p><h4>Response</h4><p>If the oil were merely medicinal, James would not specify "the elders of the church" as the administrators — any neighbor could apply medicine. The specific requirement for ordained elders, acting "in the name of the Lord," combined with the promise of forgiveness of sins (which medicine cannot accomplish), establishes this as a sacramental act. You are correct that "the prayer of faith will save" — the Oriental Orthodox Church fully agrees that the oil is efficacious through faith and prayer, not through any mechanical or magical property of the oil itself. This is true of all sacraments: the water of Baptism saves through faith and the invocation of the Trinity; the bread and wine of the Eucharist become Christ's Body and Blood through the epiclesis. The material element does not work independently of faith and prayer — but it is genuinely the vehicle of grace, not merely a visual aid.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S10: Early Church -->
+    <section class="sec" id="s10">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2>X. The Seven Mysteries in the Early Church</h2><span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The Seven Mysteries were not invented at the Council of Florence (AD 1439) or by medieval Scholastic theology. They are attested in the writings of the earliest post-apostolic Church, in apostolic church orders, in liturgical texts, and in the witness of martyrs and apologists. What the later Church formalized into numbered lists, the early Church practiced as the living sacramental rhythm of Christian life.</p>
+        <p>The following timeline traces the sacramental witness from the apostolic generation through the 5th century — demonstrating that the Seven Mysteries are not a late development but the original and universal practice of the Church.</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">c. AD 50–100</div>
+            <div class="tl-content">
+              <strong>The New Testament Age</strong>
+              <p>Paul's epistles presuppose Baptism (Rom 6:3–4), Eucharist (1 Cor 11:23–29), Chrismation/Spirit-anointing (2 Cor 1:21–22), Confession (Jas 5:16), Holy Orders (1 Tim 4:14, 2 Tim 1:6), Matrimony (Eph 5:32), and Anointing (Jas 5:14–15). All seven sacraments are present in embryonic form in the New Testament itself.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">c. AD 96</div>
+            <div class="tl-content">
+              <strong>1 Clement — Apostolic Succession and Ordered Ministry</strong>
+              <p>Clement of Rome's letter to Corinth (1 Clement) defends the apostolically appointed episcopal and presbyteral ministry, describing the Eucharistic offering (leitourgia) and warning that schism from the ordained ministers is a grave sin. Apostolic succession and the Eucharist are treated as constitutive of the Church — not optional innovations.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">c. AD 107</div>
+            <div class="tl-content">
+              <strong>Ignatius of Antioch — Bishop, Eucharist, Sacramental Unity</strong>
+              <p>Seven letters written en route to martyrdom. Ignatius insists: Eucharist celebrated only by the bishop or his delegate; Baptism and Eucharist require episcopal consent; marriage contracted with the bishop's blessing. "There is one Flesh of our Lord Jesus Christ, and one cup in the unity of His blood; one altar; as there is one bishop." (Letter to the Philadelphians, ch. 4)</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">c. AD 155–165</div>
+            <div class="tl-content">
+              <strong>Justin Martyr — First Apology: Baptism and Eucharist Described</strong>
+              <p>Chapters 61–67 of Justin's First Apology give the earliest non-biblical description of the Christian sacramental rites. He describes Baptism as a "new birth" and "illumination," and the Eucharist as the actual "flesh and blood of Jesus" — not a symbol. "This food is called among us Εὐχαριστία [Eucharist]… we do not receive these as common bread and common drink." (1 Apol. 66)</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">c. AD 180</div>
+            <div class="tl-content">
+              <strong>Irenaeus of Lyons — Against Heresies: Incarnation and Sacraments</strong>
+              <p>Irenaeus defends the Eucharist, Baptism, and apostolic succession against the Gnostics. He argues that matter itself is sanctified in the sacraments — the bread and wine "no longer common bread… but the Eucharist." He provides the first explicit succession list from Peter to his own day, defending the Church against the docetic and dualist heresies that denied the reality of incarnation and sacrament.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">c. AD 215</div>
+            <div class="tl-content">
+              <strong>The Apostolic Tradition (Hippolytus) — Full Sacramental Ritual</strong>
+              <p>The Apostolic Tradition attributed to Hippolytus of Rome preserves the rites of Baptism (with triple immersion and anointing), Chrismation (post-baptismal anointing by the bishop), Eucharist (with an explicit prayer of consecration), and Ordination (with full laying-on-of-hands rites for bishops, priests, and deacons). This document represents the sacramental practice of the Roman church ca. AD 215 — or reflects earlier traditions it records.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">c. AD 240</div>
+            <div class="tl-content">
+              <strong>Origen — Confession, Baptism, and Seven Modes of Forgiveness</strong>
+              <p>Origen lists seven means by which God forgives sins in the Church, including Baptism, the Eucharist, and Confession before a priest (citing Jas 5). His homilies on Leviticus discuss the priestly ministry of forgiveness in detail, defending it from the Old Testament priestly typology. Origen's witness confirms all seven sacraments as active practices in the mid-3rd-century Egyptian church.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">c. AD 250–258</div>
+            <div class="tl-content">
+              <strong>St. Cyprian of Carthage — Eucharist, Baptism, Penance, Orders</strong>
+              <p>Cyprian's extensive correspondence addresses the rebaptism controversy (the validity of schismatic baptism), the Eucharistic sacrifice and its necessity, the episcopal ministry as constitutive of the Church, and the Confessional process for those who had apostatized under the Decian persecution. "He can no longer have God for his Father, who has not the Church for his mother." (On the Unity of the Church, ch. 6)</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">c. AD 375–380</div>
+            <div class="tl-content">
+              <strong>St. Basil the Great &amp; St. Gregory of Nazianzus — All Seven in Context</strong>
+              <p>The Cappadocian Fathers write extensively on the sacramental life. Basil's liturgy (still in use in Oriental Orthodox churches) contains full prayers for Baptism, Chrismation, and the Eucharist. Gregory preaches on Baptism as illumination and new birth, on the Eucharist as true body and blood, and on the priestly office as a terrifying and holy responsibility.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">c. AD 390–407</div>
+            <div class="tl-content">
+              <strong>St. John Chrysostom — The Golden-Mouthed Sacramental Theologian</strong>
+              <p>Chrysostom's homilies provide the richest patristic sacramental theology. He writes treatises on the priesthood (On the Priesthood), detailed commentaries on Paul's Eucharistic passages (1 Corinthians), instructions for the newly baptized (Baptismal Instructions), and pastoral guidance on Confession, marriage, and the anointing of the sick. His work represents the full flowering of Antiochian/Eastern sacramental theology.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11: Protestant Objections -->
+    <section class="sec" id="s11">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2>XI. Common Protestant Objections — A Comprehensive Response</h2><span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The Protestant Reformation raised important questions about sacramental theology. Many objections stem from legitimate concerns about abuse and corruption in medieval Western Christianity. The Oriental Orthodox tradition, which was never part of Western Christendom and had its own councils, theology, and spirituality, offers responses rooted in pre-Reformation and pre-Scholastic patristic consensus.</p>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection 1: Sacraments add works to faith — salvation is by grace alone through faith alone</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>The Reformation doctrine of <em>sola fide</em> (faith alone) means that grace is received by faith, not through physical rites. Adding baptism, eucharist, or any other sacrament as a means of grace makes salvation dependent on human work and undermines the sufficiency of Christ's atoning work.</p><h4>Response</h4><p>The Oriental Orthodox Church strongly affirms that salvation is entirely by God's grace — not earned or deserved by human merit. The sacraments are themselves acts of grace — God's gifts to us, not our work for God. When a child is baptized, the child does nothing; God acts. When the priest pronounces absolution, it is Christ forgiving through his minister. The question is not whether we add works to faith, but whether God chooses to bestow his grace through physical means — and the answer from Scripture and the Fathers is consistently yes: through water (Jn 3:5), through bread and wine (Jn 6:53), through oil (Jas 5:14–15), through laying on of hands (2 Tim 1:6). The sacraments are not human "works" in the Pauline sense (Gal 2:16) — Paul's condemnation of "works of the law" refers to the Mosaic ritual system, not to Baptism or Eucharist. Indeed, Paul commands Baptism (Acts 22:16), the Eucharist (1 Cor 11:24–25), and ordained ministry (Tit 1:5) as divine imperatives. A truly grace-centered theology recognizes that God freely chooses the means by which he gives his grace — and he has chosen the sacraments.</p></div>
+        </div>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection 2: Jesus instituted only Baptism and the Lord's Supper — the other five are human inventions</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>Only two "sacraments" (or "ordinances") have explicit dominical institution: Baptism (Matt 28:19) and the Lord's Supper (Matt 26:26–28). The other five lack a direct "Do this in remembrance of me" command from Jesus and therefore have no sacramental authority.</p><h4>Response</h4><p>This objection applies a criteria derived from the two Protestant sacraments and uses it to disqualify everything else — a circular argument. If the criterion is "explicit dominical institution," then Confirmation (Chrismation) is instituted by the promise of John 14:16–17 and the actual practice of Acts 8:14–17; Confession is instituted in John 20:23; Holy Orders in John 20:21 and Matt 16:19; Holy Unction in Mark 6:13 and Jas 5:14–15; and Matrimony in Matt 19:4–6 and Eph 5:32. Furthermore, the New Testament nowhere provides a list of exactly two sacraments — this enumeration is itself a post-biblical theological tradition (the Protestant one). The Oriental Orthodox tradition does not number the Mysteries as a theological exercise but celebrates them as seven aspects of the single Mystery of Christ's indwelling in his Body the Church.</p></div>
+        </div>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection 3: Sacramental grace is "ex opere operato" — magical and mechanical</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>The Catholic doctrine that sacraments convey grace by the mere performance of the rite (<em>ex opere operato</em>) — regardless of the faith or disposition of the recipient — is pagan magic dressed in Christian language. Authentic Christian spirituality is relational and personal, not mechanical.</p><h4>Response</h4><p>The Oriental Orthodox tradition never accepted the Scholastic Latin category of <em>ex opere operato</em> — this is a Western theological construct that arose in medieval debates the Eastern churches were not part of. Eastern sacramental theology has always emphasized the synergy of divine grace and human faith. The Eucharist, for example, is received "unto salvation" or "unto judgment" (1 Cor 11:29) depending on the disposition of the recipient. Baptism requires faith — which is why catechesis precedes adult baptism, and why sponsors profess faith for infants and undertake to raise them in the faith. The sacraments do not work magically but through the Holy Spirit responding to the Church's faith-filled prayer (epiclesis). To reduce sacramental theology to "magic" is to misrepresent it; to acknowledge that God acts through physical means is simply incarnational theology taken seriously.</p></div>
+        </div>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection 4: The "real presence" in the Eucharist is a medieval invention, not apostolic teaching</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p>The "real presence" doctrine — that the bread and wine literally become the body and blood of Christ — was formalized at the Fourth Lateran Council (AD 1215) with the term "transubstantiation." This is medieval Roman Catholic theology, not original Christianity. Early Christians understood the Supper symbolically.</p><h4>Response</h4><p>The real presence of Christ in the Eucharist is one of the most thoroughly attested doctrines in all of patristic literature — long predating the 13th-century Catholic Scholastic terminology of "transubstantiation." Justin Martyr (AD 155): "This food is called among us Eucharist… not as common bread and common drink do we receive these." Ignatius of Antioch (AD 107): Docetists "abstain from the Eucharist and from prayer, because they confess not the Eucharist to be the flesh of our Savior Jesus Christ." Irenaeus of Lyons (AD 180): The bread and cup "no longer common bread… but the Eucharist." Cyril of Jerusalem (AD 350): "Do not, therefore, regard the Bread and the Wine as simply that; for they are… the Body and Blood of Christ." The "symbolic" interpretation of the Eucharist has no patristic support whatsoever before the 9th century (Ratramnus). The Oriental Orthodox real presence — understood as genuine but not explained in Aristotelian categories — is the original and universal teaching.</p></div>
+        </div>
+        <div class="obj">
+          <div class="obj-hd" onclick="tobj(this)"><h3>Objection 5: The Oriental Orthodox are adding tradition to Scripture — Scripture alone is sufficient</h3><span class="arr">▼</span></div>
+          <div class="obj-bd"><h4>The Claim</h4><p><em>Sola Scriptura</em> — Scripture alone as the supreme and sufficient authority for doctrine and practice — means that any tradition not explicitly taught in the Bible has no binding authority. The seven sacraments are a tradition of the Church, not a command of Scripture.</p><h4>Response</h4><p><em>Sola Scriptura</em> is itself a post-biblical tradition — it appears nowhere in the Bible as a doctrine. The Bible consistently speaks of Scripture and tradition together: "Stand firm and hold to the traditions that you were taught by us, either by our spoken word or by our letter" (2 Thess 2:15). "What you have heard from me in the presence of many witnesses entrust to faithful men, who will be able to teach others also" (2 Tim 2:2). Furthermore, the Bible that Protestants accept as their supreme authority was itself defined by the Church — the councils and fathers who determined the canon were the same bishops and theologians who practiced and defended the seven sacraments. You cannot accept the canon on the Church's authority and then reject the Church's sacramental tradition on the grounds that it exceeds Scripture. Finally, each of the seven sacraments has explicit scriptural warrant (as demonstrated throughout this site). The Oriental Orthodox tradition appeals to Scripture, to the Church Fathers, to the Ecumenical Councils, and to the living Holy Spirit in the Church — not as competing authorities but as the single apostolic Tradition in its full dimensions.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S12: Sacraments and Salvation -->
+    <section class="sec" id="s12">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2>XII. The Sacraments and Salvation — Grace, Synergy, and Theosis</h2><span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The Oriental Orthodox understanding of how the sacraments relate to salvation flows from a fundamentally different anthropology and soteriology than the Western (whether Catholic or Protestant) models. The Eastern tradition does not frame salvation primarily as a legal transaction — a guilty defendant declared righteous by a judge — but as a healing and transformative participation in the divine nature (<em>theosis</em>).</p>
+        <h3>Theosis: The Goal of the Christian Life</h3>
+        <p>St. Athanasius of Alexandria (c. AD 296–373) stated the Eastern soteriological principle memorably: "God became man so that man might become god" (De Incarnatione, ch. 54). This is not pantheism — the Creator-creature distinction is never abolished. Rather, theosis is the progressive partaking of God's uncreated energies (grace), by which the human person is healed, transformed, and brought into ever-deepening union with God — while remaining fully human.</p>
+        <p>The sacraments are the primary means by which this theosis is initiated, sustained, nourished, restored, and completed:</p>
+        <ul style="margin:1rem 0;padding-left:1.5rem;color:var(--tx);">
+          <li style="margin-bottom:0.5rem;"><strong>Baptism</strong> — initiation into theosis: death to the old Adam and new birth in Christ (Rom 6:3–5; Jn 3:5). The foundation of the Christian life.</li>
+          <li style="margin-bottom:0.5rem;"><strong>Chrismation</strong> — sealing for theosis: the gift of the Holy Spirit as the agent of transformation, the one who leads into all truth and conforms us to the image of Christ (2 Cor 1:21–22; Eph 1:13).</li>
+          <li style="margin-bottom:0.5rem;"><strong>Eucharist</strong> — nourishment for theosis: "Whoever feeds on my flesh and drinks my blood abides in me, and I in him" (Jn 6:56). The Eucharist is the ongoing food of divine union — the most immediate and intimate participation in Christ's divine-human nature available in this life.</li>
+          <li style="margin-bottom:0.5rem;"><strong>Confession</strong> — restoration in theosis: when sin ruptures or weakens the divine-human relationship, Confession heals the wound, restores communion, and renews the transformative journey.</li>
+          <li style="margin-bottom:0.5rem;"><strong>Holy Orders</strong> — instrument of theosis: the ordained ministry exists to administer the sacraments and thereby mediate theosis to the entire Body. The priest is not a spiritual celebrity but a servant of theosis.</li>
+          <li style="margin-bottom:0.5rem;"><strong>Holy Matrimony</strong> — domestic theosis: the family becomes a "little church" (<em>ekklesia kata oikon</em>) in which husband and wife assist each other's journey into divine union through sacrificial love — themselves becoming icons of the Christ-Church union.</li>
+          <li style="margin-bottom:0.5rem;"><strong>Holy Unction</strong> — healing of theosis: illness is not merely a physical problem but a disruption of the whole person; Unction addresses the body-soul unity, restoring the person to wholeness for continued theotic growth.</li>
+        </ul>
+        <h3>Synergy: Grace and Human Freedom</h3>
+        <p>The Oriental Orthodox tradition, rooted in the theology of Cyril of Alexandria and the Cappadocian Fathers, holds to a <em>synergistic</em> understanding of salvation. God does not save unwilling people; human beings are not passive recipients of irresistible grace. Rather, God's grace and human freedom cooperate — not as equals, but as the infinite God graciously working with and through finite human freedom.</p>
+        <p>St. Cyril of Alexandria expresses this beautifully in his <em>Commentary on John</em>: "The Holy Spirit does not force us, but moves us to will and to act." The sacraments are the contexts in which this synergy is most fully operative — God extends himself through the material elements and sacred actions; the believer receives with faith and cooperates with the grace given. This is why the sacraments require faith and why receiving them without faith or in a state of grave sin is dangerous (1 Cor 11:27–29).</p>
+        <h3>The Sacraments and the Final Resurrection</h3>
+        <p>For the Oriental Orthodox, the goal of theosis is not merely spiritual or psychological transformation in this life — it looks toward the bodily resurrection and the full eschatological union of God and creation. Because the Eucharist is the body and blood of the risen, glorified Christ, receiving it already participates in the resurrection. Ignatius of Antioch called the Eucharist "the medicine of immortality and the antidote to prevent us from dying" (<em>Letter to the Ephesians</em>, ch. 20). The sacraments are thus not merely legal declarations or memory exercises — they are genuine ontological participations in the eschatological reality of the risen Christ, received in foretaste now and to be received in fullness at the resurrection.</p>
+      </div>
+    </section>
+
+    <!-- S13: FAQ -->
+    <section class="sec" id="s13">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2>XIII. Frequently Asked Questions</h2><span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: Do the Oriental Orthodox have exactly seven sacraments, or more?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>The number "seven" is a theological convention rather than a dogmatic definition in Oriental Orthodoxy. The Coptic, Ethiopian, Syriac, and Armenian churches all recognize the seven great Mysteries (Baptism, Chrismation, Eucharist, Confession, Holy Orders, Matrimony, Holy Unction) as the primary sacramental actions. Some theologians also speak of monastic tonsure, the burial office, and the blessing of water as bearing sacramental character. The key theological point is not the number but the recognition that Christ acts through material means within his Body the Church — however many such acts there may be.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: Are Oriental Orthodox sacraments valid in God's eyes, or only Roman Catholic ones?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>The Oriental Orthodox churches (Coptic, Ethiopian, Syriac Orthodox, Armenian Apostolic, Malankara) have unbroken apostolic succession traceable to the original Apostles — the Coptic Church to St. Mark the Evangelist, the Ethiopian to St. Frumentius, the Syriac to St. Peter and St. Paul, the Armenian to St. Bartholomew and St. Thaddaeus. Their sacraments are universally recognized as valid by the Eastern Orthodox (Chalcedonian) churches and, in official Catholic theology, their Orders are considered valid (having not broken from Rome until AD 451). The question of "validity" is ultimately God's to decide — but by every historical and theological criterion, Oriental Orthodox sacraments stand on the most ancient and unbroken apostolic foundation.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: Must I receive all seven sacraments to be saved?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>The Oriental Orthodox do not teach that receiving all seven sacraments is a prerequisite for salvation. Baptism and the Eucharist are considered the foundational sacraments — necessary for full membership in Christ's Body. Chrismation follows directly from Baptism. Confession is available for those who sin after Baptism. Holy Orders, Matrimony, and Holy Unction are sacraments for specific states of life and specific needs — not every Christian will receive all three. What is required is sincere faith, repentance, and a life oriented toward Christ in his Church. The thief on the cross (Luke 23:43) received paradise without any of the seven — but he represents the exception in extremis, not the norm. The sacramental life of the Church is the normal, God-ordained path of Christian growth.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: What is the difference between the Oriental Orthodox and Eastern Orthodox (Byzantine) understanding of the sacraments?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>There is broad agreement between the Oriental Orthodox (Non-Chalcedonian) and Eastern Orthodox (Chalcedonian) traditions on all seven sacraments. Both traditions affirm the same seven Mysteries, the same understanding of real presence in the Eucharist, apostolic succession, baptismal regeneration, and theosis as the goal of Christian life. The primary historical separation is the Christological dispute at the Council of Chalcedon (AD 451), which the Oriental Orthodox rejected. However, modern theological dialogues (particularly the 1989 and 1990 Agreed Statements between representatives of both communions) have concluded that the Christological differences were largely terminological, not substantive, and that both traditions confess the same faith in Christ. Sacramentally, the two traditions are in practical agreement.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: What is the epiclesis and why is it important?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>The <em>epiclesis</em> (Greek: "calling down upon") is the prayer of invocation of the Holy Spirit over the Eucharistic gifts — the moment in the Divine Liturgy when the Church asks the Father to send the Holy Spirit to transform the bread and wine into the Body and Blood of Christ. This prayer is the theological heart of the Oriental Orthodox understanding of how the transformation occurs: not by a mechanical repetition of Christ's words of institution alone, but by the action of the Holy Spirit in response to the Church's faith-filled prayer. The epiclesis reflects the Trinitarian character of the Eucharist — the Father receives the offering of his Son, the Son is genuinely present, and the Holy Spirit is the agent of transformation. This pneumatological (Spirit-centered) emphasis distinguishes Eastern from Western sacramental theology, where the words of institution (consecratory formula) tend to receive greater emphasis.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: Can a non-Orthodox Christian receive the Eucharist in an Oriental Orthodox church?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>In most Oriental Orthodox churches, the Eucharist is reserved for baptized members of the church in good standing — this is called "closed communion" or "restricted communion." This practice reflects the patristic understanding that the Eucharist is the sacrament of ecclesial unity: to receive is to declare full visible communion with the Church. The Didache (c. AD 100) already specifies: "Let no one eat or drink of your Eucharist unless they have been baptized in the name of the Lord." This is not intended as exclusion but as theological integrity — receiving without being in full communion would be to make a false statement of unity. Many churches welcome all visitors to attend the Divine Liturgy, observe, and receive the blessed bread (antidoron/eulogia) that is distributed after the liturgy — which is not the Eucharist itself but a blessing for all.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: Why do the Oriental Orthodox baptize by triple immersion? Is sprinkling valid?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>Triple immersion — three full immersions in water in the name of the Father, Son, and Holy Spirit — is the normative baptismal practice in the Oriental Orthodox tradition, reflecting the ancient apostolic form described in the Didache (c. AD 100) and practiced universally in the patristic era. The three immersions signify death and burial with Christ (going under) and resurrection with Christ (rising up) — powerfully enacting the theology of Romans 6:3–5. Sprinkling (aspersion) and pouring (affusion) are allowed in cases of necessity (severe illness, imminent death), as the Didache itself acknowledges: "But if you have no running water, baptize into other water; and if you cannot do so in cold water, do so in warm. But if you have neither, pour out water three times upon the head." In ordinary circumstances, however, the Oriental Orthodox maintain triple immersion as the most complete and symbolically rich form.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: Is Confession mandatory before receiving the Eucharist?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>The Oriental Orthodox tradition encourages regular Confession as preparation for receiving the Eucharist, especially if one is aware of grave sin. St. Paul's warning in 1 Corinthians 11:27–29 — "Whoever eats the bread or drinks the cup of the Lord in an unworthy manner will be guilty concerning the body and blood of the Lord" — is taken with great seriousness. The precise discipline varies by tradition: Coptic and Ethiopian Christians typically fast (abstain from food, drink, and marital relations) from midnight before receiving communion, and regular Confession is strongly encouraged. The Syriac and Armenian traditions have similar disciplines. The underlying principle is that Eucharistic communion is the height of the sacramental life — approached with reverence, preparation, and repentance. Confession restores the communicant to full spiritual readiness to receive Christ.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: What happens if a priest has sinned — does this invalidate the sacraments he performs?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>No — the validity of a sacrament does not depend on the personal holiness of the minister. This was definitively answered in the Donatist controversy (4th–5th centuries), when a North African movement insisted that sacraments performed by traditor ("traitor") clergy — those who had handed over the Scriptures during the Diocletianic persecution — were invalid. St. Augustine and the universal Church rejected this: the sacrament is efficacious because of Christ's institution and the power of the Holy Spirit, not because of the minister's moral state. A sinful priest who celebrates the Eucharist with proper intention and form confects a valid Eucharist — though he receives it to his own judgment (1 Cor 11:29). The Oriental Orthodox affirm this Augustinian principle: "Christ baptizes, Christ absolves, Christ offers." The minister is an instrument; the agent is always Christ himself.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: Do Oriental Orthodox Christians believe in purgatory?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>No. The doctrine of purgatory — a specific place or state of post-mortem purifying punishment — is a Western (Latin Catholic) theological development not taught in the Oriental Orthodox tradition. The Oriental Orthodox affirm prayer for the dead, grounded in the Jewish practice of interceding for the deceased (2 Maccabees 12:39–46) and the patristic universal consensus on commemorating the departed. These prayers express the Church's hope in God's mercy for those who have died in faith, entrusting them to God's loving justice — but they do not presuppose a specific purgatorial process of temporal punishment. The general resurrection and judgment at the Last Day will complete what death has not yet resolved. The state of souls between death and resurrection is known to God alone; the Church prays in hope, not in calculation.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: How does the Coptic Church's practice of the sacraments differ from the Ethiopian Orthodox Church?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>The Coptic and Ethiopian Orthodox churches share the same theology of the seven sacraments, the same apostolic faith, and deep historical ties (the Ethiopian church was under the jurisdiction of the Coptic Patriarch until 1959, when it gained autocephaly). Practical differences include: the Ethiopian Orthodox Church is unique in maintaining certain Old Testament practices — observance of Saturday Sabbath alongside Sunday worship, dietary laws (similar to Jewish kashrut), and circumcision as a cultural (not salvific) practice. The Ethiopian canon of Scripture is the largest in Christendom (81 books). In terms of sacramental rites, both churches maintain triple immersion Baptism, post-baptismal Chrismation, the Divine Liturgy (the Liturgy of St. Basil and St. Cyril in Coptic; the Liturgy of the Apostles/Addis Ababa rite in Ethiopian), and the same understanding of all seven Mysteries.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: Why do Oriental Orthodox services seem so long and elaborate? Is this warranted by Scripture?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>The liturgical richness of the Oriental Orthodox Divine Liturgy reflects the patristic understanding that earthly worship is a participation in the heavenly liturgy described in Revelation 4–5 and Hebrews 12:22–24. The length and elaborateness are not decorative but theological: every gesture, chant, vestment, incense cloud, and procession communicates a dimension of the Christian mystery that words alone cannot convey. The human person worships with body and soul — hence prostrations, incense (Ps 141:2; Rev 8:3–4), candles (Jn 8:12), icons (the tradition of the incarnation), and elaborate vestments (Ex 28, priestly garments). Scripture itself depicts heavenly worship as elaborate, repeated, and sustained: "Day and night they never cease to say, 'Holy, holy, holy'" (Rev 4:8). The Oriental Orthodox liturgy is an attempt to participate in that heavenly reality while still on earth — a foretaste of the kingdom.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: Can women receive any of the seven sacraments? Are there deaconesses?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>Women fully receive all seven sacraments — Baptism, Chrismation, Eucharist, Confession, Matrimony, Holy Unction, and, in Holy Orders, women have historically served as deaconesses. The office of deaconess is attested in the New Testament (Romans 16:1 — Phoebe is called a <em>diakonos</em>), in the Didascalia Apostolorum (c. 3rd century), in the Apostolic Constitutions, and in Basil the Great's canonical letters. Deaconesses administered Baptism to adult women (for modesty reasons), assisted at the liturgy, and served as ministers to women in the congregation. The office declined in the medieval period but is being revived in several Oriental Orthodox churches. The ordained presbyterate and episcopate are reserved for men in all Oriental Orthodox traditions, understood as a theological reflection of Christ's own choice of male Apostles — not as a statement about the spiritual equality or dignity of women, which is fully affirmed.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: What is the "medicine of immortality" that Ignatius mentions?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>In his Letter to the Ephesians (chapter 20), St. Ignatius of Antioch (died c. AD 107) calls the Eucharist "the medicine of immortality, and the antidote to prevent us from dying, but which causes that we should live for ever in Jesus Christ." This is one of the most profound early patristic statements on the Eucharist's eschatological dimension. Ignatius is drawing on John 6:51 — "I am the living bread that came down from heaven. If anyone eats of this bread, he will live forever" — and applying it to the sacramental meal. The Eucharist is not merely a commemoration but a genuine participation in the risen, immortal body of Christ — and therefore a real antidote to spiritual and ultimately physical death. This phrase has shaped Oriental Orthodox Eucharistic theology ever since: the Eucharist is medicine, healing, life, and the foretaste of the resurrection.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: What does it mean that the Eucharist is a "sacrifice"? Wasn't Christ's sacrifice once for all?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>Christ's atoning sacrifice on Calvary is indeed once-for-all and unrepeatable (Heb 9:28; 10:12). The Oriental Orthodox fully affirm this. The Eucharist is not a re-sacrifice of Christ — as though Christ suffers repeatedly. Rather, the Eucharist is a <em>memorial sacrifice</em> (Greek: <em>anamnesis</em>) — a making-present of the single eternal sacrifice of Christ. In Hebrew theology, "memorial" (zikkaron) does not mean a mere mental remembering but an actual re-presentation that makes the past event effectively present to the worshipping community (cf. the Passover, which is not a commemoration of the Exodus but a participation in it). The Eucharistic sacrifice makes Christ's Calvary offering present to the Church here and now — so that the worshipping assembly truly stands at the foot of the cross and participates in the eternal oblation of the Son to the Father. This is why Malachi 1:11 — "In every place incense will be offered to my name, and a pure offering" — has been interpreted from Justin Martyr onward as a prophecy of the Eucharist.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: Are the Oriental Orthodox sacraments valid even without the filioque?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>The <em>filioque</em> ("and from the Son") is an addition to the Nicene Creed made by the Western Latin Church from the 6th century onward, eventually becoming a point of major controversy in the Great Schism of AD 1054. The Oriental Orthodox never added the filioque and maintain the original Nicene Creed: the Holy Spirit "proceeds from the Father." This is not a peripheral issue — it concerns the eternal relations within the Trinity. The Oriental Orthodox maintain the original Nicene-Constantinopolitan Creed (AD 381), which was agreed by all Christendom. The validity of the sacraments does not depend on the filioque controversy; the Oriental Orthodox epicletic prayer invokes the Holy Spirit who proceeds from the Father, in accordance with John 15:26 and the Nicene Creed, and this invocation is entirely orthodox and efficacious.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: Do the Oriental Orthodox teach that baptism is absolutely necessary for salvation?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>The Oriental Orthodox strongly affirm the necessity of Baptism, grounded in John 3:5 ("Unless one is born of water and the Spirit, he cannot enter the kingdom of God") and the universal apostolic practice. However, the tradition also recognizes what Augustine called "baptism of desire" and what the Eastern tradition understands as God's freedom to work outside the sacramental means he has appointed. Catechumens who die before baptism, martyrs who die for Christ before being baptized ("baptism of blood"), sincere seekers who die while genuinely seeking God — these are entrusted to God's mercy. The Church cannot define the limits of God's saving action, only the normal and appointed path. The consistent teaching is: the Church knows where God is; the Church does not know where God is not. Christians are called to receive Baptism; what God does with those who through no fault of their own could not is his gracious prerogative.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: What is the role of icons in the sacramental theology of the Oriental Orthodox?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>Icons are intimately connected to sacramental theology in the Oriental Orthodox tradition. The theological defense of icons, articulated definitively at the Second Council of Nicaea (AD 787) — accepted by the Eastern Orthodox but not explicitly by all Oriental Orthodox bodies — rests on the incarnation: because God truly became flesh in Jesus Christ, the invisible God has been made visible. To refuse to depict Christ is implicitly to deny the reality of the incarnation. This is the same theological principle underlying the sacraments: the material can bear and communicate the divine. Water, bread, wine, oil, and the human body are all capable of mediating God's grace — because the eternal Son took on a material human body. Icons and sacraments share the same theological grammar: matter sanctified and elevated to mediate the divine presence. The icon of Christ in the sanctuary and the Body of Christ on the altar are both expressions of the same incarnational faith.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: How should I prepare before receiving Holy Communion?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>The Oriental Orthodox tradition prescribes several disciplines for those preparing to receive the Eucharist: (1) <strong>Fasting:</strong> abstaining from food, drink (including water, in the strictest form), and marital relations from midnight before the liturgy — or at minimum from the morning of the service. (2) <strong>Confession:</strong> if one is conscious of grave sin, Confession should be made before receiving. At minimum, a sincere examination of conscience and contrition are required. (3) <strong>Prayer:</strong> preparatory prayers are traditionally read the evening before and the morning of the liturgy (various preparatory canons, the Akathist Hymn, etc.). (4) <strong>Attendance:</strong> in many traditions, one should attend the full Divine Liturgy (not arrive only for communion) to receive properly. (5) <strong>Disposition:</strong> approaching with humility, reverence, and genuine hunger for union with Christ. St. Paul's warning (1 Cor 11:27–29) is to be taken seriously: receiving unworthily is a grave matter. But perfection is not required — only sincerity, repentance, and faith.</p></div>
+        </div>
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)"><span>Q: Why do the Oriental Orthodox believe in infant baptism and infant communion?</span><span class="arr">▼</span></div>
+          <div class="fi-bd"><p>Infant Baptism is the universal practice of the pre-Reformation Church and is supported by the New Testament's household baptisms (Acts 16:15, 33; 1 Cor 1:16), by the analogy with Old Testament circumcision (Col 2:11–12), and by the explicit testimony of Origen (c. AD 185–254), who states that "the Church received from the Apostles the tradition of giving baptism also to the little children" (Commentary on Romans 5:9). Infant Communion — the practice of giving the Eucharist to baptized infants — is maintained in the Oriental Orthodox and Eastern Orthodox traditions, grounded in John 6:53 ("Unless you eat the flesh of the Son of Man and drink his blood, you have no life in you") and the principle that what is withheld from the infant is withheld from the member of Christ's Body. The infants receive a small amount of the consecrated wine on a spoon. This ancient and universal practice was abandoned in medieval Western Catholicism but maintained in the East — a further witness to the Oriental Orthodox tradition's conservatism and fidelity to apostolic practice.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S14: Sources -->
+    <section class="sec" id="s14">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2>XIV. Sources and Further Reading</h2><span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <div class="src-grid">
+          <div class="src-card">
+            <div class="src-cat">Holy Scripture</div>
+            <div class="src-item"><strong>The Holy Bible (ESV)</strong> — Crossway, 2001. All scriptural quotations unless otherwise noted.</div>
+            <div class="src-item"><strong>The Septuagint (LXX)</strong> — Brenton, Sir Lancelot C.L., tr. The Septuagint with Apocrypha. Samuel Bagster &amp; Sons, 1851.</div>
+            <div class="src-item"><strong>The Peshitta</strong> — Syriac New Testament, the ancient Syriac version used by the Syriac Orthodox Church.</div>
+          </div>
+          <div class="src-card">
+            <div class="src-cat">Apostolic &amp; Early Fathers</div>
+            <div class="src-item"><strong>The Didache</strong> (Teaching of the Twelve Apostles) — c. AD 60–100. In <em>Early Christian Writings</em>, trans. Maxwell Staniforth. Penguin Classics, 1968.</div>
+            <div class="src-item"><strong>Clement of Rome</strong> — 1 Clement. In <em>Ante-Nicene Fathers</em>, vol. 1. T&T Clark / Eerdmans, 1885.</div>
+            <div class="src-item"><strong>Ignatius of Antioch</strong> — Seven Letters. Trans. J.B. Lightfoot. In <em>Apostolic Fathers</em>. Baker, 1891.</div>
+            <div class="src-item"><strong>Justin Martyr</strong> — First and Second Apology. In <em>Ante-Nicene Fathers</em>, vol. 1.</div>
+            <div class="src-item"><strong>Irenaeus of Lyons</strong> — Against Heresies (Adversus Haereses). In <em>Ante-Nicene Fathers</em>, vol. 1.</div>
+            <div class="src-item"><strong>Tertullian</strong> — On Baptism; On Prayer; To His Wife. In <em>Ante-Nicene Fathers</em>, vol. 3.</div>
+            <div class="src-item"><strong>Origen of Alexandria</strong> — Homilies on Leviticus; Commentary on Romans. In <em>Ante-Nicene Fathers</em>, vol. 4.</div>
+          </div>
+          <div class="src-card">
+            <div class="src-cat">Nicene &amp; Post-Nicene Fathers</div>
+            <div class="src-item"><strong>Cyril of Jerusalem</strong> — Catechetical and Mystagogical Lectures. In <em>Nicene and Post-Nicene Fathers</em>, Series 2, vol. 7.</div>
+            <div class="src-item"><strong>Basil the Great</strong> — On the Holy Spirit; Liturgy of St. Basil. In <em>NPNF</em>, Series 2, vol. 8.</div>
+            <div class="src-item"><strong>Gregory of Nyssa</strong> — Great Catechism; On the Baptism of Christ. In <em>NPNF</em>, Series 2, vol. 5.</div>
+            <div class="src-item"><strong>John Chrysostom</strong> — Baptismal Instructions (trans. Paul Harkins, ACW 31); On the Priesthood; Homilies on 1 Corinthians; Homilies on John. In <em>NPNF</em>, Series 1, vols. 9–14.</div>
+            <div class="src-item"><strong>Cyril of Alexandria</strong> — Commentary on the Gospel of John; Commentary on Luke. In <em>NPNF</em>, Series 2, vol. 14; Library of Fathers.</div>
+            <div class="src-item"><strong>Cyprian of Carthage</strong> — On the Unity of the Church; On the Lapsed; Epistles. In <em>Ante-Nicene Fathers</em>, vol. 5.</div>
+            <div class="src-item"><strong>Augustine of Hippo</strong> — On Baptism, Against the Donatists; Homilies on John. In <em>NPNF</em>, Series 1, vol. 4, 7.</div>
+          </div>
+          <div class="src-card">
+            <div class="src-cat">Oriental Orthodox Theology</div>
+            <div class="src-item"><strong>Pope Shenouda III</strong> — <em>The Sacraments of the Church</em>. Coptic Orthodox Patriarchate, 1988.</div>
+            <div class="src-item"><strong>Fr. Tadros Malaty</strong> — <em>Introduction to the Coptic Orthodox Church</em>. St. George Coptic Orthodox Church, 1993.</div>
+            <div class="src-item"><strong>Metropolitan Bishoy of Damietta</strong> — Various papers on Oriental Orthodox sacramental theology, Pro Oriente Foundation dialogues.</div>
+            <div class="src-item"><strong>Yesehaq (Archbishop)</strong> — <em>The Ethiopian Tewahedo Church</em>. Vantage Press, 1989.</div>
+            <div class="src-item"><strong>Matta El-Meskeen (Matthew the Poor)</strong> — <em>Orthodox Prayer Life: The Interior Way</em>. St. Vladimir's Seminary Press, 2003.</div>
+            <div class="src-item"><strong>Rev. Dr. Alexander Schmemann</strong> — <em>For the Life of the World: Sacraments and Orthodoxy</em>. St. Vladimir's Seminary Press, 1963. (Eastern Orthodox perspective closely aligned with Oriental Orthodox theology)</div>
+          </div>
+          <div class="src-card">
+            <div class="src-cat">Liturgical Texts</div>
+            <div class="src-item"><strong>The Liturgy of St. Basil the Great</strong> — Coptic Orthodox version with commentary. Diocese of the Southern USA.</div>
+            <div class="src-item"><strong>The Liturgy of St. Gregory the Theologian</strong> — Coptic Orthodox Church.</div>
+            <div class="src-item"><strong>The Liturgy of St. Cyril (St. Mark)</strong> — Oldest surviving complete Eucharistic prayer, used in the Coptic Church.</div>
+            <div class="src-item"><strong>The Apostolic Tradition</strong> — Attributed to Hippolytus of Rome, c. AD 215. Trans. Gregory Dix and Henry Chadwick. SPCK, 1968.</div>
+            <div class="src-item"><strong>Apostolic Constitutions</strong> — c. AD 375–380. In <em>Ante-Nicene Fathers</em>, vol. 7.</div>
+            <div class="src-item"><strong>Didascalia Apostolorum</strong> — c. AD 230. Trans. R.H. Connolly. Oxford University Press, 1929.</div>
+          </div>
+          <div class="src-card">
+            <div class="src-cat">Academic &amp; Reference Works</div>
+            <div class="src-item"><strong>Cross, F.L. &amp; Livingstone, E.A.</strong> — <em>The Oxford Dictionary of the Christian Church</em>, 3rd ed. Oxford University Press, 2005.</div>
+            <div class="src-item"><strong>Ware, Timothy (Bishop Kallistos)</strong> — <em>The Orthodox Church</em>. Penguin, 1963 (revised 1993). (Eastern Orthodox — closely parallel to OO theology on sacraments)</div>
+            <div class="src-item"><strong>Fortescue, Adrian</strong> — <em>The Lesser Eastern Churches</em>. Catholic Truth Society, 1913.</div>
+            <div class="src-item"><strong>Brock, Sebastian</strong> — <em>The Luminous Eye: The Spiritual World Vision of Saint Ephrem the Syrian</em>. Cistercian Publications, 1992.</div>
+            <div class="src-item"><strong>Davis, Leo Donald, S.J.</strong> — <em>The First Seven Ecumenical Councils (325–787)</em>. Liturgical Press, 1990.</div>
+            <div class="src-item"><strong>Frend, W.H.C.</strong> — <em>The Rise of the Monophysite Movement</em>. Cambridge University Press, 1972.</div>
+          </div>
+        </div>
+        <p style="margin-top:2rem;color:var(--mu);font-style:italic;text-align:center;">All Church Father citations have been checked against primary sources where possible. Citations marked <strong style="color:#c0392b;">PARAPHRASE</strong> represent summaries of the author's thought rather than verbatim quotations and should be verified against the primary texts listed above before academic use.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Back to top -->
+  <button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script>
+    /* ── Toggle functions ── */
+    function ts(h){h.closest('.sec').classList.toggle('open')}
+    function tobj(h){h.closest('.obj').classList.toggle('open')}
+    function tf(h){h.closest('.fi').classList.toggle('open')}
+
+    /* ── Sidebar ── */
+    function toggleSidebar(){
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+    function closeMobile(){
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('show');
+    }
+
+    /* ── Active nav link tracking ── */
+    const secs=document.querySelectorAll('.sec[id]');
+    const navLinks=document.querySelectorAll('#sidenav a');
+    function updateNav(){
+      let cur='';
+      secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id;});
+      navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+    }
+    window.addEventListener('scroll',updateNav,{passive:true});
+
+    /* ── Progress bar ── */
+    window.addEventListener('scroll',()=>{
+      const st=document.documentElement.scrollTop;
+      const sh=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+      document.getElementById('progress-bar').style.width=(st/sh*100)+'%';
+    },{passive:true});
+
+    /* ── Back to top button ── */
+    window.addEventListener('scroll',()=>{
+      document.getElementById('btt').style.opacity=window.scrollY>400?'1':'0';
+    },{passive:true});
+
+    /* ── Search with highlight ── */
+    let searchActive=false;
+    let lastQuery='';
+    function doSearch(){
+      const q=document.getElementById('search-input').value.trim().toLowerCase();
+      if(q===lastQuery)return;
+      lastQuery=q;
+      clearHighlights();
+      if(!q){searchActive=false;return;}
+      searchActive=true;
+      const walker=document.createTreeWalker(document.getElementById('main-content'),NodeFilter.SHOW_TEXT,null,false);
+      const matches=[];
+      let node;
+      while((node=walker.nextNode())){
+        if(node.nodeValue.toLowerCase().includes(q))matches.push(node);
+      }
+      matches.forEach(n=>{
+        const idx=n.nodeValue.toLowerCase().indexOf(q);
+        const before=document.createTextNode(n.nodeValue.substring(0,idx));
+        const mark=document.createElement('mark');
+        mark.textContent=n.nodeValue.substring(idx,idx+q.length);
+        mark.style.cssText='background:#c9a84c;color:#0d0d0d;border-radius:2px;padding:0 2px;';
+        const after=document.createTextNode(n.nodeValue.substring(idx+q.length));
+        const frag=document.createDocumentFragment();
+        frag.appendChild(before);frag.appendChild(mark);frag.appendChild(after);
+        n.parentNode.replaceChild(frag,n);
+      });
+      const firstMark=document.querySelector('mark');
+      if(firstMark)firstMark.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    function clearHighlights(){
+      document.querySelectorAll('mark').forEach(m=>{
+        m.parentNode.replaceChild(document.createTextNode(m.textContent),m);
+      });
+    }
+    document.getElementById('search-input').addEventListener('keydown',e=>{
+      if(e.key==='Enter')doSearch();
+      if(e.key==='Escape'){document.getElementById('search-input').value='';lastQuery='';clearHighlights();}
+    });
+    document.getElementById('search-btn').addEventListener('click',doSearch);
+
+    /* ── Open first section by default ── */
+    const firstSec=document.querySelector('.sec');
+    if(firstSec)firstSec.classList.add('open');
+  </script>
+</body>
+</html>

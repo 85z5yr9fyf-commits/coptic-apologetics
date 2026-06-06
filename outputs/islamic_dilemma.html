@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE ISLAMIC DILEMMA — A Biblical and Historical Examination</title>
+<style>
+:root{--gold:#c9a84c;--gl:#e8c96a;--gd:#8a6a20;--bg:#0d0d0d;--bg2:#141414;--bg3:#1a1a1a;--bg4:#222;--tx:#e8e0d0;--mu:#a09880;--red:#8b2020;--br:#2a2a2a;--bg5:#3a2e10;--sidebar-w:270px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:Georgia,'Times New Roman',serif;line-height:1.75;min-height:100vh}
+a{color:var(--gold);text-decoration:none}a:hover{color:var(--gl)}
+/* SIDEBAR */
+#sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:var(--bg2);border-right:1px solid var(--br);overflow-y:auto;z-index:200;display:flex;flex-direction:column}
+#sidebar .sb-logo{padding:1.4rem 1.2rem 1rem;border-bottom:1px solid var(--br);text-align:center}
+#sidebar .sb-logo .si{font-size:1.6rem;color:var(--gold)}
+#sidebar .sb-logo .st{font-size:.8rem;letter-spacing:.15em;color:var(--mu);text-transform:uppercase;margin-top:.3rem}
+#sidebar nav{flex:1;padding:.8rem 0}
+#sidebar nav a{display:block;padding:.6rem 1.4rem;font-size:.82rem;color:var(--mu);border-left:3px solid transparent;transition:all .2s;letter-spacing:.03em}
+#sidebar nav a:hover{color:var(--tx);background:var(--bg3)}
+#sidebar nav a.active{color:var(--gold);border-left-color:var(--gold);background:var(--bg5)}
+#sidebar nav .nb{padding:.4rem 1.4rem .1rem;font-size:.65rem;letter-spacing:.12em;color:var(--gd);text-transform:uppercase;margin-top:.6rem}
+/* OVERLAY */
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:190}
+/* MAIN */
+#main{margin-left:var(--sidebar-w);min-height:100vh}
+/* TOP BAR */
+#topbar{position:sticky;top:0;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--br);padding:.6rem 1.4rem;display:flex;align-items:center;gap:.8rem;z-index:100}
+#menu-btn{background:none;border:1px solid var(--br);color:var(--mu);padding:.3rem .6rem;border-radius:4px;cursor:pointer;font-size:1rem;display:none}
+#search-wrap{flex:1;max-width:420px}
+#search{width:100%;background:var(--bg3);border:1px solid var(--br);color:var(--tx);padding:.45rem .8rem;border-radius:4px;font-size:.85rem;font-family:inherit}
+#search:focus{outline:none;border-color:var(--gold)}
+#search-info{font-size:.75rem;color:var(--mu);margin-left:.5rem}
+/* HEADER */
+header{text-align:center;padding:3.5rem 2rem 2.5rem;background:linear-gradient(to bottom,var(--bg2),var(--bg));border-bottom:1px solid var(--br);position:relative;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center top,rgba(201,168,76,.07) 0%,transparent 65%);pointer-events:none}
+.si{font-size:2rem;color:var(--gold);display:block;margin-bottom:.6rem}
+.st{font-size:2rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tx)}
+.st span{color:var(--gold)}
+.ss{font-size:.95rem;color:var(--mu);margin:.6rem 0 .8rem;letter-spacing:.05em;font-style:italic}
+.tg{font-size:.82rem;color:var(--gd);font-style:italic;margin-bottom:.8rem}
+.orn{color:var(--gold);letter-spacing:.6em;font-size:.9rem}
+/* SEARCH HIGHLIGHT */
+.hl{background:rgba(201,168,76,.35);border-radius:2px;padding:0 1px}
+/* CONTENT */
+.content{max-width:860px;margin:0 auto;padding:2rem 2rem 4rem}
+/* SECTION */
+.sec{background:var(--bg2);border:1px solid var(--br);border-radius:8px;margin-bottom:1.5rem}
+.sec-hd{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.4rem;cursor:pointer;user-select:none;border-radius:8px;transition:background .2s}
+.sec-hd:hover{background:var(--bg3)}
+.sec-hd h2{font-size:1.05rem;letter-spacing:.05em;color:var(--gold);text-transform:uppercase}
+.sec-hd .num{font-size:.75rem;color:var(--gd);margin-right:.8rem;font-family:monospace}
+.sec-hd .arr{color:var(--mu);transition:transform .3s;font-size:.85rem}
+.sec.open .sec-hd .arr{transform:rotate(180deg)}
+.sec-bd{display:none;padding:0 1.4rem 1.4rem;border-top:1px solid var(--br)}
+.sec.open .sec-bd{display:block}
+/* PASSAGE CARDS */
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin:1.2rem 0}
+.pc{background:var(--bg3);border:1px solid var(--bg5);border-radius:6px;padding:1rem 1.1rem}
+.pc .ref{font-size:.8rem;color:var(--gold);font-weight:700;letter-spacing:.05em;margin-bottom:.4rem}
+.pc .txt{font-style:italic;font-size:.88rem;color:var(--tx);line-height:1.7;margin-bottom:.6rem}
+.pc .note{font-size:.8rem;color:var(--mu);line-height:1.6}
+/* QURAN CARDS */
+.qc{background:var(--bg3);border:1px solid #2a3a2a;border-radius:6px;padding:1.1rem 1.2rem;margin-bottom:1rem}
+.qc .qref{font-size:.8rem;color:#7ab87a;font-weight:700;letter-spacing:.06em;margin-bottom:.3rem}
+.qc .qtxt{font-style:italic;font-size:.88rem;color:var(--tx);line-height:1.7;margin-bottom:.6rem;border-left:3px solid #3a6a3a;padding-left:.8rem}
+.qc .ql{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem}
+.qc .ql span{font-size:.72rem;padding:.2rem .5rem;border-radius:3px;font-weight:600}
+.qc .ql .ca{background:#1a3a1a;color:#7ab87a}
+.qc .ql .cm{background:#3a1a1a;color:#c07070}
+.qc .ql .an{background:var(--bg5);color:var(--gl)}
+.qc .qnote{font-size:.8rem;color:var(--mu);line-height:1.6}
+/* FATHER CARDS */
+.fc{background:var(--bg3);border:1px solid var(--br);border-radius:6px;padding:1rem 1.1rem;margin-bottom:1rem}
+.fc .fn{font-size:.82rem;color:var(--gold);font-weight:700}
+.fc .fw{font-size:.75rem;color:var(--mu);margin-bottom:.5rem;font-style:italic}
+.fc .fq{font-style:italic;font-size:.85rem;color:var(--tx);line-height:1.7;border-left:3px solid var(--gd);padding-left:.8rem;margin:.4rem 0}
+.pl{font-size:.65rem;background:var(--red);color:#e8d0d0;padding:.1rem .35rem;border-radius:2px;vertical-align:middle;margin-left:.4rem;letter-spacing:.05em}
+.fc .fsig{font-size:.78rem;color:var(--mu);margin-top:.5rem}
+/* MUSLIM RESPONSE ACCORDIONS */
+.mr{background:var(--bg3);border:1px solid #3a1a1a;border-radius:6px;margin-bottom:.8rem}
+.mr-hd{display:flex;justify-content:space-between;align-items:center;padding:.85rem 1.1rem;cursor:pointer;user-select:none}
+.mr-hd:hover{background:var(--bg4)}
+.mr-hd h3{font-size:.88rem;color:#c07070;letter-spacing:.03em}
+.mr-hd .arr{color:var(--mu);transition:transform .3s;font-size:.8rem}
+.mr.open .mr-hd .arr{transform:rotate(180deg)}
+.mr-bd{display:none;padding:.8rem 1.1rem 1rem;border-top:1px solid #3a1a1a;font-size:.85rem;color:var(--mu);line-height:1.7}
+.mr.open .mr-bd{display:block}
+.mr-bd h4{color:var(--tx);font-size:.82rem;margin:.6rem 0 .3rem;letter-spacing:.04em}
+/* CHRISTIAN RESPONSE ACCORDIONS */
+.cr{background:var(--bg3);border:1px solid var(--bg5);border-radius:6px;margin-bottom:.8rem}
+.cr-hd{display:flex;justify-content:space-between;align-items:center;padding:.85rem 1.1rem;cursor:pointer;user-select:none}
+.cr-hd:hover{background:var(--bg4)}
+.cr-hd h3{font-size:.88rem;color:var(--gl);letter-spacing:.03em}
+.cr-hd .arr{color:var(--mu);transition:transform .3s;font-size:.8rem}
+.cr.open .cr-hd .arr{transform:rotate(180deg)}
+.cr-bd{display:none;padding:.8rem 1.1rem 1rem;border-top:1px solid var(--bg5);font-size:.85rem;color:var(--mu);line-height:1.7}
+.cr.open .cr-bd{display:block}
+.cr-bd h4{color:var(--tx);font-size:.82rem;margin:.6rem 0 .3rem}
+/* FAQ */
+.fi{background:var(--bg3);border:1px solid var(--br);border-radius:6px;margin-bottom:.7rem}
+.fi-hd{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.1rem;cursor:pointer;user-select:none}
+.fi-hd:hover{background:var(--bg4)}
+.fi-hd h3{font-size:.87rem;color:var(--tx);letter-spacing:.02em}
+.fi-hd .arr{color:var(--mu);transition:transform .3s;font-size:.8rem}
+.fi.open .fi-hd .arr{transform:rotate(180deg)}
+.fi-bd{display:none;padding:.7rem 1.1rem 1rem;border-top:1px solid var(--br);font-size:.85rem;color:var(--mu);line-height:1.7}
+.fi.open .fi-bd{display:block}
+/* INTRO BOXES */
+.ib{background:var(--bg3);border-left:4px solid var(--gold);border-radius:0 6px 6px 0;padding:1rem 1.2rem;margin:1rem 0;font-size:.88rem;line-height:1.75}
+.ib.red{border-left-color:var(--red)}
+.ib.green{border-left-color:#4a7a4a}
+/* DILEMMA BOX */
+.dbox{background:var(--bg4);border:1px solid var(--bg5);border-radius:8px;padding:1.4rem 1.6rem;margin:1.2rem 0;text-align:center}
+.dbox .dt{font-size:1rem;color:var(--gold);font-weight:700;letter-spacing:.06em;margin-bottom:.6rem;text-transform:uppercase}
+.dbox p{font-size:.88rem;color:var(--mu);line-height:1.75}
+/* SOURCES */
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin:1rem 0}
+.src-card{background:var(--bg3);border:1px solid var(--br);border-radius:6px;padding:.9rem 1rem}
+.src-card h4{font-size:.82rem;color:var(--gold);margin-bottom:.5rem;letter-spacing:.04em;text-transform:uppercase}
+.src-card li{font-size:.8rem;color:var(--mu);margin-left:1rem;margin-bottom:.2rem;line-height:1.6}
+/* BACK TO TOP */
+#btt{position:fixed;bottom:1.8rem;right:1.8rem;background:var(--bg5);border:1px solid var(--gd);color:var(--gold);padding:.5rem .7rem;border-radius:6px;cursor:pointer;font-size:.8rem;opacity:0;transition:opacity .3s;z-index:300;font-family:inherit}
+#btt.show{opacity:1}
+/* PROSE */
+.sec-bd p{font-size:.88rem;color:var(--mu);line-height:1.75;margin:.7rem 0}
+.sec-bd h3{font-size:.9rem;color:var(--gold);margin:1.1rem 0 .4rem;letter-spacing:.04em;text-transform:uppercase}
+.sec-bd ul{margin:.4rem 0 .6rem 1.3rem}
+.sec-bd ul li{font-size:.85rem;color:var(--mu);margin-bottom:.3rem;line-height:1.65}
+/* TWO-COL PERSPECTIVES */
+.persp{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.persp-card{background:var(--bg3);border-radius:6px;padding:1rem 1.1rem}
+.persp-card.chr{border:1px solid var(--bg5)}
+.persp-card.isl{border:1px solid #2a3a2a}
+.persp-card h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+.persp-card.chr h4{color:var(--gold)}
+.persp-card.isl h4{color:#7ab87a}
+.persp-card p{font-size:.83rem;color:var(--mu);line-height:1.7}
+@media(max-width:680px){.persp{grid-template-columns:1fr}}
+/* RESPONSIVE */
+@media(max-width:800px){
+  #sidebar{transform:translateX(-100%);transition:transform .3s}
+  #sidebar.open{transform:translateX(0)}
+  #overlay.show{display:block}
+  #main{margin-left:0}
+  #menu-btn{display:block}
+  .content{padding:1.2rem 1rem 3rem}
+  header{padding:2rem 1.2rem 1.8rem}
+  .st{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<div id="overlay" onclick="closeMobile()"></div>
+
+<div id="sidebar">
+  <div class="sb-logo">
+    <span class="si">✝</span>
+    <div class="st" style="font-size:.75rem;letter-spacing:.12em">THE ISLAMIC DILEMMA</div>
+  </div>
+  <nav id="sidenav">
+    <div class="nb">Sections</div>
+    <a href="#s1" onclick="closeMobile()">I. Introduction</a>
+    <a href="#s2" onclick="closeMobile()">II. What is the Islamic Dilemma?</a>
+    <a href="#s3" onclick="closeMobile()">III. Qur'anic Evidence</a>
+    <a href="#s4" onclick="closeMobile()">IV. Biblical Evidence</a>
+    <a href="#s5" onclick="closeMobile()">V. Early Christian Evidence</a>
+    <a href="#s6" onclick="closeMobile()">VI. Common Muslim Responses</a>
+    <a href="#s7" onclick="closeMobile()">VII. Christian Responses</a>
+    <a href="#s8" onclick="closeMobile()">VIII. FAQ</a>
+    <a href="#s9" onclick="closeMobile()">IX. Sources</a>
+  </nav>
+</div>
+
+<div id="main">
+  <div id="topbar">
+    <button id="menu-btn" onclick="toggleSidebar()">☰</button>
+    <div id="search-wrap">
+      <input id="search" type="search" placeholder="Search this page…" oninput="doSearch(this.value)">
+    </div>
+    <span id="search-info"></span>
+  </div>
+
+  <header>
+    <span class="si">✝</span>
+    <h1 class="st">THE <span>ISLAMIC</span> DILEMMA</h1>
+    <p class="ss">A Biblical and Historical Examination of the Qur'an's View of the Previous Scriptures</p>
+    <p class="tg">"Your word, O Lord, is eternal; it stands firm in the heavens." — Psalm 119:89</p>
+    <div class="orn">✦ ✦ ✦</div>
+  </header>
+
+  <div class="content">
+
+    <!-- SECTION 1: INTRODUCTION -->
+    <div class="sec open" id="s1">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">I.</span> Introduction</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The relationship between the Qur'an and the earlier Scriptures of Judaism and Christianity — the Torah (Tawrat), the Psalms (Zabur), and the Gospel (Injil) — is one of the most consequential questions in Christian-Muslim dialogue. At the heart of this conversation lies an argument that Christian apologists have termed <em>the Islamic Dilemma</em>.</p>
+
+        <div class="dbox">
+          <div class="dt">The Islamic Dilemma — Stated Simply</div>
+          <p>The Qur'an repeatedly affirms that the Torah, Psalms, and Gospel are authentic revelations from God and instructs people to consult and obey them. Yet if those scriptures were reliable in Muhammad's time, they affirm a Gospel and Torah that contradict key Qur'anic teachings. If those scriptures were already corrupted before Muhammad, then the Qur'an's repeated affirmations of them become problematic. Either way, the Christian apologist argues, the Qur'an creates a significant theological difficulty.</p>
+        </div>
+
+        <h3>Why Christians Use This Argument</h3>
+        <p>Christian apologists — particularly in the tradition of scholars like David Wood and James White — point to numerous Qur'anic passages that describe the Torah and Gospel as authoritative, living, and present revelations in the time of Muhammad (c. AD 570–632). These passages, they argue, indicate that the biblical text was not corrupted prior to the 7th century, which in turn supports the reliability of the New Testament accounts of Jesus as the crucified and risen Son of God.</p>
+
+        <h3>Why Muslims Reject the Argument</h3>
+        <p>Muslim scholars respond that the Qur'an's affirmations of earlier scriptures refer to the <em>original</em> revelations given to Moses and Jesus, not to the texts currently in the possession of Christians and Jews. The charge of <em>tahrif</em> (corruption or alteration) is understood in multiple ways: some scholars interpret it as textual corruption, others as misinterpretation, and still others as the suppression of certain prophecies about Muhammad. The Qur'an, in Muslim understanding, stands as the final, uncorrupted word of God that supersedes all previous revelations.</p>
+
+        <div class="persp">
+          <div class="persp-card chr">
+            <h4>Christian Perspective</h4>
+            <p>The Qur'an's own statements show that the biblical texts were regarded as reliable and authoritative in the 7th century. The manuscript tradition confirms that the biblical text was not altered before, during, or after Muhammad's time. Therefore, the Gospel that the Qur'an endorses contradicts Qur'anic Christology, vindicating the Christian witness.</p>
+          </div>
+          <div class="persp-card isl">
+            <h4>Muslim Perspective</h4>
+            <p>The Qur'an affirms the <em>original</em> revelations from God to the prophets, not the extant biblical texts. The Torah and Gospel in their present forms have been corrupted through scribal error, translation, selective use, or deliberate alteration. The Qur'an is the final, preserved revelation and the only fully reliable guide to God's will.</p>
+          </div>
+        </div>
+
+        <h3>Scope and Purpose of This Study</h3>
+        <p>This resource examines the key Qur'anic passages, the relevant biblical evidence, the testimony of early Christian writers regarding the text of Scripture, the major Muslim responses, and the Christian replies to those responses. The goal is not to caricature either tradition but to lay out the evidence fairly, allowing readers to assess the argument on its merits. All citations are verified or clearly marked as paraphrases.</p>
+
+        <div class="ib">
+          <strong>A Note on Sources:</strong> Qur'anic quotations follow the Sahih International translation unless otherwise noted. Biblical quotations are from the English Standard Version (ESV) unless otherwise noted. Church Father citations are drawn from standard patristic collections (Ante-Nicene Fathers, Nicene and Post-Nicene Fathers) and are verified where possible.
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: WHAT IS THE ISLAMIC DILEMMA -->
+    <div class="sec" id="s2">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">II.</span> What is the Islamic Dilemma?</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The Islamic Dilemma is a formal apologetic argument used by Christian scholars to challenge the consistency of the Qur'anic position on the previous scriptures. The argument can be stated as a logical dilemma with two mutually exclusive horns:</p>
+
+        <div class="ib">
+          <strong>Horn 1 (Reliable Scriptures):</strong> If the Torah and Gospel were reliable and uncorrupted at the time of Muhammad, then the Gospel that was authoritative in the 7th century teaches the crucifixion, resurrection, and divine Sonship of Jesus — doctrines the Qur'an denies. This supports Christianity.
+        </div>
+        <div class="ib red">
+          <strong>Horn 2 (Corrupted Scriptures):</strong> If the Torah and Gospel were already corrupted before Muhammad, then the Qur'an's repeated commands to consult and believe them, and its affirmations that they are the word of God, become misleading or incoherent.
+        </div>
+
+        <h3>The Four Qur'anic Designations for Previous Scripture</h3>
+        <p>The Qur'an names four specific bodies of revelation preceding the Qur'an:</p>
+        <ul>
+          <li><strong>Al-Tawrat (Torah):</strong> Revelation given to Moses (Musa), corresponding broadly to the Pentateuch or the Old Testament law.</li>
+          <li><strong>Al-Zabur (Psalms):</strong> Scriptures given to David (Dawud), corresponding to the Psalms.</li>
+          <li><strong>Al-Injil (Gospel):</strong> Revelation given to Jesus (Isa), corresponding in some way to the Gospel of the New Testament.</li>
+          <li><strong>Al-Suhuf (Scrolls):</strong> Earlier prophetic writings, including those of Abraham.</li>
+        </ul>
+
+        <h3>The Qur'an's Positive Affirmations of Scripture</h3>
+        <p>The Qur'an does not merely acknowledge the existence of prior revelations — it <em>affirms their authority</em>. Multiple passages describe the Torah and Gospel as:</p>
+        <ul>
+          <li>Given by God (<em>min 'ind Allah</em> — "from the presence of Allah")</li>
+          <li>Containing guidance and light (<em>hudan wa nuran</em>)</li>
+          <li>A criterion (<em>furqan</em>) between truth and falsehood</li>
+          <li>A standard by which the People of the Book should judge</li>
+          <li>Present and accessible to Muhammad's contemporaries</li>
+        </ul>
+
+        <h3>The Core Tension</h3>
+        <p>The tension arises because the Qur'an never says the scriptures <em>were</em> reliable but are <em>now</em> corrupted. Several passages use the present tense ("they have," "what is before you," "what is with you"), suggesting that the scriptures available to Muhammad's contemporaries were regarded as genuine. The Christian apologist argues: if the 7th-century Torah and Gospel were genuine, we can read them — and what they say contradicts the Qur'an's portrait of Jesus and salvation.</p>
+
+        <div class="persp">
+          <div class="persp-card chr">
+            <h4>Christian Use of the Dilemma</h4>
+            <p>The argument is used not to disprove Islam by external evidence alone, but to demonstrate that the Qur'an itself, on its own terms, raises insurmountable questions about its relationship to the previous scriptures. The internal tension is the point of the argument.</p>
+          </div>
+          <div class="persp-card isl">
+            <h4>Muslim Resolution Attempts</h4>
+            <p>Muslim scholars resolve the tension by distinguishing between the original revealed scripture (now lost or distorted) and the present biblical texts, or by arguing that the Qur'an's affirmations are conditional. The concept of <em>tahrif</em> is central to this response.</p>
+          </div>
+        </div>
+
+        <h3>Historical Background of the Argument</h3>
+        <p>The argument has roots in medieval Christian-Muslim polemic, including works by John of Damascus (c. AD 676–749), who was among the first Christian writers to engage Islam systematically. In the modern era, scholars like Norman Geisler, William Lane Craig, and popular apologists like David Wood have developed the dilemma into a formal two-horn logical argument. Muslim scholars including Shabir Ally, Hamza Tzortzis, and Yasir Qadhi have responded extensively in writing and debate.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 3: QURANIC EVIDENCE -->
+    <div class="sec" id="s3">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">III.</span> Qur'anic Evidence</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The following passages are drawn from the Qur'an and are central to the Islamic Dilemma discussion. Each is presented with the standard Christian apologetic interpretation and the common Muslim response, followed by brief analysis. Quotations use the Sahih International translation.</p>
+
+        <div class="qc">
+          <div class="qref">Surah 2:41</div>
+          <div class="qtxt">"And believe in what I have sent down confirming that which is [already] with you, and be not the first to disbelieve in it."</div>
+          <div class="ql"><span class="ca">Christian Use</span><span class="cm">Muslim Response</span><span class="an">Context: Medinan</span></div>
+          <div class="qnote"><strong>Summary:</strong> Allah addresses the Children of Israel, instructing them to believe in the Qur'an as confirmation of what is "already with" them — their existing scriptures. <strong>Christian Use:</strong> The phrase "already with you" (Arabic: <em>ma ma'akum</em>) implies that the Torah in possession of 7th-century Jews was genuine and present. The Qur'an confirms, not replaces, what they hold. <strong>Muslim Response:</strong> "What is with you" refers to the original Torah, not the current textual form, which may have been altered. The Qur'an confirms the divine origin, not every word of the current text. <strong>Analysis:</strong> The grammatical present tense here is important. If the scriptures were already corrupted, commanding Jews to believe their corrupted text alongside the Qur'an would be a significant theological problem. The argument has genuine force and requires a careful Muslim response.</div>
+        </div>
+
+        <div class="qc">
+          <div class="qref">Surah 2:89</div>
+          <div class="qtxt">"And when there came to them a Book from Allah confirming that which was with them — although before they used to pray for victory against those who disbelieved — but [then] when there came to them that which they recognized, they disbelieved in it."</div>
+          <div class="ql"><span class="ca">Christian Use</span><span class="cm">Muslim Response</span><span class="an">Context: Medinan</span></div>
+          <div class="qnote"><strong>Summary:</strong> The Qur'an describes itself as confirming what is "with" the Jews — scriptures they possessed and recognized. Notably, the Jews recognize the Qur'an as confirmation of their existing texts but reject it out of unbelief, not because the texts contradict it. <strong>Christian Use:</strong> The passage suggests the 7th-century Jewish Scriptures were intact enough to be "confirmed" by the Qur'an and recognizable to their possessors. <strong>Muslim Response:</strong> "Confirming" means the Qur'an agrees with the true teachings of the earlier prophets, not with every word in current Jewish hands. <strong>Analysis:</strong> The recognition language is significant — Jews are said to recognize the Qur'an as consistent with what they already have. This implies their scriptures were not so corrupted as to be unrecognizable.</div>
+        </div>
+
+        <div class="qc">
+          <div class="qref">Surah 3:3</div>
+          <div class="qtxt">"He has sent down upon you, [O Muhammad], the Book in truth, confirming what was before it. And He revealed the Torah and the Gospel."</div>
+          <div class="ql"><span class="ca">Christian Use</span><span class="cm">Muslim Response</span><span class="an">Context: Medinan</span></div>
+          <div class="qnote"><strong>Summary:</strong> Allah directly states that He revealed the Torah and the Gospel — attributing them to divine authorship without qualification. <strong>Christian Use:</strong> If God revealed the Torah and Gospel and the Qur'an confirms them, then the biblical text has divine origin and authority. Any corruption claim must grapple with this direct divine attribution. <strong>Muslim Response:</strong> The original Torah and Gospel were divinely revealed, but subsequent human editing has produced the current textual forms. God's original revelation ≠ the current text. <strong>Analysis:</strong> This passage is one of the strongest affirmations in the Qur'an. The use of "He revealed" (<em>anzala</em>) without qualification or caveat mirrors the same language used for the Qur'an itself, making a simple corruption explanation linguistically awkward.</div>
+        </div>
+
+        <div class="qc">
+          <div class="qref">Surah 3:48–50</div>
+          <div class="qtxt">"And He will teach him writing and wisdom and the Torah and the Gospel. And [make him] a messenger to the Children of Israel, [who will say], 'Indeed I have come to you with a sign from your Lord… And [I have come] confirming what was before me of the Torah and allowing you some of what was forbidden to you.'"</div>
+          <div class="ql"><span class="ca">Christian Use</span><span class="cm">Muslim Response</span><span class="an">Context: Medinan — Jesus Speaking</span></div>
+          <div class="qnote"><strong>Summary:</strong> The Qur'anic Jesus states that he confirms the Torah and brings the Gospel. He does not announce a new or replacement text but validates what preceded him. <strong>Christian Use:</strong> The Jesus of the Qur'an explicitly endorses the Torah in his own ministry — the same Torah that is available today in essentially the same form as the 1st century. <strong>Muslim Response:</strong> Jesus confirmed the original Torah; the Gospel he brought (<em>Injil</em>) was a distinct revelation, not the four Gospels of the New Testament written after him. <strong>Analysis:</strong> The distinction between the <em>Injil</em> as a book Jesus <em>received</em> versus a gospel written <em>about</em> him is a significant Muslim claim that requires historical examination of early Gospel composition.</div>
+        </div>
+
+        <div class="qc">
+          <div class="qref">Surah 5:43–44</div>
+          <div class="qtxt">"But how do they come to you for judgment while they have the Torah, in which is the judgment of Allah? … Indeed, We sent down the Torah, in which was guidance and light. The prophets who submitted [to Allah] judged by it for the Jews."</div>
+          <div class="ql"><span class="ca">Christian Use</span><span class="cm">Muslim Response</span><span class="an">Context: Medinan</span></div>
+          <div class="qnote"><strong>Summary:</strong> Muhammad is asked why Jews bring disputes to him when they "have the Torah" — implying it is present and functional. The Torah is described as containing "the judgment of Allah" in present tense. <strong>Christian Use:</strong> This passage explicitly says Jews have a Torah containing God's judgment in Muhammad's own time. The Qur'an is not saying "they once had" but "they have." <strong>Muslim Response:</strong> "They have the Torah" means they have access to portions of it; the text they possess still contains enough of God's word to make ignoring it inexcusable, even if some alterations exist. <strong>Analysis:</strong> This is one of the strongest passages for the Islamic Dilemma argument. The present tense and the description "judgment of Allah" is difficult to reconcile with a thoroughly corrupted text.</div>
+        </div>
+
+        <div class="qc">
+          <div class="qref">Surah 5:46–47</div>
+          <div class="qtxt">"And We sent, following in their footsteps, Jesus, the son of Mary, confirming that which came before him in the Torah; and We gave him the Gospel, in which was guidance and light and confirming that which preceded it of the Torah as guidance and instruction for the righteous. And let the People of the Gospel judge by what Allah has revealed therein."</div>
+          <div class="ql"><span class="ca">Christian Use</span><span class="cm">Muslim Response</span><span class="an">Context: Medinan — Strongest Affirmation</span></div>
+          <div class="qnote"><strong>Summary:</strong> The Qur'an commands the People of the Gospel to "judge by what Allah has revealed therein" — a direct imperative to follow the Gospel text they possess. <strong>Christian Use:</strong> If the Gospel had been corrupted before or during Muhammad's time, this command would be an instruction to follow a corrupted text, which is theologically untenable. <strong>Muslim Response:</strong> The command is addressed to the people of that time who had access to closer-to-original texts, or it is a conditional command: "judge by it if it is genuinely preserved." <strong>Analysis:</strong> This is arguably the most cited passage in Islamic Dilemma discussions. The imperative form of the command in the Arabic ("let them judge") carries significant weight and is difficult to read as merely hypothetical.</div>
+        </div>
+
+        <div class="qc">
+          <div class="qref">Surah 5:68</div>
+          <div class="qtxt">"Say, 'O People of the Scripture, you are [standing] on nothing until you uphold [the law of] the Torah, the Gospel, and what has been revealed to you from your Lord.'"</div>
+          <div class="ql"><span class="ca">Christian Use</span><span class="cm">Muslim Response</span><span class="an">Context: Medinan</span></div>
+          <div class="qnote"><strong>Summary:</strong> Muhammad is told to instruct Jews and Christians that they are religiously groundless unless they uphold their own scriptures alongside the Qur'an. <strong>Christian Use:</strong> The Qur'an here commands Christians to uphold the Gospel they possess — if that Gospel were corrupted, Muhammad would be commanding obedience to corruption. <strong>Muslim Response:</strong> The passage condemns those who fail to follow genuine scripture; it is a challenge to be consistent with true revelation, not an endorsement of the corrupted form. <strong>Analysis:</strong> The rhetorical force of the verse assumes Christians and Jews have a normative text to uphold. The conditional Muslim reading, while possible, requires significant explanatory work not present in the text itself.</div>
+        </div>
+
+        <div class="qc">
+          <div class="qref">Surah 6:115</div>
+          <div class="qtxt">"And the word of your Lord has been fulfilled in truth and in justice. None can alter His words, and He is the Hearing, the Knowing."</div>
+          <div class="ql"><span class="ca">Christian Use</span><span class="cm">Muslim Response</span><span class="an">Context: Meccan</span></div>
+          <div class="qnote"><strong>Summary:</strong> A general statement that God's words cannot be altered. <strong>Christian Use:</strong> If God's word cannot be altered (as the Qur'an states), and the Torah and Gospel are God's revealed word (as the Qur'an also states), then the Torah and Gospel cannot have been altered. The two Qur'anic claims create a tension: God's word is preserved, yet the Bible (God's prior word) is corrupted. <strong>Muslim Response:</strong> "His words" refers to the Qur'an specifically, or to the divine decree; earlier scriptures given to earlier communities were under different conditions of preservation. <strong>Analysis:</strong> The Arabic (<em>la mubaddila li-kalimatihi</em> — "none can alter/change His words") is general and not restricted to the Qur'an in context. The Christian apologist's use of this verse in conjunction with 3:3 creates a genuine internal-consistency challenge.</div>
+        </div>
+
+        <div class="qc">
+          <div class="qref">Surah 10:94</div>
+          <div class="qtxt">"So if you are in doubt, [O Muhammad], about that which We have revealed to you, then ask those who have been reading the Scripture before you. The truth has certainly come to you from your Lord, so never be among the doubters."</div>
+          <div class="ql"><span class="ca">Christian Use</span><span class="cm">Muslim Response</span><span class="an">Context: Meccan</span></div>
+          <div class="qnote"><strong>Summary:</strong> Allah tells Muhammad himself to consult the People of the Book — those who read the earlier scriptures — if he has any uncertainty about revelation. <strong>Christian Use:</strong> This is one of the most striking passages. God directs Muhammad to resolve doubt by consulting people who read the Torah and Gospel. This presupposes those scriptures are reliable enough to be a reference point — even for prophetic confirmation. <strong>Muslim Response:</strong> The verse was not actually addressed to Muhammad (who had no doubt) but rhetorically to his companions or to believers generally; or it refers to asking about confirmation of Qur'anic truth, not about the accuracy of the biblical text itself. <strong>Analysis:</strong> The plain reading of the text is a strong endorsement of the scriptures' reliability as a check on uncertainty. The rhetorical or deflecting interpretations require assumptions not explicit in the text.</div>
+        </div>
+
+        <div class="qc">
+          <div class="qref">Surah 18:27</div>
+          <div class="qtxt">"And recite, [O Muhammad], what has been revealed to you of the Book of your Lord. There is no changer of His words, and never will you find in other than Him a refuge."</div>
+          <div class="ql"><span class="ca">Christian Use</span><span class="cm">Muslim Response</span><span class="an">Context: Meccan</span></div>
+          <div class="qnote"><strong>Summary:</strong> Another statement affirming the inviolability of God's revealed words. <strong>Christian Use:</strong> Combined with Surah 6:115 and the attributions of the Torah and Gospel as God's revealed word, this passage contributes to the argument that if the Bible is God's word, it cannot be permanently altered. <strong>Muslim Response:</strong> Context limits the application to the Qur'an; God's protection of His word is specifically a promise about the Qur'an (as in Surah 15:9), not a retroactive guarantee about earlier scriptures entrusted to human communities. <strong>Analysis:</strong> The Muslim response here is the most logically consistent — Surah 15:9 does specifically mention the Qur'an. However, the accumulation of similar statements across different Surahs still raises questions about the general Qur'anic theology of divine word preservation.</div>
+        </div>
+
+        <div class="qc">
+          <div class="qref">Surah 29:46</div>
+          <div class="qtxt">"And do not argue with the People of the Scripture except in a way that is best, except for those who commit injustice among them, and say, 'We believe in that which has been revealed to us and revealed to you. And our God and your God is one; and we are Muslims [in submission] to Him.'"</div>
+          <div class="ql"><span class="ca">Christian Use</span><span class="cm">Muslim Response</span><span class="an">Context: Meccan</span></div>
+          <div class="qnote"><strong>Summary:</strong> Muslims are instructed to affirm shared belief in what has been revealed both to Muslims and to People of the Book — implying a common basis in divine revelation. <strong>Christian Use:</strong> The verse assumes the People of the Scripture have received genuine revelation from the same God, placing their scriptures on a level with the Qur'an as a shared foundation for dialogue. <strong>Muslim Response:</strong> "What has been revealed to you" refers to the true original revelation, not necessarily the current biblical text; the verse is an irenic statement about shared monotheism, not a textual endorsement. <strong>Analysis:</strong> This passage, while irenic in tone, does underscore the Qur'an's consistent recognition of the People of the Book as possessors of prior revelation — a recognition that the Islamic Dilemma argument builds upon.</div>
+        </div>
+
+        <div class="qc">
+          <div class="qref">Surah 46:10</div>
+          <div class="qtxt">"Say, 'Have you considered: if it was from Allah and you disbelieved in it while a witness from the Children of Israel has testified to something similar and believed while you were arrogant…?'"</div>
+          <div class="ql"><span class="ca">Christian Use</span><span class="cm">Muslim Response</span><span class="an">Context: Meccan</span></div>
+          <div class="qnote"><strong>Summary:</strong> The Qur'an appeals to a witness from the Children of Israel who finds the Qur'an consistent with his own scriptures and believes in it. <strong>Christian Use:</strong> The passage implies that a knowledgeable Jew or Christian, familiar with their own scriptures, would recognize the Qur'an's consistency with them — meaning those scriptures were extant and recognizable as a reference point. <strong>Muslim Response:</strong> The "witness" may be referring to specific learned individuals whose understanding of scripture was intact, not the general community's corrupted text. <strong>Analysis:</strong> The appeal to a scriptural witness presupposes that someone in possession of prior scripture could meaningfully compare and affirm. This further supports the claim that scripture was intact enough in the 7th century for comparative reference.</div>
+        </div>
+
+        <div class="qc">
+          <div class="qref">Surah 61:6</div>
+          <div class="qtxt">"And [mention] when Jesus, the son of Mary, said, 'O children of Israel, indeed I am the messenger of Allah to you confirming what came before me of the Torah and bringing good tidings of a messenger to come after me, whose name is Ahmad.'"</div>
+          <div class="ql"><span class="ca">Christian Use</span><span class="cm">Muslim Response</span><span class="an">Context: Medinan — Prophecy Claim</span></div>
+          <div class="qnote"><strong>Summary:</strong> The Qur'anic Jesus predicts the coming of "Ahmad" (identified with Muhammad) and confirms the Torah. <strong>Christian Use:</strong> Christians note that no such prediction appears in any extant version of the Gospel — in Greek, Syriac, Coptic, Latin, or any other manuscript tradition. If the Gospel was the reliable text the Qur'an affirms, it should contain this prophecy. Its absence raises the question: was the Gospel corrupted specifically to remove this verse? <strong>Muslim Response:</strong> The prophecy may correspond to John 14:16 (the Paraclete/Comforter), which some Muslim scholars argue was originally "Periklutos" (meaning "praised one" = Ahmad) but was changed. <strong>Analysis:</strong> This is a significant reverse use of the dilemma: the Muslim is placed in the position of either accepting the present Gospel text (which lacks the prophecy) or claiming textual corruption — but if they claim corruption, they face the dilemma's second horn.</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- SECTION 4: BIBLICAL EVIDENCE -->
+    <div class="sec" id="s4">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">IV.</span> Biblical Evidence</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The following passages from the Old and New Testaments address the preservation and authority of God's written word. In the context of the Islamic Dilemma, these passages are relevant for two reasons: (1) they constitute the content of the scriptures the Qur'an affirms, and (2) they bear on the question of whether God's word is the kind of thing that can be permanently corrupted without divine intervention.</p>
+
+        <div class="pc-grid">
+          <div class="pc">
+            <div class="ref">Isaiah 40:8</div>
+            <div class="txt">"The grass withers, the flower fades, but the word of our God will stand forever."</div>
+            <div class="note"><strong>Preservation Claim:</strong> The Old Testament itself asserts the permanent, enduring nature of God's word — a claim directly relevant to the Islamic corruption thesis. If the biblical text is God's word, then the word of God stands forever. <strong>Analysis:</strong> This verse is part of the "Book of Comfort" in Isaiah, and it is one of the most explicit preservation claims in the Hebrew Bible. The New Testament writers quote it (1 Pet 1:24–25) as applying to the Gospel message, showing continuity between Old and New Testament theology of Scripture's permanence.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Psalm 119:89</div>
+            <div class="txt">"Forever, O Lord, your word is firmly fixed in the heavens."</div>
+            <div class="note"><strong>Preservation Claim:</strong> The Psalmist declares God's word eternally fixed — a strong theological statement against the possibility of permanent textual corruption. <strong>Analysis:</strong> The imagery of God's word being "fixed in the heavens" speaks to its divine anchoring beyond human manipulation. The Hebrew (<em>le'olam Adonai devarcha nitzav bashamayim</em>) is among the strongest preservation statements in the Old Testament and is directly cited in the tagline of this resource.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Matthew 5:18</div>
+            <div class="txt">"For truly, I say to you, until heaven and earth pass away, not an iota, not a dot, will pass from the Law until all is accomplished."</div>
+            <div class="note"><strong>Preservation Claim:</strong> Jesus himself affirms that not the smallest letter of the Torah will be lost. <strong>Analysis:</strong> This is a remarkable statement from the Qur'an's own affirmed prophet, Jesus (Isa). If the Qur'an endorses Jesus as a true prophet, and Jesus declared the Torah permanently intact down to its smallest letter, then the Islamic Dilemma gains an additional internal dimension: the prophet the Qur'an endorses taught that the Torah would never be corrupted.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Matthew 24:35</div>
+            <div class="txt">"Heaven and earth will pass away, but my words will not pass away."</div>
+            <div class="note"><strong>Preservation Claim:</strong> Jesus guarantees the permanence of his own words — the very Gospel the Qur'an names as a divine revelation. <strong>Analysis:</strong> If the Injil is the words of Jesus and Jesus declared his words imperishable, then a later claim that those words were corrupted stands in direct tension with Jesus's own prophetic guarantee — a guarantee the Qur'an's Jesus would presumably share.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Luke 16:17</div>
+            <div class="txt">"But it is easier for heaven and earth to pass away than for one dot of the Law to become void."</div>
+            <div class="note"><strong>Preservation Claim:</strong> Another affirmation by Jesus of the Torah's absolute permanence, using the rhetorical device of comparing it favorably to the stability of creation. <strong>Analysis:</strong> The "dot" (Greek <em>keraia</em>, the smallest stroke in the Hebrew alphabet) reinforces the detail-level precision of Jesus's preservation claim. Read alongside Surah 5:46 (where the Qur'anic Jesus confirms the Torah), these statements suggest a Jesus who considered the Torah text he knew as imperishable.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">John 10:35</div>
+            <div class="txt">"…and Scripture cannot be broken."</div>
+            <div class="note"><strong>Inspiration and Authority:</strong> Jesus affirms the unbreakable, inviolable authority of Scripture in a legal-religious argument about titles and authority. <strong>Analysis:</strong> The phrase "Scripture cannot be broken" (Greek <em>ou dunatai lythēnai hē graphē</em>) expresses the same concept as the Qur'anic "none can alter His words" — an absolute statement about Scripture's integrity. Jesus's use of this principle in debate presupposes a reliably transmitted text available to his audience.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">2 Timothy 3:16–17</div>
+            <div class="txt">"All Scripture is breathed out by God and profitable for teaching, for reproof, for correction, and for training in righteousness."</div>
+            <div class="note"><strong>Divine Origin:</strong> Paul's statement on the divine inspiration of Scripture establishes the theological claim that Scripture has a divine, not merely human, origin. <strong>Analysis:</strong> The Greek <em>theopneustos</em> ("God-breathed") is the theological foundation for the preservation argument: if Scripture originates from God's breath, its permanent alteration would require overcoming divine authorship. This is consistent with both the biblical and Qur'anic claims about the character of divine revelation.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">1 Peter 1:24–25</div>
+            <div class="txt">"…but the word of the Lord remains forever." And this word is the good news that was preached to you.</div>
+            <div class="note"><strong>New Testament Preservation:</strong> Peter explicitly quotes Isaiah 40:8 and applies it to the Gospel message, affirming that the New Testament preserves the same theology of permanent divine word. <strong>Analysis:</strong> The application of the Old Testament preservation promise to the Gospel is significant: the New Testament writers understood their message as sharing in the preservation guarantee of the Hebrew Scripture. This creates a strong internal biblical theology of textual preservation.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Deuteronomy 4:2</div>
+            <div class="txt">"You shall not add to the word that I command you, nor take from it, that you may keep the commandments of the Lord your God that I command you."</div>
+            <div class="note"><strong>Anti-Corruption Command:</strong> God's own command against altering the text — a prohibition that implies the text was meant to be preserved intact. <strong>Analysis:</strong> This prohibition, combined with Revelation 22:18–19 (which mirrors it for the New Testament), forms a biblical bookend against alteration. The very inclusion of such warnings in both the earliest and latest books of the canon suggests an awareness of preservation as a central concern.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Psalm 12:6–7</div>
+            <div class="txt">"The words of the Lord are pure words, like silver refined in a furnace on the ground, purified seven times. You, O Lord, will keep them; you will guard us from this generation forever."</div>
+            <div class="note"><strong>Divine Guardianship:</strong> The Psalm speaks of God as the guardian of His words — a direct theological claim that Scripture's preservation is God's own responsibility. <strong>Analysis:</strong> The metaphor of seven-times-refined silver communicates purity and precision. The active verb "you will keep them" attributes the act of preservation to God, not merely to human scribal faithfulness — making corruption a theological challenge to divine agency.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Romans 3:1–2</div>
+            <div class="txt">"Then what advantage has the Jew? … Much in every way. To begin with, the Jews were entrusted with the oracles of God."</div>
+            <div class="note"><strong>Custodianship:</strong> Paul describes the Jewish people as entrusted with the <em>logia tou theou</em> — the very oracles of God. This is Paul's assessment, written in the 1st century, of the reliability of the Hebrew Scriptures. <strong>Analysis:</strong> The language of "entrusted" implies a fiduciary responsibility and assumed reliability. Paul's confidence in the Jewish scriptural tradition, written decades after Christ, reinforces the Christian claim of textual integrity through the period relevant to the Islamic Dilemma.</div>
+          </div>
+          <div class="pc">
+            <div class="ref">Luke 24:44–45</div>
+            <div class="txt">"…everything written about me in the Law of Moses and the Prophets and the Psalms must be fulfilled." Then he opened their minds to understand the Scriptures.</div>
+            <div class="note"><strong>Jesus and the Tripartite Canon:</strong> The risen Jesus references the three sections of the Hebrew canon (Torah, Prophets, Writings/Psalms) as a unified, reliable body of prophecy about himself. <strong>Analysis:</strong> Jesus's post-resurrection use of the full Hebrew canon as prophetic evidence for his identity and mission presupposes a reliable, recognizable scriptural text. The fact that he appeals to it as evidence — rather than correcting it — is significant for the Islamic Dilemma discussion.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: EARLY CHRISTIAN EVIDENCE -->
+    <div class="sec" id="s5">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">V.</span> Early Christian Evidence</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>The following citations from early Christian writers — spanning the 1st through 5th centuries AD — address the reliability, inspiration, and preservation of Scripture. Their testimony is relevant to the Islamic Dilemma because they precede Muhammad by centuries and demonstrate that the scriptural text available to 7th-century Christians was the same text that had been in use for centuries. All quotations are drawn from standard patristic collections and are verified or marked as paraphrase.</p>
+
+        <div class="fc">
+          <div class="fn">St. Irenaeus of Lyon (c. AD 130–202)</div>
+          <div class="fw">Against Heresies, II.28.2 — c. AD 180</div>
+          <div class="fq">"The Scriptures are indeed perfect, since they were spoken by the Word of God and His Spirit; but we, inasmuch as we are inferior to, and later in existence than, the Word of God and His Spirit, are, on that very account, destitute of the knowledge of His mysteries."</div>
+          <div class="fsig"><strong>Significance:</strong> Irenaeus, writing less than a century after the apostles, affirms the perfection of the Scriptures as spoken by God's own Word and Spirit. His extensive citation of both Old and New Testament texts throughout Against Heresies demonstrates the textual stability of the canon by the 2nd century — five centuries before Muhammad.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. Justin Martyr (c. AD 100–165)</div>
+          <div class="fw">First Apology, Chapter 31 — c. AD 155</div>
+          <div class="fq">"There are, then, among the Jews certain writings…These writings of all the prophets…we ask you to examine and to judge whether we who believe on them are not worthy of credence, in that we do not follow fictions."</div>
+          <div class="fsig"><strong>Significance:</strong> Justin explicitly appeals to the Hebrew Scriptures as publicly verifiable evidence for Christianity, available for anyone to examine. He does not treat them as corrupted; rather, he uses them as the authoritative basis of Christian apologetic. This was addressed to the Roman Emperor — an unlikely move if the texts were known to be unreliable.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">Tertullian of Carthage (c. AD 155–240)</div>
+          <div class="fw">Prescriptions Against Heretics, Chapter 36 — c. AD 200</div>
+          <div class="fq">"Come now, you who would indulge a better curiosity, if you would apply it to the business of your salvation, run over the apostolic churches, in which the very thrones of the apostles are still pre-eminent in their places, in which their own authentic writings are read, uttering the voice and representing the face of each of them severally."</div>
+          <div class="fsig"><strong>Significance:</strong> Tertullian refers to "authentic writings" of the apostles still being read in the major apostolic churches — providing 2nd-century evidence that the original documents or copies were carefully preserved and recognizable as authoritative. This directly counters claims of widespread early corruption.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">Origen of Alexandria (c. AD 184–253)</div>
+          <div class="fw">Commentary on Matthew, 15.14 — c. AD 245</div>
+          <div class="fq">"The differences among the manuscripts have become great, either through the negligence of some copyists or through the perverse audacity of others; they either neglect to check over what they have transcribed, or, in the process of checking, they make additions or deletions as they please." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Origen's complaint is nuanced and often misused. He acknowledges scribal variation and errors in transmission — but his very complaint presupposes that the original standard text is recoverable by checking variants against each other. This is precisely the work of textual criticism; it does not indicate systematic ideological corruption. His massive <em>Hexapla</em> project was itself an effort to stabilize the text.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. Athanasius of Alexandria (c. AD 297–373)</div>
+          <div class="fw">Festal Letter 39 — AD 367</div>
+          <div class="fq">"…these are the fountains of salvation, that they who thirst may be satisfied with the living words they contain. In these alone is proclaimed the doctrine of godliness. Let no man add to these, neither let him take ought from these." <span class="pl">PARAPHRASE of enumeration section</span></div>
+          <div class="fsig"><strong>Significance:</strong> Athanasius's 39th Festal Letter is the first document in Christian history to list the New Testament canon in exactly the 27 books recognized today. Written in AD 367, it demonstrates that the canon was settled more than two centuries before Muhammad — further undermining the claim that the New Testament was corrupted at or before the time of the Qur'an.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. Augustine of Hippo (AD 354–430)</div>
+          <div class="fw">City of God, XVIII.43 — c. AD 413</div>
+          <div class="fq">"For the Jews who rejected Christ have been dispersed throughout all the nations as witnesses of our Scriptures, so that through their testimony these [prophecies] might not seem to be fabricated by us Christians."</div>
+          <div class="fsig"><strong>Significance:</strong> Augustine argues that the very existence of the Jewish people and their preservation of the Hebrew Scriptures serves as independent verification of the biblical text — an apologetic argument that requires the Hebrew text to be genuine. He explicitly credits Jews with preserving scriptures that prove Christian claims, not with corrupting them.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. John Chrysostom (c. AD 347–407)</div>
+          <div class="fw">Homilies on Matthew, Homily 1 — c. AD 390</div>
+          <div class="fq">"The sacred writings were composed by the inspiration of the Holy Spirit. What, then, is the use of this inquiry? That we may more accurately and fixedly keep these writings in memory, and may not be confounded by those who attempt to impugn them." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Chrysostom's extensive homilies on Matthew, John, and Paul's letters demonstrate meticulous engagement with the text as received. His preaching presupposes a stable, reliable scriptural text known to his congregation. His concern is with memorization and accuracy, not with recovering a lost or corrupted original.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. Cyril of Jerusalem (c. AD 315–386)</div>
+          <div class="fw">Catechetical Lectures, Lecture 4.33 — c. AD 350</div>
+          <div class="fq">"Learn also diligently, and from the Church, what are the books of the Old Testament, and what those of the New…Read the divine scriptures, the twenty-two books of the Old Testament, these that have been translated by the Seventy-two interpreters."</div>
+          <div class="fsig"><strong>Significance:</strong> Cyril's catechetical instruction specifies the Old Testament books and refers to the Septuagint translation as the authoritative form — demonstrating that 4th-century Christians had a specific, identified canon. His description matches the scriptural content of the present Old Testament, confirming its pre-Islamic textual stability.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">St. Ignatius of Antioch (c. AD 35–108)</div>
+          <div class="fw">Letter to the Philadelphians, Chapter 5 — c. AD 107</div>
+          <div class="fq">"But I urge you to do nothing out of strife, but according to the doctrine of Christ. When I heard some saying, If I do not find it in the ancient scriptures, I will not believe the Gospel; on saying to them, It is written, they answered me, That remains to be proved. But to me Jesus Christ is in the place of all that is ancient: His cross, and death, and resurrection, and the faith which is by Him, are undefiled monuments of antiquity."</div>
+          <div class="fsig"><strong>Significance:</strong> Writing within living memory of the apostles, Ignatius references debates about the "ancient scriptures" as an authoritative standard — demonstrating that the Old Testament texts were being used as the test of Gospel truth very early in church history. The text was stable enough to serve as a criterion of authenticity.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">Eusebius of Caesarea (c. AD 260–339)</div>
+          <div class="fw">Ecclesiastical History, III.24 — c. AD 313</div>
+          <div class="fq">"Matthew had first preached to the Hebrews, and when he was about to go to other peoples, he committed his mother tongue to writing, and thus compensated those whom he was obliged to leave for the loss of his presence." <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Eusebius's meticulous historical survey of Christian origins, written in the 4th century, documents the authorship, circulation, and reception of the New Testament documents — providing a detailed pre-Islamic history of textual transmission. His work demonstrates that by the 4th century, the canonical texts were well-known, widely distributed, and had a traceable history.</div>
+        </div>
+
+        <div class="fc">
+          <div class="fn">Jerome of Stridon (c. AD 342–420)</div>
+          <div class="fw">Preface to the Vulgate — c. AD 382</div>
+          <div class="fq">"If we are to pin our faith to the Latin texts, it is for our opponents to tell us which; for there are almost as many forms of texts as there are copies. If, on the other hand, we are to glean the truth from a comparison of many, why not go back to the original Greek and correct the mistakes introduced by inaccurate translators?" <span class="pl">PARAPHRASE</span></div>
+          <div class="fsig"><strong>Significance:</strong> Jerome's famous project of translating the Scriptures into Latin (the Vulgate) involved returning to the Hebrew originals for the Old Testament and Greek manuscripts for the New Testament. His acknowledgment of variant Latin copies — and his solution of returning to the original languages — demonstrates the practice of text-critical scholarship, not evidence of wholesale ideological corruption. The Vulgate became the standard Bible of Western Christianity and preceded Islam by two centuries.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: COMMON MUSLIM RESPONSES -->
+    <div class="sec" id="s6">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">VI.</span> Common Muslim Responses</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>Muslim scholars and apologists have developed several responses to the Islamic Dilemma. These responses deserve serious engagement and are presented here as fairly as possible before Christian replies are offered in Section VII. The primary Islamic concept at stake is <em>tahrif</em> — the Arabic term for corruption or alteration applied to previous scriptures.</p>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Response 1: The Bible Was Corrupted (Tahrif al-Nass — Textual Corruption)</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>Description</h4>
+            <p>The most common Muslim popular response is that the Bible in its current form has been textually corrupted (<em>tahrif al-nass</em>) — that scribes altered, added, or removed words from the original revelations. This position holds that the Torah of Moses and the Injil of Jesus no longer exist in their original forms.</p>
+            <h4>Supporting Arguments</h4>
+            <p>Proponents point to (1) the diversity of textual variants in the manuscript tradition, (2) the long gap between the events described and the composition of the biblical texts, (3) the absence of the prophecy of Ahmad/Muhammad in current Gospel texts, and (4) historical examples of known scribal errors and textual disputes.</p>
+            <h4>Historical Background</h4>
+            <p>This position was advanced by medieval Muslim scholars including Ibn Hazm of Córdoba (994–1064) and later systematized by scholars like Ali ibn Rabbani al-Tabari. It became the dominant popular view, though classical scholarship was more nuanced. Ahmad ibn Hanbal and al-Bukhari held positions closer to <em>tahrif al-ma'na</em> (corruption of meaning, not text). The textual corruption position gained new expression in Ahmed Deedat's popular debates in the 20th century.</p>
+          </div>
+        </div>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Response 2: Corruption Refers to Interpretation (Tahrif al-Ma'na)</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>Description</h4>
+            <p>A more sophisticated response, favored by classical Muslim scholars, is that <em>tahrif</em> refers primarily to corruption of interpretation, meaning, or application — not necessarily to alteration of the physical text. On this view, the People of the Book "distort" the scriptures through false exegesis, misapplication, or by concealing portions that point to Muhammad.</p>
+            <h4>Supporting Arguments</h4>
+            <p>Surah 2:75 says "a party of them would hear the word of Allah and then distort it [<em>yuharrifunahu</em>] after they had understood it," which some read as an oral distortion in recitation or teaching rather than a scribal change to the written text. Classical scholars like al-Tabari and Fakhr al-Razi interpreted <em>tahrif</em> passages as referring to oral or interpretive distortion rather than textual alteration.</p>
+            <h4>Historical Background</h4>
+            <p>This view has stronger classical credentials and is arguably more consistent with the Qur'an's own use of present-tense affirmations of scripture. It was held by significant scholars including Shah Walliullah of Delhi (1703–1762) and remains influential among academic Muslim theologians today.</p>
+          </div>
+        </div>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Response 3: The Injil Was Not the New Testament</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>Description</h4>
+            <p>Many Muslim scholars argue that the Qur'anic <em>Injil</em> (Gospel) was a distinct revelation given directly to Jesus — analogous to how the Qur'an was given to Muhammad — and is not the same as the four canonical Gospels (Matthew, Mark, Luke, John), which are human biographical accounts written after Jesus's ascension.</p>
+            <h4>Supporting Arguments</h4>
+            <p>The New Testament Gospels describe events from Jesus's life in the third person and contain narrative accounts of the crucifixion and resurrection — they do not read as divine dictation in the way the Qur'an does. The original <em>Injil</em>, on this view, contained direct divine speech to Jesus and has been lost or absorbed into the four Gospel narratives.</p>
+            <h4>Historical Background</h4>
+            <p>This distinction between the <em>Injil al-Isa</em> (Gospel of Jesus as revelation) and the <em>Ajaneel</em> (the canonical Gospels as biographies) is accepted by most contemporary Muslim scholars. Some point to the Gospel of Barnabas, a late medieval forgery unknown before the 16th century, as a possible surviving fragment of the original Injil — a claim rejected by mainstream scholarship.</p>
+          </div>
+        </div>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Response 4: Only Portions of Scripture Remain Intact</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>Description</h4>
+            <p>A mediating position holds that the extant biblical texts are a mixture of authentic divine revelation and human addition or alteration — that genuine portions of the Torah and Injil survive within the biblical canon, surrounded by human material. The Qur'an affirms the genuine portions while correcting the human additions.</p>
+            <h4>Supporting Arguments</h4>
+            <p>This view allows the Qur'an's affirmations to be read as selective endorsements. Where the Bible agrees with the Qur'an, it reflects authentic revelation; where it disagrees, it reflects corruption or human addition. The Qur'an serves as the criterion (<em>muhaymin</em>) for distinguishing authentic from corrupted material (Surah 5:48).</p>
+            <h4>Historical Background</h4>
+            <p>This "selective authenticity" approach is common among Muslim apologists engaging biblical scholarship. It is methodologically similar to higher critical approaches within Western scholarship that distinguish between authentic dominical sayings and later redaction, though Muslim scholars apply it more radically and specifically to align with Qur'anic doctrine.</p>
+          </div>
+        </div>
+
+        <div class="mr">
+          <div class="mr-hd" onclick="tmr(this)">
+            <h3>Response 5: The Qur'an Corrects and Supersedes Earlier Revelations</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="mr-bd">
+            <h4>Description</h4>
+            <p>A more theological response is that Islam does not require the Bible to be perfectly preserved because the Qur'an is the final, definitive, and perfectly preserved revelation. The earlier scriptures served their purposes for their respective communities and times; the Qur'an supersedes them and is God's guaranteed final word (Surah 15:9).</p>
+            <h4>Supporting Arguments</h4>
+            <p>God's promise of preservation (<em>hafiz</em>) applies specifically to the Qur'an: "Indeed, it is We who sent down the Qur'an and indeed, We will be its guardian" (Surah 15:9). Earlier scriptures were given to specific communities for specific times and did not carry the same divine guarantee of preservation. The Qur'an is not an affirmation of previous texts as reliable for all time, but a confirmation of the truths those texts contained.</p>
+            <h4>Historical Background</h4>
+            <p>This theological framework — progressive revelation with the Qur'an as the final and perfectly preserved culmination — is the majority Muslim theological position and provides the most coherent systematic response to the dilemma. Its weakness, from the Christian apologist's perspective, is that it still must explain why the Qur'an uses present-tense commands to consult and follow the earlier scriptures, which would be strange if they were already known to be unreliable.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- SECTION 7: CHRISTIAN RESPONSES -->
+    <div class="sec" id="s7">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">VII.</span> Christian Responses</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <p>Christian scholars respond to the Muslim responses summarized in Section VI with both textual and historical evidence. The responses below are organized by category, each addressing a specific dimension of the corruption argument.</p>
+
+        <div class="cr">
+          <div class="cr-hd" onclick="tcr(this)">
+            <h3>Response A: Manuscript Evidence — Old Testament</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="cr-bd">
+            <h4>The Dead Sea Scrolls</h4>
+            <p>The Dead Sea Scrolls (DSS), discovered at Qumran between 1947 and 1956, represent the most dramatic confirmation of Old Testament textual integrity available. These manuscripts date from approximately 250 BC to AD 68 — predating Muhammad by 600–900 years. Among the DSS is the complete Isaiah Scroll (1QIsa-a), which is 1,000 years older than the previously known manuscripts of Isaiah.</p>
+            <p>When scholars compared the DSS Isaiah with the Masoretic Text (the Hebrew text used by medieval Jewish scribes), they found the texts to be approximately 95% identical, with differences consisting almost entirely of minor spelling variants and obvious scribal slips. Not a single significant doctrinal change was introduced. The 5% variation contains zero theologically substantive alterations.</p>
+            <h4>Significance for the Islamic Dilemma</h4>
+            <p>If anyone were to corrupt the Old Testament to remove prophecies favorable to Islam, they would have had to do so before 250 BC — long before Christianity or Islam existed, and long before anyone would have had a motive to suppress such prophecies. The DSS effectively eliminate the possibility of large-scale pre-Islamic corruption of the Hebrew scriptures.</p>
+          </div>
+        </div>
+
+        <div class="cr">
+          <div class="cr-hd" onclick="tcr(this)">
+            <h3>Response B: Manuscript Evidence — New Testament</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="cr-bd">
+            <h4>The New Testament Manuscript Tradition</h4>
+            <p>The New Testament is the best-attested document of the ancient world. As of current scholarship, over 5,800 Greek manuscripts of the New Testament have been catalogued, with a further 10,000+ Latin manuscripts and approximately 9,000 manuscripts in other ancient languages (Syriac, Coptic, Armenian, Georgian, Ethiopic, etc.). The total surpasses 25,000 manuscript copies and fragments — a quantity unmatched by any other ancient document.</p>
+            <h4>Early Date of Manuscripts</h4>
+            <p>The earliest New Testament fragment, Papyrus P52 (containing John 18:31–33, 37–38), dates to approximately AD 125 — within 30 years of the Gospel of John's composition. Papyrus Bodmer II (P66, most of John) dates to c. AD 200. The Chester Beatty Papyri (P45, P46, P47) contain large portions of the Gospels and Paul's letters and date to the early 3rd century. Complete New Testament codices (Codex Sinaiticus, Codex Vaticanus) date to the 4th century — three centuries before the Qur'an.</p>
+            <h4>Geographic Distribution as Evidence Against Corruption</h4>
+            <p>The manuscripts were copied and distributed across multiple independent centers: Rome, Alexandria, Antioch, Carthage, Constantinople, and beyond. For systematic corruption to have occurred, a coordinated effort would have been required across all these geographically separated communities simultaneously — with no historical evidence of such an effort and no pre-corruption manuscripts surviving anywhere to reveal what was changed.</p>
+            <h4>Textual Variants — What They Show</h4>
+            <p>The New Testament does contain roughly 400,000 textual variants — a number often cited by critics. However, scholars note that (1) 75% are spelling differences, synonyms, or word order variations with no effect on meaning; (2) most of the rest are minor and easily identified as scribal errors; and (3) no essential Christian doctrine is uncertain due to textual variants. Scholars like Bruce Metzger, Daniel Wallace, and F.F. Bruce have concluded that the New Testament text is 99%+ reliable at the level of significant variation.</p>
+          </div>
+        </div>
+
+        <div class="cr">
+          <div class="cr-hd" onclick="tcr(this)">
+            <h3>Response C: The Church Fathers as Witnesses</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="cr-bd">
+            <h4>Independent Reconstruction from Citations</h4>
+            <p>Even if every manuscript of the New Testament were destroyed, scholars estimate that the entire New Testament (with very minor exceptions) could be reconstructed from citations in the writings of the Church Fathers alone. Tertullian, Origen, Irenaeus, Clement of Alexandria, Eusebius, Chrysostom, Augustine, and Jerome collectively quote the New Testament tens of thousands of times — and their citations, spread across multiple languages and centuries, confirm the same textual tradition we have today.</p>
+            <h4>Significance</h4>
+            <p>This patristic witness provides an independent verification of the New Testament text across the centuries preceding Islam. No pre-Islamic Father ever describes encountering a Gospel that lacks the crucifixion, resurrection, or divine Sonship of Jesus — which is what the Muslim corruption thesis would require. The complete silence of early Christian literature about any alternative Gospel is a significant argument from absence.</p>
+          </div>
+        </div>
+
+        <div class="cr">
+          <div class="cr-hd" onclick="tcr(this)">
+            <h3>Response D: Canon History — When Was the Bible Compiled?</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="cr-bd">
+            <h4>Old Testament Canon</h4>
+            <p>The Hebrew canon was largely fixed by the Council of Jamnia (c. AD 90), though in practice the core Torah, Prophets, and Writings were recognized as authoritative well before that. The Septuagint (LXX) — a Greek translation of the Hebrew Scriptures — was produced starting around 250 BC and was in widespread use by the time of Jesus. Jesus and the New Testament writers regularly cite it, affirming its accuracy as a translation of an extant Hebrew original.</p>
+            <h4>New Testament Canon</h4>
+            <p>Athanasius's Festal Letter (AD 367) is the first document listing exactly the 27 books of the New Testament now recognized universally. The Council of Carthage (AD 397) formally ratified this list. However, the contents of the canon were not in dispute at these councils — rather, they were confirming a list that already reflected widespread usage. The core documents (four Gospels, Acts, Pauline letters) were universally recognized from the 2nd century onward.</p>
+            <h4>Pre-Islamic Stability</h4>
+            <p>The New Testament canon was fixed 240 years before Muhammad, and widely used manuscripts date to 300+ years before Muhammad. The claim that the New Testament was corrupted between the time of Jesus and Muhammad's access to it requires explaining how such corruption left no textual trace across thousands of manuscripts in dozens of languages spread across three continents.</p>
+          </div>
+        </div>
+
+        <div class="cr">
+          <div class="cr-hd" onclick="tcr(this)">
+            <h3>Response E: Responding to the Ahmad/Paraclete Claim</h3>
+            <span class="arr">▼</span>
+          </div>
+          <div class="cr-bd">
+            <h4>The Claim</h4>
+            <p>Muslim scholars argue that John 14:16's reference to the "Paraclete" (Comforter/Helper) originally read "Periklutos" (praised one, equated with "Ahmad" in Arabic — "the praised one"). They suggest this word was changed by Christian scribes to conceal the prophecy of Muhammad.</p>
+            <h4>The Evidence Against This Claim</h4>
+            <p>First, not a single one of the 5,800+ Greek New Testament manuscripts reads "Periklutos" instead of "Parakletos" — not one. If the text were changed, it would have required simultaneous alteration of every copy in every language across the entire ancient world with zero surviving pre-change manuscripts. Second, the Paraclete in John 14–16 is described as already present with the disciples (John 14:17), as dwelling "within you," and as coming to live inside believers — descriptions incompatible with a future earthly prophet. Third, the Greek Paraclete is consistently used in John's letters (1 John 2:1) to mean "advocate/intercessor," a role fulfilled by Jesus and the Holy Spirit — not by a future prophet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 8: FAQ -->
+    <div class="sec" id="s8">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">VIII.</span> Frequently Asked Questions</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>What exactly is the Islamic Dilemma?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">The Islamic Dilemma is a two-horn logical argument: (1) If the Torah and Gospel were reliable in Muhammad's time, then their content — which affirms the crucifixion, resurrection, and divine Sonship of Jesus — contradicts the Qur'an; (2) If the Torah and Gospel were already corrupted before Muhammad, the Qur'an's repeated commands to consult and obey them become theologically problematic. The argument uses the Qur'an's own statements to create a challenge for the Islamic framework.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>Does the Qur'an explicitly affirm the Bible?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">Yes. The Qur'an explicitly names the Torah (Tawrat), Psalms (Zabur), and Gospel (Injil) as divine revelations. It describes them as containing "guidance and light" (5:44, 5:46), instructs Jews and Christians to "judge by what Allah has revealed therein" (5:47), directs Muhammad to consult the People of the Book if in doubt (10:94), and states that God's word cannot be altered (6:115, 18:27). The cumulative weight of these affirmations is significant.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>Was the Bible corrupted?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">The historical and manuscript evidence strongly indicates the biblical text has not been systematically corrupted. The Dead Sea Scrolls (250 BC – AD 68) show the Old Testament was essentially identical to the current Masoretic Text. The New Testament is attested by 5,800+ Greek manuscripts and reconstructable from Church Father citations, with no surviving evidence of a pre-Christian original text that differs theologically from what we have. The variants that exist are minor and do not affect essential doctrine. Mainstream biblical scholarship — including non-Christian scholars — does not support the claim of systematic ideological corruption.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>What is the Injil, according to Muslims?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">In Islamic theology, the Injil (from the Greek <em>Euangelion</em>, "Gospel") is understood as a divine revelation given directly to Jesus — analogous to the Qur'an given to Muhammad. Most Muslim scholars distinguish this from the four canonical Gospels (Matthew, Mark, Luke, John), which they regard as biographical accounts written by Jesus's followers, not the original revelation. The original Injil, on this view, has either been lost or is preserved only in fragments within the present Gospels. Christians respond that this distinction is not found in 1st or 2nd-century evidence: the Greek word <em>euangelion</em> refers to the proclaimed message of the good news, not a book dictated to Jesus.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>What does <em>tahrif</em> mean?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd"><em>Tahrif</em> is an Arabic term meaning corruption, alteration, or distortion, and is the key concept in Muslim discussions of biblical reliability. Classical Muslim scholars distinguished between <em>tahrif al-nass</em> (textual corruption — physical alteration of words) and <em>tahrif al-ma'na</em> (corruption of meaning — misinterpretation or misapplication without changing the text). Classical scholars like al-Tabari and Fakhr al-Razi tended toward <em>tahrif al-ma'na</em>; the popular position, particularly since Ahmed Deedat in the 20th century, has shifted toward <em>tahrif al-nass</em>. The distinction matters significantly for assessing the Islamic Dilemma.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>Why do Christians use the Islamic Dilemma as an apologetic argument?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">Christians use it because it is an <em>internal</em> argument — it does not rely on external evidence that a Muslim might reject, but on the Qur'an's own statements. If the Qur'an endorses the Torah and Gospel as divine revelation, then a Christian can say: "On your own scripture's authority, consult the Torah and Gospel — and when you do, you will find a Bible that teaches the crucifixion and resurrection of Jesus." The argument makes the Qur'an a witness to its own dilemma rather than imposing a foreign standard.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>How do Muslim scholars typically respond to the dilemma?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">The primary responses are: (1) The Qur'an affirms the original revelations, not necessarily the current texts; (2) <em>tahrif</em> refers to misinterpretation, not textual corruption; (3) The Injil was a lost revelation given directly to Jesus, distinct from the four Gospels; (4) The Qur'an serves as the criterion (<em>muhaymin</em>) for distinguishing authentic from corrupted portions of the Bible; and (5) God's preservation promise applies specifically to the Qur'an, not to earlier scriptures. These responses vary in their classical support and logical consistency.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>What do the Dead Sea Scrolls show about biblical corruption?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">The Dead Sea Scrolls (discovered 1947–1956, dated 250 BC – AD 68) include manuscripts of every Old Testament book except Esther. When the complete Isaiah Scroll (1QIsa-a) was compared to the standard Masoretic Hebrew text used by medieval scribes, the texts were found to be approximately 95% identical, with differences consisting of minor spelling variants and obvious scribal slips. This means the Hebrew text used today is essentially the same as the text available 600–900 years before Muhammad — effectively ruling out systematic pre-Islamic corruption of the Old Testament.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>Is the Gospel of Barnabas the original Injil?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">No — this claim is rejected by virtually all academic scholars, including Muslim scholars specializing in early manuscripts. The Gospel of Barnabas contains numerous anachronisms that date it to medieval Europe: it references feudal terminology, cites Dante's Inferno (1308–1320), and shows familiarity with 16th-century Italian social structures. It was unknown in any language before a 16th-century Italian manuscript. It contradicts the Qur'an on several points (for example, it denies that Jesus was the Messiah — contrary to the Qur'an's own teaching). Mainstream Islamic scholarship does not endorse it as authentic.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>Does Surah 10:94 really tell Muhammad to consult the Bible?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">The plain Arabic text of Surah 10:94 says: "So if you are in doubt about that which We have revealed to you, then ask those who have been reading the Scripture before you." The direct address "you" (<em>anta</em>) in Arabic refers to Muhammad, though some commentators interpret it as addressed rhetorically to the listener or community. Muslim scholars offer various readings: the verse is hypothetical ("if you were in doubt"), or it validates the principle that earlier scriptures can confirm prophetic truth rather than endorsing specific textual reliability. Christian apologists argue the straightforward reading is the most natural and creates a significant acknowledgment of the earlier scriptures' authority.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>What does the New Testament say about its own preservation?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">The New Testament contains several explicit statements about the permanence of Scripture: Jesus declares "not an iota, not a dot, will pass from the Law" (Matt 5:18), "my words will not pass away" (Matt 24:35), and "Scripture cannot be broken" (John 10:35). Peter cites Isaiah 40:8 as fulfilled in the Gospel: "the word of the Lord remains forever" (1 Pet 1:25). Paul calls Scripture "God-breathed" (2 Tim 3:16). These internal claims to permanence are consistent with the external manuscript evidence showing a stable textual tradition.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>Was there a coordinated effort to corrupt the New Testament?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">No historical evidence supports this. For the corruption thesis to work, it would require: (1) simultaneous alteration of thousands of manuscripts across multiple independent geographic centers (Rome, Alexandria, Antioch, Carthage, Edessa, etc.); (2) coordination across multiple languages (Greek, Latin, Syriac, Coptic, Armenian, etc.); (3) complete elimination of all pre-corruption manuscripts with no surviving copies; and (4) silence in all historical records about such a massive operation. None of these conditions are evidenced. The complete absence of any pre-corruption manuscripts — anywhere in the world — constitutes strong evidence that no systematic corruption occurred.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>Does the Qur'an say God's word cannot be changed? Does this apply to the Bible?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">Yes — the Qur'an contains multiple statements that God's words cannot be altered: Surah 6:115 ("None can alter His words"), Surah 18:27 ("There is no changer of His words"), and Surah 10:64 ("No change is there in the words of Allah"). The Islamic Dilemma argument combines these statements with the Qur'an's attribution of the Torah and Gospel as God's revealed words (Surah 3:3) to argue: if God's word cannot be altered, and the Torah and Gospel are God's word, then they cannot have been permanently altered. Muslim responses focus on restricting the preservation promise to the Qur'an specifically, though this restriction is not explicit in the passages cited.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>What is the significance of manuscript geographic distribution?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">By the 2nd century, the New Testament documents were being copied and circulated independently across multiple geographically separate Christian communities: in Rome (western), Alexandria (Egyptian), Antioch (Syrian), Edessa (Mesopotamian), Carthage (North African), Armenia, Ethiopia, and beyond. These communities did not coordinate their copying. Yet the manuscripts they produced align in all essential details. This geographic independence is strong evidence against systematic corruption — there was no central authority with the reach and motivation to alter all copies everywhere simultaneously.</div>
+        </div>
+
+        <div class="fi">
+          <div class="fi-hd" onclick="tf(this)">
+            <h3>How does the Islamic Dilemma relate to the broader question of religious truth?</h3><span class="arr">▼</span>
+          </div>
+          <div class="fi-bd">The Islamic Dilemma is one argument among many in Christian-Muslim dialogue. It is primarily a challenge to internal Qur'anic consistency regarding prior scriptures, not a complete refutation of Islam. Christians use it alongside other arguments (cosmological, historical-Jesus, resurrection evidence) to make a cumulative case. Muslim scholars rightly note that proving the Bible's textual reliability does not automatically prove Christian doctrine — separate historical and theological arguments are required. The Dilemma is best understood as opening a conversation about the historical Jesus rather than closing it.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 9: SOURCES -->
+    <div class="sec" id="s9">
+      <div class="sec-hd" onclick="ts(this)">
+        <h2><span class="num">IX.</span> Sources and Further Reading</h2>
+        <span class="arr">▼</span>
+      </div>
+      <div class="sec-bd">
+        <div class="src-grid">
+          <div class="src-card">
+            <h4>Qur'anic References</h4>
+            <ul>
+              <li>Surah 2:41, 89 (Scripture affirmation)</li>
+              <li>Surah 3:3–4, 48–50 (Torah & Gospel)</li>
+              <li>Surah 5:43–48, 68 (People of the Book)</li>
+              <li>Surah 6:115; 18:27 (Word preservation)</li>
+              <li>Surah 10:64, 94 (Consult Scripture)</li>
+              <li>Surah 15:9 (Qur'an preservation)</li>
+              <li>Surah 29:46; 46:10 (People of Scripture)</li>
+              <li>Surah 61:6 (Ahmad prophecy claim)</li>
+            </ul>
+          </div>
+          <div class="src-card">
+            <h4>Biblical References</h4>
+            <ul>
+              <li>Isaiah 40:8 (Word stands forever)</li>
+              <li>Psalm 12:6–7; 119:89 (Preservation)</li>
+              <li>Deuteronomy 4:2 (No additions)</li>
+              <li>Matthew 5:18; 24:35 (Jesus on Torah)</li>
+              <li>Luke 16:17; 24:44–45</li>
+              <li>John 10:35; 14:16–17</li>
+              <li>Romans 3:1–2 (Oracles entrusted)</li>
+              <li>2 Timothy 3:16; 1 Peter 1:24–25</li>
+            </ul>
+          </div>
+          <div class="src-card">
+            <h4>Church Fathers Cited</h4>
+            <ul>
+              <li>Ignatius of Antioch (c. 35–108)</li>
+              <li>Justin Martyr (c. 100–165)</li>
+              <li>Irenaeus of Lyon (c. 130–202)</li>
+              <li>Tertullian of Carthage (c. 155–240)</li>
+              <li>Origen of Alexandria (c. 184–253)</li>
+              <li>Eusebius of Caesarea (c. 260–339)</li>
+              <li>Athanasius of Alexandria (c. 297–373)</li>
+              <li>Cyril of Jerusalem (c. 315–386)</li>
+              <li>John Chrysostom (c. 347–407)</li>
+              <li>Jerome of Stridon (c. 342–420)</li>
+              <li>Augustine of Hippo (354–430)</li>
+            </ul>
+          </div>
+          <div class="src-card">
+            <h4>Academic Resources</h4>
+            <ul>
+              <li>Metzger, B. — <em>The Text of the New Testament</em></li>
+              <li>Wallace, D. — <em>Revisiting the Corruption of the NT</em></li>
+              <li>Bruce, F.F. — <em>The New Testament Documents: Are They Reliable?</em></li>
+              <li>Roberts, C.H. — Papyrus P52 (1935)</li>
+              <li>Tov, E. — <em>Textual Criticism of the Hebrew Bible</em></li>
+              <li>Fitzmyer, J.A. — <em>The Dead Sea Scrolls and Christian Origins</em></li>
+              <li>Geisler &amp; Nix — <em>A General Introduction to the Bible</em></li>
+            </ul>
+          </div>
+          <div class="src-card">
+            <h4>Apologetics Resources</h4>
+            <ul>
+              <li>Wood, D. — Acts 17 Apologetics (video/articles)</li>
+              <li>White, J.R. — <em>What Every Christian Needs to Know About the Qur'an</em></li>
+              <li>Pfander, C.G. — <em>The Balance of Truth</em> (1835)</li>
+              <li>Schirrmacher, C. — <em>The Islamic View of Major Christian Teachings</em></li>
+              <li>Gilchrist, J. — <em>The Qur'an: The Scripture of Islam</em></li>
+            </ul>
+          </div>
+          <div class="src-card">
+            <h4>Muslim Scholarship Engaged</h4>
+            <ul>
+              <li>Ally, S. — Various debates on Scripture</li>
+              <li>Tzortzis, H. — <em>The Divine Reality</em></li>
+              <li>Deedat, A. — <em>Is the Bible God's Word?</em></li>
+              <li>Qadhi, Y. — Lectures on Tahrif</li>
+              <li>Ibn Hazm — <em>Al-Fasl fi al-Milal</em></li>
+              <li>Fakhr al-Razi — <em>Mafatih al-Ghayb</em></li>
+              <li>Shah Walliullah — <em>Hujjat Allah al-Baligha</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ib" style="margin-top:1.2rem">
+          <strong>A Final Note:</strong> This resource aims to represent both Christian and Muslim positions accurately and charitably. The Islamic Dilemma is a genuine intellectual challenge that deserves serious engagement from both traditions. Readers are encouraged to consult primary sources in both the Qur'an and the Bible, to read Muslim scholars' responses in their own words, and to engage in respectful dialogue. The goal is truth-seeking, not triumphalism.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .content -->
+</div><!-- #main -->
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+
+<script>
+// Section toggle
+function ts(h){h.closest('.sec').classList.toggle('open')}
+// Muslim response toggle
+function tmr(h){h.closest('.mr').classList.toggle('open')}
+// Christian response toggle
+function tcr(h){h.closest('.cr').classList.toggle('open')}
+// FAQ toggle
+function tf(h){h.closest('.fi').classList.toggle('open')}
+
+// Sidebar
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeMobile(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// Active nav link on scroll
+const secs=document.querySelectorAll('.sec[id]');
+const navLinks=document.querySelectorAll('#sidenav a');
+function updateNav(){
+  let cur='';
+  secs.forEach(s=>{
+    const top=s.getBoundingClientRect().top;
+    if(top<120)cur=s.id;
+  });
+  navLinks.forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+}
+document.getElementById('main').addEventListener('scroll',updateNav,{passive:true});
+window.addEventListener('scroll',updateNav,{passive:true});
+
+// Back to top
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{btt.classList.toggle('show',window.scrollY>400)},{passive:true});
+
+// Search with highlight
+let highlights=[];
+function clearHL(){
+  highlights.forEach(el=>{
+    const p=el.parentNode;
+    if(p){p.replaceChild(document.createTextNode(el.textContent),el);}
+  });
+  highlights=[];
+  document.querySelectorAll('.content *').forEach(el=>{
+    if(el.nodeType===1&&el.normalize)el.normalize();
+  });
+}
+function doSearch(q){
+  clearHL();
+  const info=document.getElementById('search-info');
+  if(!q||q.length<2){info.textContent='';return;}
+  const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+  const walker=document.createTreeWalker(
+    document.querySelector('.content'),
+    NodeFilter.SHOW_TEXT,
+    {acceptNode:n=>n.parentNode.nodeName==='SCRIPT'||n.parentNode.nodeName==='STYLE'?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}
+  );
+  const nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  let count=0;
+  nodes.forEach(node=>{
+    const val=node.nodeValue;
+    if(!re.test(val))return;
+    re.lastIndex=0;
+    const frag=document.createDocumentFragment();
+    let last=0,m;
+    while((m=re.exec(val))!==null){
+      if(m.index>last)frag.appendChild(document.createTextNode(val.slice(last,m.index)));
+      const span=document.createElement('span');
+      span.className='hl';
+      span.textContent=m[0];
+      frag.appendChild(span);
+      highlights.push(span);
+      count++;
+      last=re.lastIndex;
+    }
+    if(last<val.length)frag.appendChild(document.createTextNode(val.slice(last)));
+    node.parentNode.replaceChild(frag,node);
+  });
+  info.textContent=count?count+' match'+(count>1?'es':''):'No matches';
+  if(highlights.length)highlights[0].scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>
